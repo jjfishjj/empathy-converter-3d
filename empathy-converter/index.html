@@ -1,0 +1,314 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+  <meta name="theme-color" content="#f8f5ef" />
+  <meta name="description" content="把刺耳的反應，慢慢轉成理解自己的入口。用同理心轉化器，試著看見行為背後的需要，也保留自己的界線。" />
+  <title>同理心轉化器｜Empathy Converter</title>
+  <script async src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root{--ink:#263c4a;--muted:#7d8c91;--blue:#4a6b82;--blue-2:#7694a5;--blue-bg:#eef3f7;--coral:#e07a5f;--coral-deep:#bd614a;--sand:#fdf6ec;--cream:#f8f5ef;--gold:#eebd79;--green:#617d6b;--line:#e9e7e0;--shadow:0 20px 56px rgba(70,82,82,.09),0 3px 10px rgba(70,82,82,.04)}
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;background:radial-gradient(ellipse at 4% 5%,rgba(206,224,231,.44),transparent 31%),radial-gradient(ellipse at 96% 13%,rgba(247,220,195,.40),transparent 30%),var(--cream);color:var(--ink);font-family:Inter,"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;min-width:320px}
+    button,input,textarea{font:inherit}
+    button{cursor:pointer}
+    button:disabled{cursor:not-allowed;opacity:.65}
+    .app-shell{max-width:1280px;margin:0 auto;padding:28px 32px 72px;position:relative;isolation:isolate}
+    .app-shell:before,.app-shell:after{content:"";position:fixed;z-index:-1;pointer-events:none;border-radius:50%;filter:blur(1px);opacity:.34}
+    .app-shell:before{width:230px;height:230px;left:-120px;top:40%;border:1px solid #b7cbd1;box-shadow:0 0 0 18px rgba(238,243,247,.32),0 0 0 38px rgba(238,243,247,.2)}
+    .app-shell:after{width:260px;height:260px;right:-150px;top:58%;border:1px solid #efc8ae;box-shadow:0 0 0 19px rgba(253,246,236,.45),0 0 0 42px rgba(253,246,236,.25)}
+    .topbar{display:flex;align-items:center;justify-content:space-between;gap:18px;margin-bottom:38px}
+    .brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:inherit}
+    .brand-mark{height:44px;width:44px;border-radius:15px;display:grid;place-items:center;color:#fff;background:linear-gradient(145deg,#89a7b5,#e39275);box-shadow:inset 2px 2px 5px rgba(255,255,255,.55),0 7px 16px rgba(119,135,138,.2);transform:rotate(-4deg)}
+    .brand-mark svg{filter:drop-shadow(0 2px 1px rgba(93,83,76,.16))}
+    .brand-name{font-size:16px;font-weight:800;letter-spacing:.035em;line-height:1.15}
+    .brand-sub{font-size:10px;font-weight:700;color:#9b9d97;letter-spacing:.16em;text-transform:uppercase;margin-top:4px}
+    .top-note{display:flex;align-items:center;gap:8px;font-size:12px;color:#83908f;background:rgba(255,255,255,.58);border:1px solid rgba(226,225,218,.82);border-radius:999px;padding:9px 14px;box-shadow:0 4px 14px rgba(58,72,79,.04)}
+    .top-note svg{color:#d1846f}
+    .hero{max-width:780px;margin:0 auto 28px;text-align:center;position:relative}
+    .eyebrow{display:inline-flex;align-items:center;gap:7px;padding:7px 12px;border:1px solid #ebe2d5;background:rgba(255,255,255,.62);border-radius:999px;color:#9a765c;font-size:11px;font-weight:700;letter-spacing:.07em;margin-bottom:13px}
+    .eyebrow svg{color:var(--coral)}
+    .hero h1{font-size:clamp(31px,4.4vw,49px);line-height:1.15;letter-spacing:-.055em;margin:0;color:#283e49;font-weight:800}
+    h1 .warm{color:var(--coral);position:relative;white-space:nowrap}
+    .hero-copy{max-width:590px;margin:14px auto 0;font-size:14px;line-height:1.9;color:#7a898c}
+    .hero-copy b{color:#5d7277;font-weight:700}
+    .scenario-wrap{background:rgba(255,255,255,.62);border:1px solid rgba(231,228,220,.95);border-radius:22px;padding:15px 17px 16px;margin:27px auto 22px;box-shadow:0 7px 22px rgba(74,89,94,.04);max-width:1080px}
+    .scenario-head{display:flex;align-items:center;gap:8px;font-size:11px;font-weight:800;letter-spacing:.1em;color:#8b9694;margin:0 0 11px 3px;text-transform:uppercase}
+    .scenario-head svg{color:#d79b6b}
+    .scenario-list{display:flex;gap:9px;overflow-x:auto;padding:1px 1px 4px;scrollbar-width:thin;scrollbar-color:#ded8cc transparent}
+    .scenario-chip{flex:0 0 auto;border:1px solid #e8e6df;border-radius:999px;background:#fffdfa;color:#64787e;font-size:12px;font-weight:600;padding:9px 13px;transition:transform .2s,border-color .2s,box-shadow .2s,color .2s;white-space:nowrap}
+    .scenario-chip:hover{transform:translateY(-2px);border-color:#e6b69e;color:#a9624f;box-shadow:0 5px 12px rgba(206,132,105,.12)}
+    .scenario-chip:active{transform:scale(.98)}
+    .stage{display:grid;grid-template-columns:minmax(0,1fr) 162px minmax(0,1fr);align-items:stretch;gap:16px;max-width:1170px;margin:0 auto}
+    .panel{min-width:0;border-radius:27px;padding:23px 23px 20px;position:relative;overflow:hidden;min-height:490px}
+    .input-panel{background:linear-gradient(151deg,rgba(255,255,255,.72),rgba(238,243,247,.96) 60%);border:1px solid #dfe8eb;box-shadow:inset 1px 1px 0 rgba(255,255,255,.9),0 15px 40px rgba(75,107,127,.09)}
+    .output-panel{background:linear-gradient(145deg,rgba(255,255,255,.68),rgba(253,246,236,.96) 60%);border:1px solid #efe4d5;box-shadow:inset 1px 1px 0 rgba(255,255,255,.9),0 15px 40px rgba(180,123,90,.09);transition:box-shadow .6s,border-color .6s}
+    .output-panel.glow{border-color:#f2c69a;box-shadow:inset 1px 1px 0 rgba(255,255,255,.92),0 0 0 4px rgba(239,187,132,.15),0 17px 48px rgba(207,135,91,.2)}
+    .panel:before{content:"";position:absolute;width:180px;height:180px;border-radius:50%;pointer-events:none;opacity:.35}
+    .input-panel:before{background:radial-gradient(circle,#d7e6eb,transparent 69%);right:-74px;top:-75px}
+    .output-panel:before{background:radial-gradient(circle,#f8dfc6,transparent 70%);right:-72px;top:-72px}
+    .panel-header{display:flex;align-items:flex-start;gap:12px;position:relative;z-index:1;margin-bottom:20px}
+    .panel-icon{width:42px;height:42px;border-radius:14px;display:grid;place-items:center;flex:0 0 auto}
+    .input-panel .panel-icon{background:#dde8ed;color:#4e7185;box-shadow:inset 2px 2px 5px rgba(255,255,255,.8),3px 4px 10px rgba(76,103,117,.1)}
+    .output-panel .panel-icon{background:#f8e6d4;color:#ca765a;box-shadow:inset 2px 2px 5px rgba(255,255,255,.85),3px 4px 10px rgba(184,124,90,.1)}
+    .step-label{font-size:9px;letter-spacing:.14em;font-weight:800;color:#9ba8aa;text-transform:uppercase;margin:1px 0 3px}
+    .panel-title{font-size:17px;font-weight:800;margin:0;color:#314852;letter-spacing:-.025em}
+    .panel-desc{font-size:11px;color:#8a9799;margin:5px 0 0;line-height:1.6}
+    .textarea-wrap{position:relative;z-index:1}
+    .thought-input{width:100%;min-height:135px;resize:vertical;border:1px solid #dfe7ea;background:rgba(255,255,255,.72);border-radius:17px;padding:15px 15px 26px;color:#435c69;line-height:1.8;font-size:13px;outline:none;transition:border .2s,box-shadow .2s;box-shadow:inset 1px 2px 5px rgba(62,85,97,.04)}
+    .thought-input::placeholder{color:#9bacb3}
+    .thought-input:focus{border-color:#9ab5c1;box-shadow:0 0 0 4px rgba(108,149,168,.12),inset 1px 2px 5px rgba(62,85,97,.04)}
+    .char-count{position:absolute;bottom:10px;right:12px;font-size:10px;color:#a5b0b3;background:rgba(255,255,255,.78);padding-left:8px}
+    .field-label{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:18px 0 9px;color:#657c87;font-size:11px;font-weight:800;letter-spacing:.04em}
+    .field-label span.hint{font-weight:500;color:#a2aaab;letter-spacing:0}
+    .emotion-list{display:flex;flex-wrap:wrap;gap:7px}
+    .emotion-chip{border:1px solid #dce5e8;background:rgba(255,255,255,.52);border-radius:999px;color:#7d9199;font-size:11px;padding:7px 11px;transition:all .2s}
+    .emotion-chip.selected{color:#426b80;border-color:#9db7c1;background:#e5eef2;box-shadow:0 3px 9px rgba(79,120,139,.11);font-weight:700}
+    .emotion-chip:hover{border-color:#9bb6c2}
+    .intensity-head{margin-top:20px}
+    .intensity-val{font-size:12px;color:#57798a;font-weight:800}
+    .range-row{display:flex;align-items:center;gap:9px}
+    input[type=range]{appearance:none;-webkit-appearance:none;width:100%;height:5px;border-radius:99px;background:linear-gradient(90deg,#88aabd 0%,#d4e0e3 100%);outline:none}
+    input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:17px;height:17px;border-radius:50%;background:#fff;border:4px solid #66899c;box-shadow:0 2px 7px rgba(49,83,100,.25)}
+    input[type=range]::-moz-range-thumb{width:10px;height:10px;border-radius:50%;background:#fff;border:4px solid #66899c;box-shadow:0 2px 7px rgba(49,83,100,.25)}
+    .range-scale{display:flex;justify-content:space-between;color:#a6b1b3;font-size:9px;margin-top:5px}
+    .engine{display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative;min-height:490px}
+    .engine-kicker{font-size:9px;letter-spacing:.15em;text-transform:uppercase;color:#9b9991;font-weight:800;margin-bottom:15px}
+    .engine-visual{width:129px;height:129px;display:grid;place-items:center;position:relative;margin:2px 0 19px}
+    .gear-ring{position:absolute;width:119px;height:119px;color:#899fa5;filter:drop-shadow(0 7px 8px rgba(100,119,120,.13));animation:gearSpin 17s linear infinite}
+    .gear-ring.small{width:78px;height:78px;color:#dda17c;animation:gearSpinReverse 12s linear infinite}
+    .heart-core{position:absolute;width:55px;height:55px;border-radius:50%;display:grid;place-items:center;color:#fff;background:linear-gradient(145deg,#86a7b5 0%,#d8896c 100%);box-shadow:inset 2px 2px 7px rgba(255,255,255,.64),0 8px 16px rgba(164,129,112,.24);animation:heartBreath 3s ease-in-out infinite}
+    .heart-core svg{filter:drop-shadow(0 2px 2px rgba(134,91,82,.25))}
+    .gear-dot{position:absolute;width:7px;height:7px;border-radius:50%;background:#e4b177;box-shadow:0 0 10px rgba(227,172,112,.7);top:13px;right:18px}
+    .engine-flow{position:absolute;top:50%;height:1px;left:-28px;right:-28px;background:linear-gradient(90deg,rgba(102,151,174,0),rgba(102,151,174,.4),rgba(221,139,108,.4),rgba(221,139,108,0));z-index:-1}
+    .flow-particle{position:absolute;width:6px;height:6px;border-radius:50%;background:#e8a56e;box-shadow:0 0 10px rgba(225,148,99,.8);left:8px;top:calc(50% - 3px);opacity:0;animation:particleFlow 2.3s ease-in-out infinite}
+    .flow-particle:nth-child(2){animation-delay:.72s}.flow-particle:nth-child(3){animation-delay:1.44s}
+    .engine.is-processing .gear-ring{animation-duration:1s}.engine.is-processing .gear-ring.small{animation-duration:.72s}.engine.is-processing .heart-core{animation-duration:.5s}.engine.is-processing .flow-particle{animation-duration:.75s;opacity:1}
+    .engine.is-processing .engine-visual{filter:drop-shadow(0 0 18px rgba(225,157,109,.38))}
+    .engine-button{display:inline-flex;align-items:center;justify-content:center;border:0;position:relative;z-index:2;border-radius:999px;padding:11px 17px;background:linear-gradient(145deg,#fffefa,#f2e8db);color:#865e4a;font-size:11px;font-weight:800;letter-spacing:.04em;box-shadow:5px 6px 14px rgba(103,103,94,.13),inset 2px 2px 6px white,inset -2px -2px 4px rgba(210,188,163,.45);transition:transform .2s,box-shadow .2s;white-space:nowrap}
+    .engine-button:hover:not(:disabled){transform:translateY(-2px);box-shadow:6px 9px 18px rgba(103,103,94,.16),inset 2px 2px 6px white,inset -2px -2px 4px rgba(210,188,163,.45)}
+    .engine-button:active{transform:scale(.97)}
+    .engine-button svg{vertical-align:-3px;margin-right:5px;color:#d17f63}
+    .engine-hint{max-width:137px;text-align:center;color:#9a9e98;font-size:10px;line-height:1.7;margin:12px 0 0}
+    .bridge-label{position:absolute;top:50%;font-size:8px;letter-spacing:.12em;color:#aaa69b;writing-mode:vertical-rl;transform:translateY(-50%);text-transform:uppercase;left:-2px}
+    .empty-state{position:relative;z-index:1;border:1px dashed #eadbca;background:rgba(255,255,255,.42);border-radius:19px;padding:21px 17px;text-align:center;color:#9a9990;margin-top:17px}
+    .empty-illustration{width:67px;height:67px;border-radius:50%;display:grid;place-items:center;margin:0 auto 12px;background:radial-gradient(circle,#fff 10%,#fbebdc 72%);color:#d89b75;box-shadow:inset 1px 2px 6px white,0 6px 14px rgba(192,151,119,.09);position:relative}
+    .empty-illustration:after{content:"";position:absolute;inset:8px;border:1px dashed #e7c8ad;border-radius:50%;animation:gearSpin 25s linear infinite}
+    .empty-title{font-size:12px;color:#8f8172;font-weight:800;margin:0 0 5px}
+    .empty-copy{font-size:11px;line-height:1.75;margin:0;color:#a39d93}
+    .result-content{position:relative;z-index:1}
+    .result-topline{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:15px 0 12px}
+    .switched-pill{display:inline-flex;align-items:center;gap:5px;padding:5px 9px;border-radius:999px;background:#f6e5d4;color:#bb745a;font-size:10px;font-weight:800;letter-spacing:.02em;animation:softIn .45s ease-out both}
+    .emotion-note{font-size:10px;color:#ad9b89}
+    .insight-box{border-radius:16px;padding:14px 15px;margin-bottom:10px;background:rgba(255,255,255,.67);border:1px solid rgba(237,224,208,.75);box-shadow:inset 1px 1px 0 rgba(255,255,255,.8)}
+    .insight-label{display:flex;align-items:center;gap:7px;color:#bf765a;font-size:10px;font-weight:800;letter-spacing:.04em;margin-bottom:7px}
+    .insight-box p{font-size:12px;line-height:1.82;color:#6b6760;margin:0}
+    .insight-box.intent{background:rgba(250,238,221,.62);border-color:rgba(239,221,192,.75)}
+    .insight-box.intent .insight-label{color:#ac8656}
+    .script-box{position:relative;border-radius:17px;padding:14px 14px 13px;background:linear-gradient(135deg,rgba(240,226,204,.84),rgba(250,238,220,.72));border:1px solid #ead6bb}
+    .script-box .insight-label{color:#82734f}
+    .script-text{font-size:12px;line-height:1.85;color:#665d4f;margin:0 0 10px;font-weight:600}
+    .copy-button{border:1px solid #e5d1b6;background:rgba(255,255,255,.62);border-radius:999px;padding:6px 10px;color:#967b55;font-size:10px;font-weight:700;transition:all .18s}
+    .copy-button:hover{background:#fff;border-color:#d4b489;transform:translateY(-1px)}
+    .copy-button svg{display:inline-block;vertical-align:-3px;margin-right:4px}
+    .result-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:12px}
+    .text-action{display:inline-flex;align-items:center;gap:5px;color:#999080;background:transparent;border:0;padding:6px 4px;font-size:10px;transition:color .2s}
+    .text-action:hover{color:#bb7155}
+    .safe-note{display:flex;align-items:flex-start;gap:7px;max-width:580px;margin:18px auto 0;padding:0 8px;color:#999993;font-size:10px;line-height:1.7}
+    .safe-note svg{flex:0 0 auto;color:#8a9b87;margin-top:1px}
+    .history-section{max-width:1170px;margin:58px auto 0}
+    .history-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;border-bottom:1px solid rgba(220,216,206,.85);padding-bottom:15px;margin-bottom:17px}
+    .history-title-wrap{display:flex;align-items:center;gap:12px}
+    .history-mark{width:39px;height:39px;border-radius:13px;background:linear-gradient(145deg,#f8ead9,#f3d7c5);display:grid;place-items:center;color:#bf7f61;box-shadow:inset 1px 1px 4px #fff,0 4px 12px rgba(174,129,99,.1)}
+    .history-title{font-size:18px;font-weight:800;color:#374b50;letter-spacing:-.03em;margin:0}
+    .history-subtitle{font-size:10px;color:#9ba09a;margin-top:3px}
+    .history-count{font-size:10px;color:#a2a097;border:1px solid #e9e5db;background:rgba(255,255,255,.45);padding:6px 9px;border-radius:999px;white-space:nowrap}
+    .history-empty{padding:25px 20px;text-align:center;color:#a5a39a;border:1px dashed #e3dfd5;border-radius:19px;background:rgba(255,255,255,.33);font-size:11px;line-height:1.8}
+    .history-empty svg{display:block;margin:0 auto 8px;color:#c5b59e}
+    .history-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+    .history-card{border-radius:17px;border:1px solid #eae5db;background:rgba(255,255,255,.68);overflow:hidden;box-shadow:0 6px 16px rgba(63,78,79,.035);transition:transform .2s,box-shadow .2s}
+    .history-card:hover{transform:translateY(-2px);box-shadow:0 10px 22px rgba(63,78,79,.08)}
+    .history-original{background:#edf3f5;padding:13px 14px 12px;color:#557180;font-size:11px;line-height:1.65;border-bottom:1px solid #e3e8e7}
+    .history-original b,.history-angle b{display:block;letter-spacing:.04em;font-size:9px;text-transform:uppercase;margin-bottom:5px;opacity:.7}
+    .history-angle{padding:12px 14px 13px;background:#fdf7ee;color:#79695b;font-size:11px;line-height:1.65}
+    .history-meta{display:flex;justify-content:space-between;align-items:center;padding:0 14px 12px;background:#fdf7ee;color:#aaa396;font-size:9px}
+    .history-delete{display:grid;place-items:center;width:27px;height:27px;border-radius:50%;border:1px solid #eee4d7;background:rgba(255,255,255,.6);color:#b7a899;transition:all .2s}
+    .history-delete:hover{color:#ba6c58;background:white;border-color:#e6c7b8}
+    .history-tools{display:flex;gap:8px}
+    .history-tool{display:inline-flex;align-items:center;gap:5px;border:1px solid #e9e5db;border-radius:999px;padding:7px 10px;background:rgba(255,255,255,.56);font-size:10px;color:#8d8b80;transition:all .2s}
+    .history-tool:hover{background:#fff;color:#a96955;border-color:#e8c8b4}
+    .toast{position:fixed;left:50%;bottom:26px;z-index:99;transform:translateX(-50%);display:flex;align-items:center;gap:8px;border:1px solid rgba(255,255,255,.72);border-radius:999px;background:rgba(54,73,76,.92);box-shadow:0 8px 24px rgba(42,57,58,.22);color:white;padding:10px 15px;font-size:11px;backdrop-filter:blur(10px);white-space:nowrap}
+    .footer{max-width:1170px;margin:32px auto 0;padding-top:17px;border-top:1px solid rgba(220,216,206,.75);display:flex;justify-content:space-between;gap:12px;color:#aaa79e;font-size:9px;letter-spacing:.03em}
+    .footer a{color:#a49a88;text-decoration:none}
+    .footer a:hover{color:#c57e60}
+    @keyframes gearSpin{to{transform:rotate(360deg)}}
+    @keyframes gearSpinReverse{to{transform:rotate(-360deg)}}
+    @keyframes heartBreath{0%,100%{transform:scale(.96)}50%{transform:scale(1.04)}}
+    @keyframes particleFlow{0%{transform:translateX(0) scale(.5);opacity:0}15%{opacity:1}85%{opacity:.8}100%{transform:translateX(126px) scale(1.2);opacity:0}}
+    @keyframes softIn{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
+    @media(max-width:970px){.app-shell{padding-left:22px;padding-right:22px}.stage{grid-template-columns:minmax(0,1fr) 132px minmax(0,1fr);gap:10px}.panel{padding:21px 18px;min-height:500px}.engine-visual{width:114px;height:114px}.gear-ring{width:106px;height:106px}.gear-ring.small{width:70px;height:70px}.engine-button{padding:10px 12px;font-size:10px}.bridge-label{display:none}}
+    @media(max-width:740px){.app-shell{padding:18px 15px 54px}.topbar{margin-bottom:28px}.top-note{font-size:10px;padding:8px 10px}.top-note span{display:none}.hero{margin-bottom:22px}.hero-copy{font-size:13px;padding:0 6px}.scenario-wrap{padding:13px 12px 11px;margin-top:23px;border-radius:18px}.scenario-chip{font-size:11px;padding:8px 11px}.stage{grid-template-columns:1fr;gap:11px}.panel{min-height:auto;padding:20px 18px 18px;border-radius:23px}.input-panel{order:1}.engine{order:2;min-height:130px;padding:4px 0 8px}.output-panel{order:3}.engine-kicker{margin:0 0 5px}.engine-visual{width:88px;height:88px;margin:0 0 5px}.gear-ring{width:84px;height:84px}.gear-ring.small{width:55px;height:55px}.heart-core{width:39px;height:39px}.heart-core svg{width:18px;height:18px}.gear-dot{top:8px;right:10px;width:5px;height:5px}.engine-flow{left:calc(50% - 44vw);right:calc(50% - 44vw);top:47%}.flow-particle{left:calc(50% - 42vw);top:calc(47% - 3px)}@keyframes particleFlow{0%{transform:translateX(0) scale(.5);opacity:0}15%{opacity:1}85%{opacity:.8}100%{transform:translateX(84vw) scale(1.2);opacity:0}}.engine-button{position:absolute;bottom:0;left:50%;transform:translateX(-50%);font-size:10px;padding:8px 13px;background:#f8f2e8}.engine-button:hover:not(:disabled){transform:translate(-50%,-2px)}.engine-hint{display:none}.engine.is-processing .engine-button{transform:translateX(-50%)}.output-panel .panel-header{margin-bottom:13px}.result-topline{margin:7px 0 10px}.empty-state{margin-top:11px}.history-section{margin-top:42px}.history-grid{grid-template-columns:1fr}.history-head{align-items:flex-end}.history-title{font-size:16px}.history-tools{flex-wrap:wrap;justify-content:flex-end}.safe-note{margin-top:15px}.footer{flex-direction:column;align-items:center;text-align:center}}
+    @media(max-width:390px){.app-shell{padding-left:11px;padding-right:11px}.panel{padding-left:15px;padding-right:15px}.topbar{align-items:flex-start}.top-note{max-width:138px;line-height:1.45}.history-tools{gap:5px}.history-tool{padding:7px 8px;font-size:9px}}
+    @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+  </style>
+  <script type="importmap">
+    {"imports":{"react":"https://esm.sh/react@18.3.1","react/jsx-runtime":"https://esm.sh/react@18.3.1/jsx-runtime","react-dom":"https://esm.sh/react-dom@18.3.1?external=react","react-dom/client":"https://esm.sh/react-dom@18.3.1/client?external=react"}}
+  </script>
+</head>
+<body>
+  <div id="root"><div style="padding:48px;text-align:center;color:#71828a;font:14px system-ui">正在準備一個更柔軟的視角…</div></div>
+  <script type="module">
+    import React, {useState, useEffect, useRef} from 'https://esm.sh/react@18.3.1';
+    import {createRoot} from 'https://esm.sh/react-dom@18.3.1/client?external=react';
+    import {motion, AnimatePresence} from 'https://esm.sh/framer-motion@11.11.17?external=react';
+    import {Heart, Sparkles, Brain, MessageCircleHeart, Cog, Copy, BookmarkPlus, Check, Lightbulb, ShieldCheck, Waves, Trash2, Download, FileText, History, ArrowRight, RotateCcw, WandSparkles, X, Sun, Compass, HandHeart} from 'https://esm.sh/lucide-react@0.468.0?external=react';
+    import htm from 'https://esm.sh/htm@3.1.1?external=react';
+
+    const html = htm.bind(React.createElement);
+    const SCENARIOS = [
+      '對方無理取鬧、情緒失控',
+      '只顧著拼命賺錢，完全忽略我',
+      '主管在會議上當眾嚴厲批評',
+      '伴侶回到家就沉默滑手機、不想說話',
+      '長輩總是碎念、愛干涉我的決定'
+    ];
+    const EMOTIONS = ['委屈','憤怒','被忽略','無力感'];
+    const STORE_KEY = 'empathy-converter-history-v1';
+    const sleep = ms => new Promise(resolve => setTimeout(resolve, ms));
+    const safeLoad = () => { try { return JSON.parse(localStorage.getItem(STORE_KEY) || '[]'); } catch { return []; } };
+    const saveHistory = rows => { try { localStorage.setItem(STORE_KEY, JSON.stringify(rows)); } catch {} };
+    const getAnalysis = (text, emotion) => {
+      const t = text.toLowerCase();
+      let profile = {
+        key:'general',
+        iceberg:'有時候，外在的反應像一層保護殼。對方也許正卡在某種壓力、害怕或說不清的需要裡，還沒找到安全的方式表達。這不代表你感受到的影響不重要。',
+        intent:'這個行為未必是在針對你；它也可能是對方正在用熟悉但不太有效的方法，處理自己的焦慮、失控感或疲憊。理解原因，不等於認同做法。',
+        need:'彼此都能被好好聽見',
+        script:'我想理解你現在的狀態，也想讓你知道這件事對我的影響。等我們都準備好時，可以一起聊聊彼此真正需要的是什麼嗎？'
+      };
+      if(/主管|老闆|會議|批評|指責|工作|同事|當眾|責備/.test(t)) profile = {
+        key:'work',
+        iceberg:'嚴厲的語氣底下，或許藏著對成果、時間或責任的焦慮；對方可能相信「把標準拉高」才守得住局面，只是沒有留意到公開批評帶來的受傷與羞辱感。',
+        intent:'這比較可能反映對方管理壓力或溝通習慣，而不是你整個人的價值。你可以先分辨哪些是具體可用的回饋，哪些只是讓人受傷的表達方式。',
+        need:'尊重、清楚的回饋與公平對待',
+        script:'我願意把需要改進的地方做好，也希望能更具體地知道期待是什麼。剛才在大家面前被批評，我有些受挫；之後我們能否私下討論回饋？'
+      };
+      else if(/賺錢|加班|工作到很晚|忙著工作|拼命|收入|養家|經濟/.test(t)) profile = {
+        key:'money',
+        iceberg:'對方也許正背負著對家庭未來、經濟安全或「不能讓人失望」的深層焦慮。忙碌可能是他熟悉的負責方式；只是他可能沒看見，你也正在承受孤單與等待。',
+        intent:'拼命工作未必是選擇忽略你，可能是用「多做一點、多賺一點」來表達保護與責任。你在關係裡需要陪伴，同樣值得被認真看見。',
+        need:'有品質的陪伴，以及一起承擔未來',
+        script:'我知道你很努力在為我們打拼，我也很感謝。最近我有點想念我們好好相處的時間；我們能不能一起留一個不看工作的晚上？'
+      };
+      else if(/沉默|不說話|滑手機|冷漠|冷戰|不理|忽略|訊息不回|已讀/.test(t)) profile = {
+        key:'silence',
+        iceberg:'沉默有時不是不在乎，而是疲憊、情緒超載，或還沒想好怎麼說才不會讓事情更糟。也可能是對方習慣先躲開衝突；你感到被晾在一旁，仍然是真實的。',
+        intent:'對方也許需要一段喘息空間來整理自己，而不是已經決定拒絕這段關係。給空間可以很溫柔，同時也能約好何時回來連結。',
+        need:'可預期的連結與安心感',
+        script:'我看得出你可能需要安靜一下，我願意給你一些空間。我也會因為不知道你在想什麼而不安；你準備好後，我們今晚或明天找十分鐘聊聊，好嗎？'
+      };
+      else if(/長輩|爸媽|父母|碎念|干涉|干預|決定|管我|控制|不准/.test(t)) profile = {
+        key:'control',
+        iceberg:'長輩的提醒和介入，有時來自擔心你受苦、想把自己走過的經驗交給你；在他們熟悉的語言裡，「多提醒」可能就是關心。但關心也需要尊重你的選擇。',
+        intent:'對方也許想維持安全感或參與感，未必是要否定你的能力。你可以接住關心的心意，同時清楚說明決定由你負責。',
+        need:'自主、被信任，以及有界線的關心',
+        script:'我知道你是擔心我，也謝謝你願意提醒。這件事我會自己評估並承擔結果；如果需要建議，我會主動來問你。希望你可以先相信我一次。'
+      };
+      else if(/無理取鬧|情緒失控|發脾氣|暴怒|大吼|激動|吵架|爆炸/.test(t)) profile = {
+        key:'defense',
+        iceberg:'強烈情緒底下，可能有一個很怕再次受傷、被否定或失去掌控的人。此刻的反應也許像過度防衛，是舊經驗被觸發後的保護方式；看見這點，不代表要替傷人的行為開脫。',
+        intent:'他可能不是在有計畫地攻擊你，而是被自己的恐懼推著走，還沒有足夠安全感把脆弱說出來。你可以先等情緒降一點，再決定是否靠近對話。',
+        need:'安全感、被理解，以及不受傷的溝通',
+        script:'我想知道你真正擔心的是什麼，也希望我們能好好說。現在的語氣讓我有點受傷，我們先停一下，等都比較平靜時再談，可以嗎？'
+      };
+      else if(/面子|愛面子|丟臉|羞辱|嘲笑/.test(t)) profile = {
+        key:'face',
+        iceberg:'對方面子看得很重，背後也許是害怕被看輕、失去位置，或擔心暴露自己不確定的部分。維持強硬形象可能讓他暫時安心，卻也讓真實交流變得困難。',
+        intent:'這種反應可能在保護自尊，而非否定你。若場合允許，私下且具體地談事情，通常比當場拆穿更能降低防衛；你仍可以說明界線。',
+        need:'被尊重，同時能坦誠交換想法',
+        script:'我想和你一起把事情弄清楚，不是要讓誰難堪。剛才那段互動讓我不太舒服；我們能不能私下談談各自的想法和在意的地方？'
+      };
+      else if(/逃避|躲|不面對|拖延|推開/.test(t)) profile = {
+        key:'avoid',
+        iceberg:'逃開一段對話，有時是因為害怕衝突升級、不知道怎麼回應，或擔心一開口就做不好。這不會自動消除問題，但也許提醒你們需要一個比較安全、比較小步的談法。',
+        intent:'對方可能在躲避壓力，而不是有意否定你。你可以把一次談完所有事，拆成一個小問題，並約定清楚的時間，不必無限期等待。',
+        need:'可承受的對話節奏與可靠回應',
+        script:'我不想逼你現在就解決所有事情。我們可以先挑一件最重要的小事，約個彼此都能專心的時間聊十分鐘嗎？'
+      };
+      const feeling = emotion || '心裡有些不舒服';
+      return {...profile, feeling};
+    };
+    const escapeXml = value => String(value).replace(/[<>&"']/g, ch => ({'<':'&lt;','>':'&gt;','&':'&amp;','"':'&quot;',"'":'&apos;'}[ch]));
+    const wrapText = (value, max=28) => {
+      const out=[]; let line='';
+      for(const ch of String(value)){ if(ch==='\n'){out.push(line);line='';continue;} line+=ch; if(line.length>=max){out.push(line);line='';} }
+      if(line) out.push(line); return out;
+    };
+    function downloadBlob(blob, filename){const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download=filename;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);}
+    function App(){
+      const [thought,setThought]=useState('');
+      const [emotion,setEmotion]=useState('委屈');
+      const [intensity,setIntensity]=useState(6);
+      const [result,setResult]=useState(null);
+      const [busy,setBusy]=useState(false);
+      const [history,setHistory]=useState(safeLoad);
+      const [toast,setToast]=useState('');
+      const [glow,setGlow]=useState(false);
+      const toastTimer=useRef(null);
+      useEffect(()=>{saveHistory(history);},[history]);
+      const notify = message => {setToast(message);clearTimeout(toastTimer.current);toastTimer.current=setTimeout(()=>setToast(''),2200);};
+      const transform = async (value, overrideEmotion) => {
+        const source=(value ?? thought).trim();
+        if(!source){notify('先寫下一件讓你在意的事吧');document.getElementById('thought-input')?.focus();return;}
+        if(busy)return;
+        setThought(source);setResult(null);setBusy(true);setGlow(false);
+        await sleep(1200);
+        setResult({text:source,...getAnalysis(source,overrideEmotion || emotion),intensity:overrideEmotion ? 6 : intensity,createdAt:new Date().toISOString()});
+        setBusy(false);setGlow(true);setTimeout(()=>setGlow(false),1800);
+        notify('視角已切換，願你也記得照顧自己');
+      };
+      const chooseScenario = value => {setThought(value);setEmotion('委屈');setIntensity(6);setResult(null);transform(value,'委屈');};
+      const copyText = async value => {try{await navigator.clipboard.writeText(value);notify('已複製到剪貼簿');}catch{const el=document.createElement('textarea');el.value=value;document.body.appendChild(el);el.select();document.execCommand('copy');el.remove();notify('已複製到剪貼簿');}};
+      const saveCurrent = () => {
+        if(!result)return;
+        if(history.some(item=>item.text===result.text && item.script===result.script)){notify('這份理解已在紀錄裡');return;}
+        const next=[{id:Date.now(),...result},...history].slice(0,36);setHistory(next);notify('已收藏這份理解');
+      };
+      const removeRecord = id => {setHistory(rows=>rows.filter(row=>row.id!==id));notify('已移除這則紀錄');};
+      const clearHistory = () => {if(!history.length)return;setHistory([]);notify('紀錄牆已清空');};
+      const exportText = rows => {
+        if(!rows.length){notify('目前沒有可匯出的紀錄');return;}
+        const content=['同理心轉化紀錄','把反應，慢慢轉成理解','',...rows.flatMap((row,index)=>[`【${index+1}】${new Date(row.createdAt).toLocaleDateString('zh-TW')}`,`原本的想法：${row.text}`,`冰山下的潛台詞：${row.iceberg}`,`行為背後的可能需要：${row.intent}`,`可以嘗試的一句話：${row.script}`,''])].join('\n');
+        downloadBlob(new Blob([content],{type:'text/plain;charset=utf-8'}),'同理心轉化紀錄.txt');notify('文字紀錄已匯出');
+      };
+      const exportCard = row => {
+        const ice=wrapText(row.iceberg,29), scr=wrapText(row.script,28), originalAll=wrapText(row.text,28), original=originalAll.slice(0,6);
+        if(originalAll.length>6) original[5]=original[5].slice(0,27)+'…';
+        const lines=(arr,x,y,size,color,leading=28)=>arr.map((line,i)=>`<text x="${x}" y="${y+i*leading}" font-size="${size}" fill="${color}" font-family="Noto Sans TC, sans-serif">${escapeXml(line)}</text>`).join('');
+        const svg=`<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1350" viewBox="0 0 1080 1350"><defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#eef3f7"/><stop offset="1" stop-color="#fdf6ec"/></linearGradient><linearGradient id="bar" x1="0" x2="1"><stop stop-color="#7e9eaf"/><stop offset="1" stop-color="#e07a5f"/></linearGradient></defs><rect width="1080" height="1350" rx="48" fill="url(#bg)"/><circle cx="927" cy="142" r="150" fill="#fff" opacity=".32"/><rect x="66" y="60" width="948" height="1230" rx="40" fill="#fffdf9" opacity=".88"/><rect x="66" y="60" width="948" height="13" rx="7" fill="url(#bar)"/><text x="120" y="148" font-size="25" fill="#bb765f" font-family="Noto Sans TC,sans-serif" font-weight="700">EMPATHY CONVERTER</text><text x="120" y="220" font-size="45" fill="#304751" font-family="Noto Sans TC,sans-serif" font-weight="700">把反應，慢慢轉成理解</text><rect x="120" y="273" width="840" height="${Math.max(100,original.length*35+54)}" rx="22" fill="#eef3f7"/><text x="154" y="315" font-size="19" fill="#628093" font-family="Noto Sans TC,sans-serif" font-weight="700">我原本的想法</text>${lines(original,154,357,24,'#486678',35)}<text x="120" y="${390+original.length*35}" font-size="21" fill="#c17b60" font-family="Noto Sans TC,sans-serif" font-weight="700">冰山下，或許還有…</text>${lines(ice,120,425+original.length*35,25,'#655f57',39)}<rect x="120" y="${480+original.length*35+ice.length*39}" width="840" height="${Math.max(150,scr.length*37+108)}" rx="24" fill="#f8eddd"/><text x="154" y="${528+original.length*35+ice.length*39}" font-size="19" fill="#9b7957" font-family="Noto Sans TC,sans-serif" font-weight="700">我可以試著這樣說</text>${lines(scr,154,572+original.length*35+ice.length*39,25,'#645a4c',37)}<text x="120" y="1246" font-size="18" fill="#9c9b92" font-family="Noto Sans TC,sans-serif">同理不代表認同傷害，你也可以保有界線。</text><text x="960" y="1246" text-anchor="end" font-size="18" fill="#bf8066" font-family="Noto Sans TC,sans-serif">給自己一個溫柔的新視角</text></svg>`;
+        downloadBlob(new Blob([svg],{type:'image/svg+xml;charset=utf-8'}),'同理心轉化分享卡.svg');notify('分享圖卡已匯出');
+      };
+      const leftHead = html`<div className="panel-header"><div className="panel-icon"><${Brain} size=${21}/></div><div><div className="step-label">01 · NOTICE</div><h2 className="panel-title">你原本的想法</h2><p className="panel-desc">先誠實寫下發生了什麼，不必修飾。</p></div></div>`;
+      return html`<div className="app-shell">
+        <header className="topbar"><a className="brand" href="#top" aria-label="同理心轉化器首頁"><div className="brand-mark"><${Heart} size=${23} strokeWidth=${2.1}/></div><div><div className="brand-name">同理心轉化器</div><div className="brand-sub">Empathy Converter</div></div></a><div className="top-note"><${Waves} size=${15}/><span>不是替傷害找藉口，而是多一個理解的入口</span></div></header>
+        <main id="top">
+          <section className="hero"><div className="eyebrow"><${Sparkles} size=${13}/>給情緒一點空間，也給自己一個新視角</div><h1>把刺耳的反應，慢慢轉成<span className="warm">理解</span></h1><p className="hero-copy">試著看見行為底下可能藏著的需要，同時別忘了：<b>你的感受與界線，也一樣重要。</b></p></section>
+          <section className="scenario-wrap" aria-label="快速情境"><div className="scenario-head"><${Compass} size=${14}/>不知道從哪裡開始？試試這些情境</div><div className="scenario-list">${SCENARIOS.map((scenario,i)=>html`<button key=${scenario} className="scenario-chip" onClick=${()=>chooseScenario(scenario)} aria-label=${`分析情境：${scenario}`}><span>${['◌','✦','⌁','☁','❋'][i]}</span> ${scenario}</button>`)}</div></section>
+          <section className="stage" aria-label="同理心轉化器">
+            <article className="panel input-panel">${leftHead}<div className="textarea-wrap"><textarea id="thought-input" className="thought-input" maxLength="500" value=${thought} onInput=${e=>{setThought(e.target.value);if(result)setResult(null);}} placeholder="寫下讓你感到委屈、生氣或困惑的對方行為…" aria-label="寫下讓你在意的事"></textarea><span className="char-count">${thought.length} / 500</span></div><div className="field-label">此刻比較接近哪種感受？<span className="hint">選一個就好</span></div><div className="emotion-list">${EMOTIONS.map(item=>html`<button key=${item} className=${`emotion-chip ${emotion===item?'selected':''}`} onClick=${()=>setEmotion(item)} aria-pressed=${emotion===item}>${item}</button>`)}</div><div className="field-label intensity-head"><span>感受有多強烈？</span><span className="intensity-val">${intensity} / 10</span></div><input type="range" min="1" max="10" value=${intensity} onInput=${e=>setIntensity(Number(e.target.value))} aria-label="情緒強度"/><div className="range-scale"><span>輕輕的</span><span>很強烈</span></div></article>
+            <div className=${`engine ${busy?'is-processing':''}`}><div className="engine-flow"><i className="flow-particle"></i><i className="flow-particle"></i><i className="flow-particle"></i></div><div className="engine-kicker">THE SOFT SHIFT</div><div className="engine-visual" aria-hidden="true"><${Cog} className="gear-ring" strokeWidth=${1.1}/><${Cog} className="gear-ring small" strokeWidth=${1.3}/><span className="gear-dot"></span><div className="heart-core"><${Heart} size=${24} fill="rgba(255,255,255,.92)" strokeWidth=${1.4}/></div></div><button className="engine-button" onClick=${()=>transform()} disabled=${busy} aria-live="polite">${busy?html`<${Waves} size=${13}/> 正在轉化…`:html`<${WandSparkles} size=${14}/> 啟動轉化`}<${ArrowRight} size=${13}/></button><p className="engine-hint">讓感受先被看見，<br/>再一起找找背後的需要。</p></div>
+            <article className=${`panel output-panel ${glow?'glow':''}`}><div className="panel-header"><div className="panel-icon"><${MessageCircleHeart} size=${21}/></div><div><div className="step-label">02 · REFRAME</div><h2 className="panel-title">換個角度思考</h2><p className="panel-desc">多一種理解，不代表你必須接受傷害。</p></div></div><${AnimatePresence} mode="wait">${result?html`<${motion.div} key=${result.createdAt} className="result-content" initial=${{opacity:0,y:12,filter:'blur(4px)'}} animate=${{opacity:1,y:0,filter:'blur(0px)'}} exit=${{opacity:0,y:-8}} transition=${{duration:.42,ease:'easeOut'}}><div className="result-topline"><span className="switched-pill"><${Check} size=${12}/>視角已切換</span><span className="emotion-note">${result.feeling} · ${result.intensity}/10</span></div><div className="insight-box"><div className="insight-label"><${Waves} size=${14}/>冰山下的潛台詞</div><p>${result.iceberg}</p></div><div className="insight-box intent"><div className="insight-label"><${Lightbulb} size=${14}/>行為背後的可能需要</div><p>${result.intent}</p></div><div className="script-box"><div className="insight-label"><${HandHeart} size=${14}/>你可以嘗試的一句話</div><p className="script-text">「${result.script}」</p><button className="copy-button" onClick=${()=>copyText(result.script)}><${Copy} size=${12}/>複製這句話</button></div><div className="result-actions"><button className="text-action" onClick=${saveCurrent}><${BookmarkPlus} size=${13}/>收藏這份理解</button><button className="text-action" onClick=${()=>exportCard(result)}><${Download} size=${13}/>匯出分享圖卡</button></div></${motion.div}>`:html`<${motion.div} key="empty" className="empty-state" initial=${{opacity:0}} animate=${{opacity:1}} exit=${{opacity:0}}><div className="empty-illustration"><${Heart} size=${27} strokeWidth=${1.5}/></div><p className="empty-title">讓理解，從一個好奇開始</p><p className="empty-copy">啟動轉化後，這裡會陪你看看<br/>行為背後可能還有哪些故事。</p></${motion.div}>`}</${AnimatePresence}></article>
+          </section>
+          <div className="safe-note"><${ShieldCheck} size=${14}/><span>這裡提供的是一種可能的觀點，不是對對方的診斷，也不會替不尊重或傷害行為開脫。若互動讓你不安全，先照顧自己、尋求可信任的支持。</span></div>
+          <section className="history-section"><div className="history-head"><div className="history-title-wrap"><div className="history-mark"><${History} size=${19}/></div><div><h2 className="history-title">同理心轉化紀錄牆</h2><div className="history-subtitle">把曾經看見的理解，留給未來的自己</div></div></div><div className="history-tools">${history.length?html`<span className="history-count">${history.length} 則收藏</span><button className="history-tool" onClick=${()=>exportText(history)}><${FileText} size=${13}/>匯出文字</button><button className="history-tool" onClick=${clearHistory}><${Trash2} size=${13}/>清空</button>`:html`<span className="history-count">存在這台裝置</span>`}</div></div>${history.length?html`<div className="history-grid">${history.map(row=>html`<article key=${row.id} className="history-card"><div className="history-original"><b>原本的想法</b>${row.text}</div><div className="history-angle"><b>換個角度</b>${row.iceberg}</div><div className="history-meta"><span>${new Date(row.createdAt).toLocaleDateString('zh-TW')} · ${row.feeling || '已收藏'}</span><button className="history-delete" onClick=${()=>removeRecord(row.id)} aria-label="移除此則紀錄"><${X} size=${13}/></button></div></article>`)}</div>`:html`<div className="history-empty"><${Sun} size=${18}/>每一次轉化都可以成為提醒：先理解自己的感受，再選擇怎麼回應。<br/>完成轉化後，收藏的內容會出現在這裡。</div>`}</section>
+        </main>
+        <footer className="footer"><span>同理，是理解的練習；界線，是照顧自己的方式。</span><span>Empathy Converter · 你的紀錄只保存在此裝置的瀏覽器</span></footer>
+        <${AnimatePresence}>${toast?html`<${motion.div} className="toast" role="status" initial=${{opacity:0,y:10}} animate=${{opacity:1,y:0}} exit=${{opacity:0,y:10}} transition=${{duration:.2}}><${Sparkles} size=${14} color="#efc183"/>${toast}</${motion.div}>`:null}</${AnimatePresence}>
+      </div>`;
+    }
+    createRoot(document.getElementById('root')).render(React.createElement(App));
+  </script>
+</body>
+</html>
