@@ -153,45 +153,23 @@
 
     function makeCustomLevel(text) {
       const value = text.trim();
-      const has = (...words) => words.some(word => value.includes(word));
-      let surface = value.length > 64 ? value.slice(0, 64) + '…' : value;
+      let surface = value;
       if (!/[！!？?。]$/.test(surface)) surface += '。';
-      let truth, choices, nvc, glyph, targetYaw, targetGear;
-      if (has('加班','工作','賺錢','忙','陪','家')) {
-        truth = '也許對方正努力守住某種安全感，卻沒有看見你此刻真正需要的陪伴。這是一個可以一起確認的假設，不是替任何人下定論。';
-        choices = ['他根本不在乎你，這件事沒有其他角度。', '他可能在用忙碌承擔責任；同時，你的陪伴需求也值得被說出來。', '你只要忍耐，不需要提出任何需要。'];
-        nvc = '我在意我們的關係。當＿＿發生時，我感到＿＿；我需要＿＿。你願意和我一起找一個彼此都做得到的方法嗎？'; glyph = '盾';
-      } else if (has('吼','大叫','生氣','失控','無理取鬧','情緒')) {
-        truth = '也許強烈的防衛反應連著某種尚未被聽見的害怕或受傷。猜測不等於診斷；安全與界線同樣重要。';
-        choices = ['他天生就是壞人，不必再聽。', '他可能正被某種感受觸發；等安全平靜後再了解，同時說清楚不接受的行為。', '如果你不再表達感受，問題就會自動消失。'];
-        nvc = '剛才的＿＿讓我感到＿＿。我想理解你當時的感受，也需要我們用不互相傷害的方式談。'; glyph = '心';
-      } else if (has('主管','長輩','挑剔','干涉','管','控制')) {
-        truth = '也許對方用控制降低不確定感，或用嚴格表達關心。理解可能的動機，不代表你必須放棄自己的界線。';
-        choices = ['對方完全是為你好，你應該全部接受。', '對方可能對失控感到不安；你可以理解顧慮，也清楚說明自己的界線。', '對方一定有惡意，立刻用同樣方式回擊。'];
-        nvc = '當＿＿發生時，我會感到＿＿。我願意聽你的顧慮，也希望我們一起說清楚彼此的責任範圍。'; glyph = '燈';
-      } else {
-        truth = '這句話背後可能有未被滿足的需要、疲憊或不同的期待；先保留好奇，向當事人確認，會比替對方下定論更接近理解。';
-        choices = ['我已經知道對方的動機，不必再確認。', '我可以先描述自己的感受與需要，再好奇地詢問對方真正擔心什麼。', '只要把情緒壓下去，彼此就會自然理解。'];
-        nvc = '當＿＿發生時，我感到＿＿，因為我需要＿＿。你願意告訴我，你當時最在意的是什麼嗎？'; glyph = '光';
-      }
       let seed = 0; for (const c of value) seed = (seed * 31 + c.charCodeAt(0)) >>> 0;
-      targetYaw = ((seed % 140) / 100) - .7; targetGear = 35 + (seed % 55);
-      const roomKey = glyph === '盾' ? 'desk' : glyph === '心' ? 'armor' : 'office';
-      const roomTitle = roomKey === 'desk' ? '你的深夜書桌' : roomKey === 'armor' ? '你的防衛空間' : '你的關係現場';
-      const clues = roomKey === 'desk' ? [
-        { type: 'lamp', title: '仍亮著的燈', text: '這個情境裡，可能有人還在努力承擔；也留意努力是否讓重要的需要被錯過。', position: [-3.15, -.55, .15] },
-        { type: 'laptop', title: '沒有合上的工作', text: '忙碌可能承載責任，也可能成為彼此難以靠近的距離。這是可以詢問的假設。', position: [-.65, -.55, .05] },
-        { type: 'mug', title: '放涼的杯子', text: '日常留下的小線索提醒我們：自己的感受與陪伴需要，都值得被說出來。', position: [1.85, -.55, .2] }
-      ] : roomKey === 'armor' ? [
-        { type: 'armor', title: '繃緊的盔甲', text: '防衛也許曾經有用途，但現在仍需要清楚而安全的界線。', position: [-3.05, -.55, .15] },
-        { type: 'mirror', title: '裂開的鏡面', text: '舊經驗可能影響此刻，但不能只靠猜測替任何人下診斷。', position: [-.55, -.52, .05] },
-        { type: 'letter', title: '沒寄出的話', text: '等彼此安全、平靜後，可以好奇詢問對方當時真正擔心什麼。', position: [1.95, -.55, .2] }
-      ] : [
-        { type: 'clock', title: '牆上的時鐘', text: '壓力或怕出錯可能在場；理解原因不代表放棄自己的界線。', position: [-3.05, -.55, .15] },
-        { type: 'document', title: '修改過的文件', text: '先問清楚對方真正的顧慮，再協商彼此負責的範圍。', position: [-.55, -.55, .05] },
-        { type: 'photo', title: '桌角的照片', text: '關係不只眼前一刻；你可以理解對方，也保留自己的需要。', position: [1.95, -.55, .2] }
+      const targetYaw = ((seed % 140) / 100) - .7;
+      const targetGear = 35 + (seed % 55);
+      const glyph = '光';
+      const roomKey = 'custom';
+      const roomTitle = '情境觀察室 · 你的故事';
+      const truth = '你描述的是目前看見的情況；對方實際的處境與原因，仍需要由對方說明。壓力、疲憊、變動或需要支持，都只是可以溫柔確認的可能性。';
+      const choices = ['我已經知道對方為什麼這樣，不必再確認。', '對方可能正面臨一些壓力或需要；我可以帶著好奇確認，也照顧自己的感受。', '只要理解對方的處境，就不必在意自己的感受或界線。'];
+      const nvc = '我注意到＿＿。我有些＿＿，也想了解你最近是不是正面臨什麼；如果你願意，可以和我說說嗎？';
+      const clues = [
+        { type: 'lamp', title: '看見的事實', text: '先分辨自己實際看見或聽見的事，和對原因的猜測；你的描述會一路留在這個自訂場景裡。', position: [-3.15, -.55, .15] },
+        { type: 'mirror', title: '尚待確認的可能', text: '對方或許正面對壓力、變動或需要支持；這些只是可能，最可靠的方式仍是留空間讓對方自己說。', position: [-.55, -.52, .05] },
+        { type: 'letter', title: '你的感受與界線', text: '理解對方不必抹去你的感受。也想想自己需要什麼，並保留安全、清楚的界線。', position: [1.95, -.55, .2] }
       ];
-      return { title: '自訂心靈結晶', subtitle: '從你的現實情境開始', tag: '自訂 · 僅在此頁暫存', surface, context: '先把讓你卡住的一句話放進心靈鏡界。它不會被傳送到伺服器。', truth, options: choices, answer: 1, nvc, targetYaw, targetGear, glyph, roomKey, roomTitle, clues };
+      return { title: '自訂情境', subtitle: '從你描述的處境開始', tag: '自訂 · 僅在此頁暫存', surface, context: `你描述的情況：${value}`, truth, options: choices, answer: 1, nvc, targetYaw, targetGear, glyph, roomKey, roomTitle, clues };
     }
 
     function makeReframe(text) {
@@ -384,6 +362,8 @@
         ? { wall:'#252c3b', floor:'#342622', wood:'#674833', trim:'#d18d58', light:'#efb76d', shadow:'#101724' }
         : roomKey === 'armor'
           ? { wall:'#202a39', floor:'#242833', wood:'#3c4752', trim:'#bb7064', light:'#9ad6e5', shadow:'#0d1420' }
+          : roomKey === 'custom'
+            ? { wall:'#1d303b', floor:'#202d35', wood:'#344d57', trim:'#7fc3c9', light:'#9bdbe2', shadow:'#101b24' }
           : { wall:'#33343a', floor:'#302b25', wood:'#554638', trim:'#c19a65', light:'#e4c38b', shadow:'#151821' };
       const wallDecor = roomKey === 'desk' ? h(React.Fragment,null,
         h('mesh',{position:[-2.2,1.55,-3.02]},h('boxGeometry',{args:[2.45,1.55,.13]}),h('meshStandardMaterial',{color:'#4b596d',metalness:.42,roughness:.42})),
@@ -399,6 +379,10 @@
         ...[-2.2,0,2.2].map((x,i)=>h('mesh',{key:i,position:[x,1.3,-2.86]},h('boxGeometry',{args:[.065,2.25,.08]}),h('meshStandardMaterial',{color:i===1?'#bd7064':'#61788a',emissive:i===1?'#7e2f35':'#244b60',emissiveIntensity:.45}))),
         h('mesh',{position:[0,2.58,-2.86]},h('boxGeometry',{args:[5.6,.07,.08]}),h('meshStandardMaterial',{color:'#8c9aa5',metalness:.75})),
         h('mesh',{position:[0,.15,-2.83]},h('boxGeometry',{args:[5.6,.07,.08]}),h('meshStandardMaterial',{color:'#8c9aa5',metalness:.75}))
+      ) : roomKey === 'custom' ? h(React.Fragment,null,
+        h('mesh',{position:[0,1.45,-3.0]},h('torusGeometry',{args:[1.05,.055,10,64]}),h('meshStandardMaterial',{color:'#7fc3c9',metalness:.62,roughness:.25,emissive:'#317f8b',emissiveIntensity:.45})),
+        h('mesh',{position:[0,1.45,-3.03]},h('circleGeometry',{args:[.88,48]}),h('meshBasicMaterial',{color:'#244b58',transparent:true,opacity:.38,side:THREE.DoubleSide})),
+        ...[-1,1].map((x,i)=>h('mesh',{key:i,position:[x*2.65,1.42,-2.98]},h('circleGeometry',{args:[.12,20]}),h('meshBasicMaterial',{color:i?'#ffc27c':'#9bdbe2',transparent:true,opacity:.8})))
       ) : h(React.Fragment,null,
         h('mesh',{position:[-3.0,1.22,-2.98]},h('boxGeometry',{args:[1.95,2.45,.44]}),h('meshStandardMaterial',{color:'#55493d',roughness:.62})),
         ...[-.7,0,.7].map((y,i)=>h('mesh',{key:i,position:[-3.0,y,-2.73]},h('boxGeometry',{args:[1.8,.075,.46]}),h('meshStandardMaterial',{color:'#b28a5d',metalness:.38}))),
@@ -412,6 +396,9 @@
         ...[-3.05,-.55,1.95].map((x,i)=>h('group',{key:i,position:[x,-1.02,-.05]},
           h('mesh',{position:[0,0,0]},h('cylinderGeometry',{args:[.82,.9,.42,8]}),h('meshStandardMaterial',{color:i===1?'#4c5860':'#39424c',metalness:.66,roughness:.34})),
           h('mesh',{position:[0,.22,0]},h('cylinderGeometry',{args:[.74,.8,.08,8]}),h('meshStandardMaterial',{color:'#697783',metalness:.65,roughness:.3}))))
+      ) : roomKey === 'custom' ? h(React.Fragment,null,
+        h('mesh',{position:[0,-1.51,-1.2],rotation:[-Math.PI/2,0,0]},h('circleGeometry',{args:[3.15,64]}),h('meshStandardMaterial',{color:'#19313c',roughness:.88,transparent:true,opacity:.85})),
+        h('mesh',{position:[0,-1.38,-1.2]},h('cylinderGeometry',{args:[.62,.78,.22,48]}),h('meshStandardMaterial',{color:'#35555c',metalness:.5,roughness:.36,emissive:'#1b4149',emissiveIntensity:.25}))
       ) : h(React.Fragment,null,
         h('mesh',{position:[0,-.79,-.22]},h('boxGeometry',{args:[7.2,.18,1.6]}),h('meshStandardMaterial',{color:palette.wood,roughness:.48,metalness:.18})),
         ...[-3.15,3.15].map((x,i)=>h('mesh',{key:i,position:[x,-1.2,-.18]},h('boxGeometry',{args:[.19,.74,.2]}),h('meshStandardMaterial',{color:palette.wood,roughness:.54}))),
@@ -558,11 +545,11 @@
           ),
           h('div',{style:{height:1,background:'linear-gradient(90deg,transparent,rgba(156,217,239,.16),transparent)',margin:'-2px 0 -2px'}}),
           h('details',{style:{borderRadius:14,border:'1px solid rgba(190,221,255,.09)',background:'rgba(255,255,255,.018)',padding:'12px 13px'}},
-            h('summary',{style:{cursor:'pointer',listStyle:'none',fontSize:11,color:'#c4d0df',display:'flex',justifyContent:'space-between',alignItems:'center'}},h('span',null,'✦　自訂一段現實中的衝突'),h('span',{style:{color:'#74869e'}},'＋')),
+            h('summary',{style:{cursor:'pointer',listStyle:'none',fontSize:11,color:'#c4d0df',display:'flex',justifyContent:'space-between',alignItems:'center'}},h('span',null,'✦　描述一個你在意的情境'),h('span',{style:{color:'#74869e'}},'＋')),
             h('form',{onSubmit:startCustom,style:{marginTop:12,display:'flex',flexDirection:'column',gap:9}},
-              h('textarea',{value:customText,onChange:e=>setCustomText(e.target.value),maxLength:160,rows:3,placeholder:'例如：你總是不聽我說完……',style:{resize:'vertical',borderRadius:11,border:'1px solid rgba(190,221,255,.13)',background:'rgba(5,10,20,.34)',padding:11,color:'#e3e9f2',fontSize:11,lineHeight:1.6,outline:'none'}}),
-              h('div',{style:{fontSize:9,color:'#76859b',lineHeight:1.6}},'依關鍵字在此瀏覽器生成一個同理假設；文字僅暫存在本頁，不會上傳。不是心理判斷。'),
-              h('button',{type:'submit',disabled:!customText.trim(),style:{borderRadius:11,border:'1px solid rgba(129,207,232,.19)',padding:'9px 12px',background:customText.trim()?'rgba(111,207,234,.11)':'rgba(255,255,255,.025)',color:customText.trim()?'#a9e5f4':'#64728a',fontSize:10,cursor:customText.trim()?'pointer':'not-allowed'}},'生成專屬情緒結晶　↗')
+              h('textarea',{value:customText,onChange:e=>setCustomText(e.target.value),maxLength:300,rows:4,placeholder:'可以寫幾句話，描述對方最近可能遭遇的情況，例如：對方最近同時照顧家人和工作，常常很晚才回訊息，也顯得很疲累。',style:{resize:'vertical',borderRadius:11,border:'1px solid rgba(190,221,255,.13)',background:'rgba(5,10,20,.34)',padding:11,color:'#e3e9f2',fontSize:11,lineHeight:1.6,outline:'none'}}),
+              h('div',{style:{fontSize:9,color:'#76859b',lineHeight:1.6}},'不必只有一句話；描述你觀察到的事或對方可能面臨的處境即可，不需要替對方下定論。文字僅暫存在本頁，不會上傳。'),
+              h('button',{type:'submit',disabled:!customText.trim(),style:{borderRadius:11,border:'1px solid rgba(129,207,232,.19)',padding:'9px 12px',background:customText.trim()?'rgba(111,207,234,.11)':'rgba(255,255,255,.025)',color:customText.trim()?'#a9e5f4':'#64728a',fontSize:10,cursor:customText.trim()?'pointer':'not-allowed'}},'進入自訂情境 3D 練習　↗')
             )
           ),
           h('div',{style:{fontSize:9,color:'#637189',textAlign:'center',paddingBottom:1}},scanned?'拖曳旋轉視角　·　滾輪縮放　·　點擊冷藍結晶':'拖曳環顧場景　·　點擊發光線索　·　滾輪縮放')
@@ -601,7 +588,7 @@
             h('div',{style:{marginTop:13,padding:'12px 13px',borderRadius:15,border:'1px solid rgba(255,189,125,.18)',background:'rgba(255,179,103,.055)'}},
               h('div',{style:{fontSize:11,color:'#ffd39b',fontWeight:650,marginBottom:5}},'練習界線'),
               h('p',{style:{fontSize:11,color:'#d0c9c1',lineHeight:1.75,margin:0}},'這是在提出可能性，不是斷定對方心理或替對方診斷。理解原因不等於替傷人行為開脫；你仍可以設下界線、保護自己。'),
-              h('p',{style:{fontSize:10,color:'#9caac0',lineHeight:1.7,margin:'8px 0 0'}},'自訂情境會依關鍵字在你的瀏覽器本機生成，不會上傳；結果只是練習假設，不能當作心理判斷。')
+              h('p',{style:{fontSize:10,color:'#9caac0',lineHeight:1.7,margin:'8px 0 0'}},'自訂情境可以用幾句話描述對方可能遭遇的處境；內容會保留在獨立的 3D 場景中，不會套用前三章或上傳。練習提示只是可能性，不是心理判斷。')
             ),
             h('button',{type:'button',onClick:()=>setGuideOpen(false),style:{width:'100%',marginTop:14,border:0,borderRadius:14,padding:'12px 16px',background:'linear-gradient(110deg,#80d4ec,#b0e5e6)',color:'#102033',fontWeight:650,fontSize:12,cursor:'pointer'}},'知道了，開始練習　↗')
           )) : null)
