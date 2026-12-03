@@ -38,6 +38,28 @@
     .scroll-soft { scrollbar-width: thin; scrollbar-color: rgba(174,225,255,.24) transparent; }
     .scroll-soft::-webkit-scrollbar { width: 4px; }
     .scroll-soft::-webkit-scrollbar-thumb { background: rgba(174,225,255,.24); border-radius: 9px; }
+    .waiting-backdrop { background: radial-gradient(ellipse at 50% 48%, #142033 0%, #0d1525 47%, #090e1c 100%); }
+    .home-main { position: fixed; inset: 145px 0 0; z-index: 24; display: grid; place-items: center; overflow-y: auto; padding: 0 22px 24px; }
+    .home-card { width: min(760px, 100%); max-height: 100%; overflow-y: auto; border-radius: 30px; padding: clamp(24px, 4.4vw, 42px); background: linear-gradient(145deg, rgba(16,25,43,.94), rgba(10,16,30,.91)); border-color: rgba(166,219,239,.18); box-shadow: 0 28px 100px rgba(0,0,0,.38), inset 0 1px 0 rgba(255,255,255,.07); }
+    .home-eyebrow { display: flex; align-items: center; gap: 9px; color: #a4e5f2; font-size: 10px; letter-spacing: .16em; }
+    .home-eyebrow::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: #93deed; box-shadow: 0 0 14px rgba(125,220,240,.62); }
+    .home-title { margin: 18px 0 10px; color: #f4f6fa; font-size: clamp(30px, 4.1vw, 43px); font-weight: 650; line-height: 1.28; letter-spacing: .015em; white-space: pre-line; }
+    .home-description { max-width: 590px; margin: 0; color: #b6c4d4; font-size: 14px; line-height: 1.85; }
+    .home-form { display: flex; flex-direction: column; gap: 12px; margin-top: 28px; }
+    .home-label { color: #e2edf0; font-size: 14px; font-weight: 600; }
+    .home-textarea { width: 100%; min-height: 176px; resize: vertical; border: 1px solid rgba(174,220,237,.2); border-radius: 18px; background: rgba(4,10,20,.48); padding: 17px 18px; color: #f0f4f7; font-size: 16px; line-height: 1.8; outline: none; transition: border-color .2s, box-shadow .2s, background .2s; }
+    .home-textarea::placeholder { color: #73839a; }
+    .home-textarea:focus-visible { border-color: rgba(142,222,239,.65); background: rgba(5,12,22,.72); box-shadow: 0 0 0 4px rgba(111,207,234,.09); }
+    .home-meta { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; color: #8e9db1; font-size: 11px; line-height: 1.65; }
+    .home-meta-count { flex-shrink: 0; color: #a9c3d0; font-variant-numeric: tabular-nums; }
+    .home-submit { display: flex; align-items: center; justify-content: center; gap: 12px; min-height: 58px; border: 1px solid rgba(180,232,240,.28); border-radius: 16px; padding: 13px 18px; background: linear-gradient(110deg, #83d8ea, #c4e9de 53%, #ffd09a); color: #14202c; font-size: 15px; font-weight: 750; letter-spacing: .025em; cursor: pointer; box-shadow: 0 10px 34px rgba(100,204,226,.18); transition: transform .18s ease, box-shadow .18s ease, opacity .18s ease; }
+    .home-submit:not(:disabled):hover { transform: translateY(-2px); box-shadow: 0 14px 42px rgba(100,204,226,.25); }
+    .home-submit:focus-visible { outline: 2px solid #d7f6ff; outline-offset: 3px; }
+    .home-submit:disabled { border-color: rgba(190,221,255,.08); background: rgba(142,163,191,.13); color: #75849a; box-shadow: none; cursor: not-allowed; }
+    .home-privacy { display: flex; align-items: center; justify-content: center; gap: 7px; margin: 0; color: #91a2b4; font-size: 11px; line-height: 1.65; text-align: center; }
+    .home-privacy-mark { color: #a9dfdb; }
+    .mobile-chapters { scrollbar-width: none; }
+    .mobile-chapters::-webkit-scrollbar { display: none; }
     .guide-backdrop { position: fixed; inset: 0; z-index: 100; display: grid; place-items: center; padding: 20px; background: rgba(4,8,17,.78); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
     .guide-dialog { width: min(620px, 100%); max-height: min(84dvh, 760px); overflow-y: auto; border-radius: 24px; padding: 22px; }
     .guide-step { display: grid; grid-template-columns: 34px 1fr; gap: 12px; padding: 13px; border: 1px solid rgba(190,221,255,.1); border-radius: 16px; background: rgba(255,255,255,.025); }
@@ -56,14 +78,28 @@
       .mobile-pane { top: auto !important; left: 12px !important; right: 12px !important; bottom: 12px !important; width: auto !important; max-height: min(48dvh, 420px); border-radius: 22px !important; }
       .mobile-header { top: 12px !important; left: 12px !important; right: 12px !important; }
       .mobile-chapters { top: 78px !important; left: 12px !important; right: 12px !important; width: auto !important; }
+      .mobile-chapters { flex-wrap: nowrap !important; justify-content: flex-start !important; overflow-x: auto; }
       .mobile-progress { display: none !important; }
+      .home-main { inset: 132px 0 0; padding: 0 12px 14px; }
+      .home-card { width: min(640px, 100%); border-radius: 25px; padding: clamp(21px, 5vw, 32px); }
+      .home-title { font-size: clamp(28px, 7.2vw, 36px); }
+      .home-description { font-size: 13px; }
+      .home-form { margin-top: 22px; gap: 11px; }
+      .home-textarea { min-height: clamp(150px, 22dvh, 205px); font-size: 16px; }
+      .mobile-header { right: 118px !important; gap: 10px !important; }
+      .mobile-header > div:first-child { width: 36px !important; height: 36px !important; border-radius: 13px !important; }
+      .mobile-header > div:first-child span { font-size: 20px !important; }
+      .mobile-header > div:nth-child(2) > div:last-child { font-size: 15px !important; }
+      .mobile-utility { gap: 4px !important; }
+      .mobile-utility .guide-button { padding: 0 9px !important; font-size: 10px !important; }
+      .mobile-utility > button:last-child { width: 34px !important; height: 34px !important; }
       .guide-backdrop { padding: 10px; }
       .guide-dialog { max-height: 92dvh; border-radius: 20px; padding: 17px; }
       .guide-step { padding: 11px; gap: 10px; }
       .reframe-backdrop { padding: 10px; }
       .reframe-dialog { max-height: 92dvh; border-radius: 21px; padding: 17px; }
     }
-    @media (max-width: 420px) { .chapter-chip { padding: 7px 9px !important; font-size: 10px !important; } }
+    @media (max-width: 420px) { .chapter-chip { padding: 7px 9px !important; font-size: 10px !important; } .home-card { padding: 20px 17px; border-radius: 22px; } .home-meta { font-size: 10px; } .home-submit { min-height: 54px; font-size: 14px; } }
   </style>
   <script type="importmap">
     {
@@ -755,8 +791,9 @@
 
       const status = !hasStarted ? '等待描述情境 · 尚未生成 3D 場景' : stage === 3 ? '心靈共振完成' : aligned ? '情感調頻 · 選擇理解' : scanned ? '調整視角，找到共鳴' : `探索情境線索 · ${cluesFound.length}/${current.clues.length}`;
       return h(React.Fragment, null,
-        h('div', { className: 'scene-wrap', style: !hasStarted ? { background:`radial-gradient(ellipse at 50% 44%, ${WAITING_SCENE_PROFILE.palette.wall} 0%, ${WAITING_SCENE_PROFILE.palette.shadow} 72%, #090e1c 100%)` } : current.roomKey === 'custom' && current.sceneProfile?.palette ? { background:`radial-gradient(ellipse at 50% 44%, ${current.sceneProfile.palette.wall} 0%, ${current.sceneProfile.palette.shadow} 72%, #090e1c 100%)` } : undefined }, h('div', { className: 'tiny-grid', style:{position:'absolute',inset:0,opacity:hasStarted ? .35 : .12,pointerEvents:'none'} }),
-          h(Scene, { scanned, aligned, completed: stage===3, resonance, gearAngle, onScan: scan, glyph: current.glyph, controlsRef, setCameraYaw, roomKey:hasStarted?current.roomKey:'waiting', clues:hasStarted?current.clues:[], cluesFound, onClue:discoverClue, sceneProfile:hasStarted?current.sceneProfile:WAITING_SCENE_PROFILE })),
+        h('div', { className: `scene-wrap ${hasStarted ? 'active-scene' : 'waiting-backdrop'}`, style: hasStarted && current.roomKey === 'custom' && current.sceneProfile?.palette ? { background:`radial-gradient(ellipse at 50% 44%, ${current.sceneProfile.palette.wall} 0%, ${current.sceneProfile.palette.shadow} 72%, #090e1c 100%)` } : undefined },
+          hasStarted ? h('div', { className: 'tiny-grid', style:{position:'absolute',inset:0,opacity:.35,pointerEvents:'none'} }) : null,
+          hasStarted ? h(Scene, { scanned, aligned, completed: stage===3, resonance, gearAngle, onScan: scan, glyph: current.glyph, controlsRef, setCameraYaw, roomKey:current.roomKey, clues:current.clues, cluesFound, onClue:discoverClue, sceneProfile:current.sceneProfile }) : null),
         h('header', { className: 'mobile-header', style: {position:'fixed',top:24,left:28,zIndex:20,display:'flex',alignItems:'center',gap:14,right:388,pointerEvents:'none'} },
           h('div', { style:{width:42,height:42,borderRadius:15,display:'grid',placeItems:'center',background:'linear-gradient(145deg,rgba(139,225,246,.18),rgba(255,190,121,.13))',border:'1px solid rgba(195,232,255,.2)',boxShadow:'0 0 30px rgba(92,202,236,.12)',flexShrink:0} }, h('span',{style:{fontSize:23,color:'#c3ecf5',lineHeight:1}},'✧')),
           h('div', null, h('div',{className:'eyebrow',style:{fontSize:9,color:'#93a5c4',marginBottom:4}},'EMPATHY CONVERTER 3D'), h('div',{style:{fontSize:17,fontWeight:600,letterSpacing:'.04em',color:'#f1f1f5'}},'心靈鏡界')),
@@ -774,18 +811,19 @@
         ),
         h('div',{className:'mobile-progress desktop-only',style:{position:'fixed',top:25,left:'50%',transform:'translateX(-50%)',zIndex:20,display:hasStarted?'flex':'none',alignItems:'center',gap:10,color:'#94a4bd',fontSize:10,letterSpacing:'.1em'}},
           h('span',null,'SCAN'),h('i',{style:{width:32,height:1,background:scanned?'#9bdbef':'rgba(170,196,224,.24)'}}),h('span',null,'ALIGN'),h('i',{style:{width:32,height:1,background:aligned?'#ffc27c':'rgba(170,196,224,.24)'}}),h('span',null,'REFRAME')),
-        !hasStarted ? h(motion.aside,{className:'glass mobile-pane scroll-soft',initial:{opacity:0,x:18},animate:{opacity:1,x:0},transition:{duration:.45,ease:'easeOut'},style:{position:'fixed',top:102,right:24,bottom:24,width:326,zIndex:25,borderRadius:25,padding:'22px 20px 20px',overflowY:'auto',display:'flex',flexDirection:'column',gap:13}},
-          h('div',{className:'eyebrow',style:{fontSize:9,color:'#9edced',letterSpacing:'.14em'}},'自訂情境 · 本機生成'),
-          h('h1',{style:{fontSize:22,lineHeight:1.35,margin:0,fontWeight:620,color:'#f1f4f5'}},'先描述情境，再生成 3D 房間'),
-          h('p',{style:{fontSize:12,color:'#aebdca',lineHeight:1.75,margin:0}},'寫下你觀察到的處境。送出後，頁面才會依文字中明確出現的線索安排房間、燈光與物件；無法分類時會先保持簡潔中性。'),
-          h('form',{onSubmit:startCustom,style:{display:'flex',flexDirection:'column',gap:9,marginTop:2}},
-            h('label',{htmlFor:'scenario-input',style:{fontSize:11,color:'#d7e4e7'}},'你想理解的情境'),
-            h('textarea',{id:'scenario-input',value:customText,onChange:e=>setCustomText(e.target.value),maxLength:300,rows:5,placeholder:'例如：最近要照顧家人，工作也很忙，常常很疲累。',style:{resize:'vertical',minHeight:116,borderRadius:13,border:'1px solid rgba(190,221,255,.15)',background:'rgba(5,10,20,.35)',padding:'12px 13px',color:'#e5edf0',fontSize:12,lineHeight:1.7,outline:'none'}}),
-            h('div',{style:{display:'flex',justifyContent:'space-between',gap:10,fontSize:9,color:'#8192a4',lineHeight:1.6}},h('span',null,'只在本頁處理，不會上傳或保存'),h('span',null,`${customText.length}/300`)),
-            h('button',{type:'submit',disabled:!customText.trim(),style:{borderRadius:13,border:'1px solid rgba(129,207,232,.2)',padding:'12px 13px',background:customText.trim()?'linear-gradient(110deg,rgba(111,207,234,.2),rgba(191,225,211,.16))':'rgba(255,255,255,.025)',color:customText.trim()?'#d1f0f0':'#64728a',fontSize:11,fontWeight:600,cursor:customText.trim()?'pointer':'not-allowed'}},'生成我的情境 3D 場景　↗')
-          ),
-          h('div',{style:{height:1,background:'linear-gradient(90deg,transparent,rgba(156,217,239,.16),transparent)',margin:'2px 0'}}),
-          h('p',{style:{fontSize:10,color:'#8392a3',lineHeight:1.7,margin:0}},'也可以直接選上方三章，體驗原有的情境、導覽與轉念流程。自訂場景只代表文字線索，不推測當事人的真實心理。')
+        !hasStarted ? h(motion.main,{className:'home-main',initial:{opacity:0,y:12},animate:{opacity:1,y:0},transition:{duration:.42,ease:'easeOut'},'aria-labelledby':'home-title'},
+          h(motion.section,{className:'glass home-card scroll-soft',initial:{scale:.985},animate:{scale:1},transition:{duration:.4,ease:'easeOut'}},
+            h('div',{className:'home-eyebrow'},'自訂情境 · 本機生成'),
+            h('h1',{id:'home-title',className:'home-title'},'先寫下情境，\n再看見另一種可能'),
+            h('p',{className:'home-description'},'描述一件你在意的事。送出後，心靈鏡界才會依文字中明確出現的線索，生成專屬的 3D 房間、燈光與物件。'),
+            h('form',{className:'home-form',onSubmit:startCustom},
+              h('label',{className:'home-label',htmlFor:'scenario-input'},'最近發生了什麼？'),
+              h('textarea',{id:'scenario-input',className:'home-textarea',value:customText,onChange:e=>setCustomText(e.target.value),maxLength:300,rows:5,placeholder:'例如：最近同時照顧家人和工作，常常忙到很晚，也覺得有點疲累。','aria-describedby':'scenario-help scenario-count'}),
+              h('div',{className:'home-meta'},h('span',{id:'scenario-help'},'不必替任何人下定論，寫下你觀察到的情況就好。'),h('span',{id:'scenario-count',className:'home-meta-count','aria-live':'polite'},`${customText.length}/300`)),
+              h('button',{type:'submit',className:'home-submit',disabled:!customText.trim()},'生成我的情境空間',h('span',{'aria-hidden':true},'↗')),
+              h('p',{className:'home-privacy'},h('span',{className:'home-privacy-mark','aria-hidden':true},'✦'),h('span',null,'文字只在本頁處理，不會上傳或保存。'))
+            )
+          )
         ) : null,
         h(motion.aside,{className:'glass mobile-pane scroll-soft',initial:{opacity:0,x:24},animate:{opacity:1,x:0},transition:{duration:.5,ease:'easeOut'},style:{position:'fixed',top:102,right:24,bottom:24,width:326,zIndex:25,borderRadius:25,padding:'20px 20px 18px',overflowY:'auto',display:hasStarted?'flex':'none',flexDirection:'column',gap:16}},
           h('div',{style:{display:'flex',alignItems:'flex-start',justifyContent:'space-between',gap:10}},h('div',null,h('div',{className:'eyebrow',style:{fontSize:9,color:'#9baac2',marginBottom:8}},current.tag),h('h1',{style:{fontSize:22,lineHeight:1.25,margin:0,fontWeight:600,letterSpacing:'.035em'}},current.title),h('p',{style:{fontSize:12,color:'#a0aec4',margin:'6px 0 0'}},current.subtitle),h('p',{style:{fontSize:10,color:'#d1b78f',margin:'8px 0 0',letterSpacing:'.04em'}},current.roomTitle)),h('span',{style:{color:aligned?'#ffc47c':'#89d8ee',fontSize:17,marginTop:3}},aligned?'✦':'◌')),

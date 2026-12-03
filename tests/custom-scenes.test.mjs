@@ -110,12 +110,17 @@ test('custom input remains capped at 300 characters and says text is not uploade
   assert.match(html, /不會上傳或保存/);
 });
 
-test('initial page is a simplified waiting room and custom 3D is activated only after submission', () => {
+test('initial page foregrounds the scenario form and does not mount 3D before input submission', () => {
   assert.match(moduleScript, /const \[hasStarted, setHasStarted\] = useState\(false\)/);
-  assert.match(moduleScript, /roomKey:hasStarted\?current\.roomKey:'waiting'/);
+  assert.match(moduleScript, /className:\s*'home-main'/);
+  assert.match(moduleScript, /className:\s*'home-textarea'/);
+  assert.match(moduleScript, /className:\s*'home-submit'/);
+  assert.match(moduleScript, /先寫下情境，\\n再看見另一種可能/);
+  assert.match(moduleScript, /hasStarted \? h\('div', \{ className: 'tiny-grid'/);
+  assert.match(moduleScript, /hasStarted \? h\(Scene, \{ scanned/);
+  assert.doesNotMatch(moduleScript, /roomKey:hasStarted\?current\.roomKey:'waiting'/);
   assert.match(moduleScript, /setCustomLevel\(makeCustomLevel\(customText\)\); setHasStarted\(true\)/);
-  assert.match(moduleScript, /先描述情境，再生成 3D 房間/);
-  assert.match(moduleScript, /roomKey === 'waiting' \? null/);
+  assert.match(html, /\.waiting-backdrop \{ background: radial-gradient/);
 });
 
 test('three chapters, navigation, reflection flow, and mobile camera remain in place', () => {
