@@ -152,41 +152,47 @@
     function clamp(n, min, max) { return Math.max(min, Math.min(max, n)); }
 
     const CUSTOM_SCENES = {
-      work: { label: '工作與期限', roomTitle: '夜間工作室 · 期限仍亮著', palette: { wall:'#202d3a', floor:'#26282c', wood:'#4b5052', trim:'#d6a467', light:'#f1c17d', shadow:'#101720' }, clues: [
-        { type:'laptop', title:'仍開著的工作螢幕', text:'文字提到工作或職場。螢幕代表這個情境線索，不足以說明任何人的動機或選擇。' },
+      work: { label: '工作與期限', roomTitle: '夜間工作室 · 期限仍亮著', palette: { wall:'#202d3a', floor:'#26282c', wood:'#4b5052', trim:'#d6a467', light:'#f1c17d', shadow:'#101720' }, lighting: { ambientColor:'#8794a3', ambientIntensity:.48, keyColor:'#f2d5a5', keyIntensity:1.18, fillColor:'#52788d', fillIntensity:.34, accentColor:'#ffc77f', accentIntensity:.82, accentPosition:[1.7,1.55,-.45] }, clues: [
+        { type:'laptop', title:'工作筆電', text:'文字提到工作或職場。筆電只呈現可辨認的情境線索，不代表任何人的動機或選擇。' },
         { type:'clock', title:'牆上的期限時鐘', text:'期限與時間是文字中可辨認的線索；實際工作量和壓力程度仍可由當事人補充。' },
         { type:'document', title:'待處理的文件', text:'文件象徵待辦事項，不代表你已知道對方為何忙碌；可以直接詢問需要什麼支持。' }
       ] },
-      care: { label: '照顧與家庭', roomTitle: '家的角落 · 照顧日常', palette: { wall:'#29352f', floor:'#302b27', wood:'#665341', trim:'#c9a47a', light:'#e8c995', shadow:'#151b19' }, clues: [
+      care: { label: '照顧與家庭', roomTitle: '家的角落 · 照顧日常', palette: { wall:'#29352f', floor:'#302b27', wood:'#665341', trim:'#c9a47a', light:'#e8c995', shadow:'#151b19' }, lighting: { ambientColor:'#c4af8d', ambientIntensity:.78, keyColor:'#f1d8ae', keyIntensity:1.03, fillColor:'#a9b996', fillIntensity:.42, accentColor:'#f3d09a', accentIntensity:.48, accentPosition:[2.7,1.35,-1.1] }, clues: [
         { type:'family', title:'家人的合照', text:'文字提到家人或照顧。照片呈現關係線索，不能替任何人判定感受或照顧分工。' },
         { type:'care-kit', title:'放在一旁的照護用品', text:'照護用品呼應照顧情境；實際需求、責任與可用支持，仍需要由當事人說明。' },
         { type:'chair', title:'留著位置的椅子', text:'椅子代表日常生活中的一個位置。若想幫忙，可以先問對方目前最需要哪一種協助。' }
       ] },
-      finance: { label: '經濟與開支', roomTitle: '收支工作檯 · 生活帳本', palette: { wall:'#33312b', floor:'#292822', wood:'#61503a', trim:'#d3b16b', light:'#eccd85', shadow:'#171612' }, clues: [
+      finance: { label: '經濟與開支', roomTitle: '收支整理角 · 生活帳本', palette: { wall:'#33312b', floor:'#292822', wood:'#61503a', trim:'#d3b16b', light:'#eccd85', shadow:'#171612' }, lighting: { ambientColor:'#a49d89', ambientIntensity:.68, keyColor:'#e9d6ac', keyIntensity:.94, fillColor:'#9d9b84', fillIntensity:.3, accentColor:'#e7c67e', accentIntensity:.42, accentPosition:[2.3,1.15,-.7] }, clues: [
         { type:'wallet', title:'攤開的錢包', text:'文字提到金錢或經濟狀況。錢包只是情境象徵，不代表收入、負債或可用資源的實際狀況。' },
         { type:'coins', title:'逐枚整理的硬幣', text:'硬幣對應收支線索；不預設問題的原因，具體情況可以留給當事人說明。' },
         { type:'receipt', title:'還沒整理的帳單', text:'帳單象徵需要處理的開支。若提供協助，先確認對方願意談什麼、需要什麼。' }
       ] },
-      health: { label: '健康與疲憊', roomTitle: '休息室 · 留一盞柔光', palette: { wall:'#263640', floor:'#293238', wood:'#53656a', trim:'#9bc4bd', light:'#a9d9d4', shadow:'#121a20' }, clues: [
+      health: { label: '健康與疲憊', roomTitle: '休息室 · 留一盞柔光', palette: { wall:'#263640', floor:'#293238', wood:'#53656a', trim:'#9bc4bd', light:'#a9d9d4', shadow:'#121a20' }, lighting: { ambientColor:'#a8c2c4', ambientIntensity:.82, keyColor:'#d2e4dc', keyIntensity:.82, fillColor:'#7eaeb2', fillIntensity:.34, accentColor:'#a8d9d4', accentIntensity:.38, accentPosition:[2.5,1.2,-1.0] }, clues: [
         { type:'bed', title:'尚未整理的休息床鋪', text:'文字提到生病、疲憊或休息。床鋪只是場景提示，不是對健康狀況的判斷。' },
         { type:'medicine', title:'床邊的藥盒', text:'藥盒呼應健康線索；不推測病因或嚴重程度，實際狀況以當事人分享為準。' },
         { type:'thermometer', title:'桌上的體溫計', text:'體溫計代表身體照顧。若對方不舒服，可以先詢問是否需要休息或其他協助。' }
       ] },
-      conflict: { label: '爭執與溝通', roomTitle: '對話之間 · 留出一段距離', palette: { wall:'#323039', floor:'#2b292d', wood:'#5b5052', trim:'#c88b83', light:'#e2b09a', shadow:'#17151b' }, clues: [
+      conflict: { label: '爭執與溝通', roomTitle: '對話之間 · 留出一段距離', palette: { wall:'#323039', floor:'#2b292d', wood:'#5b5052', trim:'#c88b83', light:'#e2b09a', shadow:'#17151b' }, lighting: { ambientColor:'#918e9b', ambientIntensity:.57, keyColor:'#dfc4b1', keyIntensity:.87, fillColor:'#809eae', fillIntensity:.5, accentColor:'#d99889', accentIntensity:.38, accentPosition:[-2.5,1.15,-.55] }, clues: [
         { type:'two-chairs', title:'相隔一段距離的座位', text:'文字提到爭執或衝突。座位呈現對話情境，不推定誰對誰錯或衝突背後的原因。' },
         { type:'cracked-glass', title:'有一道裂紋的玻璃', text:'裂紋象徵溝通中斷的可能感受，不是關係結論；安全與界線仍然重要。' },
         { type:'letter', title:'尚未送出的訊息', text:'訊息代表可以重新選擇溝通時機。等雙方準備好，再確認彼此在意的事。' }
       ] },
-      lonely: { label: '孤單與連結', roomTitle: '窗邊小室 · 等待回音', palette: { wall:'#252d42', floor:'#292c39', wood:'#4b4c61', trim:'#9da9d2', light:'#b9c5ed', shadow:'#131725' }, clues: [
+      lonely: { label: '孤單與連結', roomTitle: '窗邊小室 · 等待回音', palette: { wall:'#252d42', floor:'#292c39', wood:'#4b4c61', trim:'#9da9d2', light:'#b9c5ed', shadow:'#131725' }, lighting: { ambientColor:'#8796b7', ambientIntensity:.55, keyColor:'#b8c9e8', keyIntensity:.92, fillColor:'#536f9a', fillIntensity:.42, accentColor:'#c5d3f3', accentIntensity:.5, accentPosition:[2.7,1.75,-1.9] }, clues: [
         { type:'empty-chair', title:'窗邊空著的椅子', text:'文字提到孤單或缺少連結。空椅呈現一種處境，不代表我們已知道對方的內心。' },
         { type:'phone', title:'安靜的手機', text:'手機呼應聯絡與等待；沒有回覆的原因仍未知，可以在合適時直接確認。' },
         { type:'window', title:'透著微光的窗', text:'窗戶象徵與外界保持連結的可能，不表示對方一定想要某種陪伴。' }
       ] },
-      neutral: { label: '中性觀察', roomTitle: '中性觀察室 · 先看見文字', palette: { wall:'#26333b', floor:'#242d32', wood:'#40515a', trim:'#8fb8c1', light:'#a9d3d9', shadow:'#121b20' }, clues: [
-        { type:'document', title:'你寫下的描述', text:'這裡只呈現你輸入的文字線索；目前沒有足夠依據分類情境，也不替任何人推測想法。' },
-        { type:'frame', title:'留白的觀察框', text:'可以先區分看見或聽見的事，與尚未確認的解釋；不需要急著替情況命名。' },
-        { type:'letter', title:'待補充的細節', text:'若願意，可以補充發生了什麼；暫時不知道原因也是可以保留的答案。' }
+      neutral: { label: '中性觀察', roomTitle: '中性觀察室 · 先看見文字', palette: { wall:'#26333b', floor:'#242d32', wood:'#40515a', trim:'#8fb8c1', light:'#a9d3d9', shadow:'#121b20' }, lighting: { ambientColor:'#a6b5b5', ambientIntensity:.76, keyColor:'#c8d3cf', keyIntensity:.78, fillColor:'#829da4', fillIntensity:.26, accentColor:'#a9d3d9', accentIntensity:.24, accentPosition:[0,1.35,-1.4] }, clues: [
+        { type:'neutral-mark', title:'尚未分類的文字', text:'這裡只呈現你輸入的文字線索；目前沒有足夠依據分類情境，也不替任何人推測想法。' },
+        { type:'neutral-space', title:'保留的空間', text:'可以先區分看見或聽見的事，與尚未確認的解釋；不需要急著替情況命名。' },
+        { type:'neutral-point', title:'待確認的線索', text:'若願意，可以補充發生了什麼；暫時不知道原因也是可以保留的答案。' }
       ] }
+    };
+
+    const WAITING_SCENE_PROFILE = {
+      primary: 'waiting',
+      palette: { wall:'#3b4a4e', floor:'#303c3f', wood:'#46575a', trim:'#718587', light:'#a0bfc0', shadow:'#202a2d' },
+      lighting: { ambientColor:'#b7c1bc', ambientIntensity:.88, keyColor:'#d3d9cf', keyIntensity:.96, fillColor:'#91a6a4', fillIntensity:.3, accentColor:'#a9c5c4', accentIntensity:.18, accentPosition:[0,1.1,-1.4] }
     };
 
     function classifyCustomText(value) {
@@ -219,13 +225,24 @@
         : ['neutral'];
       const primary = CUSTOM_SCENES[selected[0]];
       const secondary = selected[1] ? CUSTOM_SCENES[selected[1]] : null;
-      const sceneProfile = { keys: selected, primary: selected[0], accent: secondary?.palette.trim || null, palette: primary.palette };
+      const screenOpen = selected.includes('work') && /(加班|期限|趕工|趕進度|急件|臨時交辦|熬夜|深夜|凌晨|通宵|超時|截止)/.test(value);
+      const lighting = { ...primary.lighting, ...(secondary ? { accentColor: secondary.lighting.accentColor, accentIntensity: Math.max(.38, secondary.lighting.accentIntensity), accentPosition: secondary.lighting.accentPosition } : {}) };
+      const sceneProfile = { keys: selected, primary: selected[0], accent: secondary?.palette.trim || null, palette: primary.palette, lighting, workScreenState: selected.includes('work') ? (screenOpen ? 'open' : 'closed') : null };
       const positions = [[-3.15,-.55,.15],[-.55,-.52,.05],[1.95,-.55,.2]];
       const clues = [];
       for (let round = 0; clues.length < 3; round++) {
         for (const key of selected) {
           const clue = CUSTOM_SCENES[key].clues[round];
-          if (clue && clues.length < 3) clues.push({ ...clue, position: positions[clues.length] });
+          if (clue && clues.length < 3) {
+            const workLaptop = key === 'work' && clue.type === 'laptop';
+            clues.push({ ...clue, ...(workLaptop ? {
+              state: screenOpen ? 'open' : 'closed',
+              title: screenOpen ? '仍亮著的工作螢幕' : '闔上的工作筆電',
+              text: screenOpen
+                ? '文字提到加班、期限或趕工，場景因此呈現亮著的工作螢幕；這不代表我們知道對方的感受或動機。'
+                : '文字提到工作，但沒有明確提及加班或期限；筆電保持闔上，不替情況加上額外推測。'
+            } : {}), position: positions[clues.length], glowColor: CUSTOM_SCENES[key].palette.light });
+          }
         }
       }
       const roomTitle = selected[0] === 'neutral' ? primary.roomTitle : `情境觀察室 · ${selected.map(key => CUSTOM_SCENES[key].label).join(' × ')}`;
@@ -348,17 +365,22 @@
         h('pointLight', { position: [1.9,0,.1], color: '#ffc577', intensity: 5, distance: 7 })) : null;
     }
 
-    function FloorScene() {
+    function FloorScene({ profile, custom, waiting }) {
+      const ambientTint = custom ? (profile?.palette?.trim || '#8fb8c1') : '#a6d5f2';
+      const sparkleTint = custom ? (profile?.palette?.light || '#a9d3d9') : '#9fdcf2';
       const stars = useMemo(() => {
         const arr = new Float32Array(420 * 3);
         for (let i=0;i<420;i++) { arr[i*3]=(Math.random()-.5)*30; arr[i*3+1]=(Math.random()-.5)*13; arr[i*3+2]=-4-Math.random()*12; }
         const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(arr,3)); return g;
       }, []);
       return h(React.Fragment, null,
-        h('mesh', { position: [0,-1.62,-.1], rotation: [-Math.PI/2,0,0] }, h('circleGeometry', { args: [9,80] }), h('meshBasicMaterial', { color: '#16213b', transparent: true, opacity: .42 })),
-        h('points', { geometry: stars }, h('pointsMaterial', { color: '#a6d5f2', size: .028, transparent: true, opacity: .48, sizeAttenuation: true })),
-        h(Sparkles, { count: 72, scale: [13,5.8,8], size: 2.1, speed: .17, opacity: .44, color: '#9fdcf2' }),
-        h(Sparkles, { count: 18, scale: [9,2,6], size: 3.4, speed: .38, opacity: .42, color: '#ffbd79' })
+        h('mesh', { position: [0,-1.62,-.1], rotation: [-Math.PI/2,0,0] }, h('circleGeometry', { args: [9,80] }), h('meshBasicMaterial', { color: custom ? (profile?.palette?.shadow || '#16213b') : '#16213b', transparent: true, opacity: waiting ? .12 : custom ? .28 : .42 })),
+        h('points', { geometry: stars }, h('pointsMaterial', { color: ambientTint, size: .028, transparent: true, opacity: waiting ? .07 : custom ? .25 : .48, sizeAttenuation: true })),
+        waiting ? null : custom
+          ? h(Sparkles, { count: 24, scale: [12,4.8,7], size: 1.6, speed: .12, opacity: .22, color: sparkleTint })
+          : h(React.Fragment, null,
+            h(Sparkles, { count: 72, scale: [13,5.8,8], size: 2.1, speed: .17, opacity: .44, color: '#9fdcf2' }),
+            h(Sparkles, { count: 18, scale: [9,2,6], size: 3.4, speed: .38, opacity: .42, color: '#ffbd79' }))
       );
     }
 
@@ -373,7 +395,7 @@
     function ClueProp({ clue, index, discovered, onDiscover }) {
       const click = e => { e.stopPropagation(); if (!discovered) onDiscover(index); };
       const pointer = { onClick: click, onPointerOver: () => { document.body.style.cursor = 'pointer'; }, onPointerOut: () => { document.body.style.cursor = 'auto'; } };
-      const silver = '#a9b6c4', brass = '#d2a56d', glow = discovered ? '#9ce8d2' : '#84d9f2';
+      const silver = '#a9b6c4', brass = '#d2a56d', glow = discovered ? '#9ce8d2' : (clue.glowColor || '#84d9f2');
       let object;
       if (clue.type === 'lamp') object = h(React.Fragment, null,
         h('mesh',{position:[0,.08,0]},h('cylinderGeometry',{args:[.27,.32,.12,24]}),h('meshStandardMaterial',{color:'#332f35',metalness:.72,roughness:.3})),
@@ -382,9 +404,14 @@
         h('pointLight',{position:[0,.73,.15],color:'#ffbb73',intensity:.9,distance:2.6}));
       else if (clue.type === 'laptop') object = h(React.Fragment,null,
         h('mesh',{position:[0,.09,0],rotation:[-.04,0,0]},h('boxGeometry',{args:[1.08,.1,.72]}),h('meshStandardMaterial',{color:'#748397',metalness:.86,roughness:.25})),
-        h('mesh',{position:[0,.43,-.3],rotation:[-.13,0,0]},h('boxGeometry',{args:[1.05,.68,.075]}),h('meshStandardMaterial',{color:'#596b80',metalness:.78,roughness:.24})),
-        h('mesh',{position:[0,.44,-.252],rotation:[-.13,0,0]},h('planeGeometry',{args:[.88,.5]}),h('meshStandardMaterial',{color:'#17394b',emissive:'#3cb8ce',emissiveIntensity:.85,roughness:.3})),
-        h('mesh',{position:[0,.145,.05]},h('boxGeometry',{args:[.42,.012,.26]}),h('meshStandardMaterial',{color:'#a5b4c4',metalness:.3,roughness:.4})));
+        clue.state === 'closed'
+          ? h(React.Fragment,null,
+            h('mesh',{position:[0,.16,-.015],rotation:[-.04,0,0]},h('boxGeometry',{args:[1.06,.035,.7]}),h('meshStandardMaterial',{color:'#536272',metalness:.82,roughness:.28})),
+            h('mesh',{position:[.43,.181,.27]},h('sphereGeometry',{args:[.018,10,8]}),h('meshStandardMaterial',{color:'#788c92',metalness:.55,roughness:.32})))
+          : h(React.Fragment,null,
+            h('mesh',{position:[0,.43,-.3],rotation:[-.13,0,0]},h('boxGeometry',{args:[1.05,.68,.075]}),h('meshStandardMaterial',{color:'#596b80',metalness:.78,roughness:.24})),
+            h('mesh',{position:[0,.44,-.252],rotation:[-.13,0,0]},h('planeGeometry',{args:[.88,.5]}),h('meshStandardMaterial',{color:'#17394b',emissive:'#3cb8ce',emissiveIntensity:.85,roughness:.3})),
+            h('mesh',{position:[0,.145,.05]},h('boxGeometry',{args:[.42,.012,.26]}),h('meshStandardMaterial',{color:'#a5b4c4',metalness:.3,roughness:.4}))));
       else if (clue.type === 'mug') object = h(React.Fragment,null,
         h('mesh',{position:[0,.22,0]},h('cylinderGeometry',{args:[.22,.2,.39,24]}),h('meshStandardMaterial',{color:'#c79b74',roughness:.3,metalness:.12})),
         h('mesh',{position:[.21,.23,0],rotation:[0,0,Math.PI/2]},h('torusGeometry',{args:[.14,.035,8,24]}),h('meshStandardMaterial',{color:'#d8b28f',roughness:.3})),
@@ -483,6 +510,10 @@
         h('mesh',{position:[0,.72,-.04]},h('boxGeometry',{args:[.86,1.16,.12]}),h('meshStandardMaterial',{color:'#9b886f',metalness:.36,roughness:.56})),
         h('mesh',{position:[0,.72,.03]},h('planeGeometry',{args:[.68,.96]}),h('meshStandardMaterial',{color:'#718d95',transparent:true,opacity:.58,roughness:.24,side:THREE.DoubleSide}))
       );
+      else if (clue.type.startsWith('neutral-')) object = h(React.Fragment,null,
+        h('mesh',{position:[0,.28,0],rotation:[Math.PI/2,0,0]},h('torusGeometry',{args:[clue.type==='neutral-space'?.26:.18,.018,8,28]}),h('meshStandardMaterial',{color:'#9bb8bb',transparent:true,opacity:.52,emissive:'#71999d',emissiveIntensity:.12,roughness:.58})),
+        clue.type === 'neutral-point' ? h('mesh',{position:[0,.28,.025]},h('sphereGeometry',{args:[.065,12,10]}),h('meshStandardMaterial',{color:'#b4c8c5',transparent:true,opacity:.58,roughness:.7})) : null
+      );
       else object = h(React.Fragment,null,
         h('mesh',{position:[0,.56,0]},h('boxGeometry',{args:[.86,.62,.1]}),h('meshStandardMaterial',{color:'#9a7955',metalness:.36,roughness:.36})),
         h('mesh',{position:[0,.56,.058]},h('planeGeometry',{args:[.69,.45]}),h('meshStandardMaterial',{color:'#35576a',emissive:'#244959',emissiveIntensity:.3,side:THREE.DoubleSide})),
@@ -556,7 +587,12 @@
         ...[-1.45,1.45].map((x,i)=>h('mesh',{key:i,position:[x,-1.2,-1.18]},h('boxGeometry',{args:[.13,.62,.16]}),h('meshStandardMaterial',{color:palette.wood,roughness:.55}))),
         h('mesh',{position:[-.7,-.27,-1.45]},h('boxGeometry',{args:[1.12,.66,.09]}),h('meshStandardMaterial',{color:'#3f4b54',metalness:.55,roughness:.32})),
         h('mesh',{position:[-.7,-.27,-1.395]},h('planeGeometry',{args:[.96,.5]}),h('meshBasicMaterial',{color:'#236078'})),
-        h(SmallChair,{position:[1.25,-1.4,.05],color:'#555f65'})
+        h(SmallChair,{position:[1.25,-1.4,.05],color:'#555f65'}),
+        profile?.workScreenState === 'open' ? h('group',{position:[1.03,-.72,-1.35]},
+          h('mesh',{position:[0,.035,0]},h('cylinderGeometry',{args:[.14,.17,.06,20]}),h('meshStandardMaterial',{color:'#56483d',metalness:.35,roughness:.42})),
+          h('mesh',{position:[0,.31,0],rotation:[0,0,-.36]},h('cylinderGeometry',{args:[.035,.045,.52,12]}),h('meshStandardMaterial',{color:'#a98561',metalness:.55,roughness:.32})),
+          h('mesh',{position:[-.1,.55,-.02],rotation:[0,0,-.36]},h('cylinderGeometry',{args:[.22,.11,.24,20,1,true]}),h('meshStandardMaterial',{color:'#d9ad71',emissive:'#efb766',emissiveIntensity:.48,side:THREE.DoubleSide,roughness:.42})),
+          h('pointLight',{position:[-.12,.49,.12],color:'#ffc477',intensity:.85,distance:3})) : null
       );
       if (primary === 'care') return h(React.Fragment,null,
         h('mesh',{position:[0,-1.05,-1.05]},h('boxGeometry',{args:[3.05,.62,.88]}),h('meshStandardMaterial',{color:'#74624e',roughness:.86})),
@@ -565,10 +601,10 @@
         h('mesh',{position:[2.28,-1.28,-.95]},h('cylinderGeometry',{args:[.42,.5,.22,24]}),h('meshStandardMaterial',{color:'#785e43',roughness:.62}))
       );
       if (primary === 'finance') return h(React.Fragment,null,
-        h('mesh',{position:[0,-.94,-1.12]},h('boxGeometry',{args:[3.2,.14,1.18]}),h('meshStandardMaterial',{color:palette.wood,roughness:.56})),
-        ...[-1.35,1.35].map((x,i)=>h('mesh',{key:i,position:[x,-1.27,-1.12]},h('boxGeometry',{args:[.15,.56,.18]}),h('meshStandardMaterial',{color:palette.wood,roughness:.58}))),
-        h('mesh',{position:[0,-.82,-.88],rotation:[-.07,0,.03]},h('boxGeometry',{args:[1.25,.07,.78]}),h('meshStandardMaterial',{color:'#a29172',roughness:.82})),
-        h('mesh',{position:[-.2,-.75,-1.1]},h('boxGeometry',{args:[.62,.04,.39]}),h('meshStandardMaterial',{color:'#766c59',roughness:.78}))
+        h('mesh',{position:[0,-1.24,-.95]},h('boxGeometry',{args:[1.9,.14,.88]}),h('meshStandardMaterial',{color:palette.wood,roughness:.62})),
+        ...[-.72,.72].map((x,i)=>h('mesh',{key:i,position:[x,-1.43,-.95]},h('boxGeometry',{args:[.12,.26,.14]}),h('meshStandardMaterial',{color:palette.wood,roughness:.62}))),
+        h('mesh',{position:[-.2,-1.14,-.82],rotation:[-.07,0,.03]},h('boxGeometry',{args:[.74,.045,.5]}),h('meshStandardMaterial',{color:'#a29172',roughness:.82})),
+        h('mesh',{position:[.43,-1.14,-1.02]},h('boxGeometry',{args:[.32,.045,.26]}),h('meshStandardMaterial',{color:'#766c59',roughness:.78}))
       );
       if (primary === 'health') return h(React.Fragment,null,
         h('mesh',{position:[0,-1.12,-1.05]},h('boxGeometry',{args:[3.25,.32,1.26]}),h('meshStandardMaterial',{color:'#536d72',roughness:.76})),
@@ -582,13 +618,10 @@
         h('mesh',{position:[0,-1.56,-.82]},h('boxGeometry',{args:[.07,.04,.95]}),h('meshStandardMaterial',{color:profile?.accent || '#c88b83',emissive:'#6b4345',emissiveIntensity:.18}))
       );
       if (primary === 'lonely') return h(React.Fragment,null,
-        h(SmallChair,{position:[-1.58,-1.42,-.92],color:'#72778c'}),
-        h('mesh',{position:[1.65,-1.35,-.98]},h('cylinderGeometry',{args:[.3,.38,.16,24]}),h('meshStandardMaterial',{color:'#50576c',metalness:.3,roughness:.55})),
-        h('mesh',{position:[1.65,-.65,-.98]},h('cylinderGeometry',{args:[.035,.045,1.25,12]}),h('meshStandardMaterial',{color:'#818ba0',metalness:.58,roughness:.3}))
+        h(SmallChair,{position:[-1.58,-1.42,-.92],color:'#72778c'})
       );
       return h(React.Fragment,null,
-        h('mesh',{position:[0,-1.51,-1.2],rotation:[-Math.PI/2,0,0]},h('circleGeometry',{args:[3.15,64]}),h('meshStandardMaterial',{color:'#19313c',roughness:.88,transparent:true,opacity:.85})),
-        h('mesh',{position:[0,-1.38,-1.2]},h('cylinderGeometry',{args:[.62,.78,.22,48]}),h('meshStandardMaterial',{color:'#35555c',metalness:.5,roughness:.36,emissive:'#1b4149',emissiveIntensity:.25}))
+        h('mesh',{position:[0,-1.59,-1.2],rotation:[-Math.PI/2,0,0]},h('ringGeometry',{args:[2.18,2.2,64]}),h('meshBasicMaterial',{color:palette.trim,transparent:true,opacity:.3,side:THREE.DoubleSide}))
       );
     }
 
@@ -597,6 +630,8 @@
         ? { wall:'#252c3b', floor:'#342622', wood:'#674833', trim:'#d18d58', light:'#efb76d', shadow:'#101724' }
         : roomKey === 'armor'
           ? { wall:'#202a39', floor:'#242833', wood:'#3c4752', trim:'#bb7064', light:'#9ad6e5', shadow:'#0d1420' }
+          : roomKey === 'waiting'
+            ? (sceneProfile?.palette || WAITING_SCENE_PROFILE.palette)
           : roomKey === 'custom'
             ? (sceneProfile?.palette || { wall:'#1d303b', floor:'#202d35', wood:'#344d57', trim:'#7fc3c9', light:'#9bdbe2', shadow:'#101b24' })
           : { wall:'#33343a', floor:'#302b25', wood:'#554638', trim:'#c19a65', light:'#e4c38b', shadow:'#151821' };
@@ -614,7 +649,8 @@
         ...[-2.2,0,2.2].map((x,i)=>h('mesh',{key:i,position:[x,1.3,-2.86]},h('boxGeometry',{args:[.065,2.25,.08]}),h('meshStandardMaterial',{color:i===1?'#bd7064':'#61788a',emissive:i===1?'#7e2f35':'#244b60',emissiveIntensity:.45}))),
         h('mesh',{position:[0,2.58,-2.86]},h('boxGeometry',{args:[5.6,.07,.08]}),h('meshStandardMaterial',{color:'#8c9aa5',metalness:.75})),
         h('mesh',{position:[0,.15,-2.83]},h('boxGeometry',{args:[5.6,.07,.08]}),h('meshStandardMaterial',{color:'#8c9aa5',metalness:.75}))
-      ) : roomKey === 'custom' ? customWallDecor(sceneProfile)
+      ) : roomKey === 'waiting' ? customWallDecor(sceneProfile)
+      : roomKey === 'custom' ? customWallDecor(sceneProfile)
       : h(React.Fragment,null,
         h('mesh',{position:[-3.0,1.22,-2.98]},h('boxGeometry',{args:[1.95,2.45,.44]}),h('meshStandardMaterial',{color:'#55493d',roughness:.62})),
         ...[-.7,0,.7].map((y,i)=>h('mesh',{key:i,position:[-3.0,y,-2.73]},h('boxGeometry',{args:[1.8,.075,.46]}),h('meshStandardMaterial',{color:'#b28a5d',metalness:.38}))),
@@ -624,7 +660,8 @@
         h('mesh',{position:[3.0,1.58,-2.84]},h('boxGeometry',{args:[.035,.32,.035]}),h('meshStandardMaterial',{color:'#655142'})),
         h('mesh',{position:[3.13,1.35,-2.84],rotation:[0,0,-.72]},h('boxGeometry',{args:[.26,.035,.035]}),h('meshStandardMaterial',{color:'#655142'}))
       );
-      const furniture = roomKey === 'armor' ? h(React.Fragment,null,
+      const furniture = roomKey === 'waiting' ? null
+      : roomKey === 'armor' ? h(React.Fragment,null,
         ...[-3.05,-.55,1.95].map((x,i)=>h('group',{key:i,position:[x,-1.02,-.05]},
           h('mesh',{position:[0,0,0]},h('cylinderGeometry',{args:[.82,.9,.42,8]}),h('meshStandardMaterial',{color:i===1?'#4c5860':'#39424c',metalness:.66,roughness:.34})),
           h('mesh',{position:[0,.22,0]},h('cylinderGeometry',{args:[.74,.8,.08,8]}),h('meshStandardMaterial',{color:'#697783',metalness:.65,roughness:.3}))))
@@ -652,12 +689,13 @@
 
     function Scene({ scanned, aligned, completed, resonance, gearAngle, onScan, glyph, controlsRef, setCameraYaw, roomKey, clues, cluesFound, onClue, sceneProfile }) {
       const compact = window.innerWidth <= 800;
+      const customLights = roomKey === 'custom' || roomKey === 'waiting' ? sceneProfile?.lighting : null;
       return h(Canvas, { dpr: [1,1.6], camera: compact ? { position: [-.65,1.95,11.7], fov: 64 } : { position: [0,2.5,11.7], fov: 41 }, gl: { antialias: true, alpha: true, powerPreference: 'high-performance' }, onCreated: ({scene}) => { scene.fog = new THREE.Fog('#0b1020', 15, 34); } },
-        h('ambientLight', { intensity: .72, color: '#94b9e8' }),
-        h('directionalLight', { position: [-4,7,5], intensity: 1.65, color: '#c8e5ff' }),
-        h('pointLight', { position: [-4,1,2], intensity: 1.6, color: '#3fc9f4', distance: 9 }),
-        h('pointLight', { position: [0,2,-2], intensity: aligned ? 2 : .55, color: '#fac27e', distance: 8 }),
-        h(FloorScene),
+        h('ambientLight', { intensity: customLights?.ambientIntensity ?? .72, color: customLights?.ambientColor ?? '#94b9e8' }),
+        h('directionalLight', { position: [-4,7,5], intensity: customLights?.keyIntensity ?? 1.65, color: customLights?.keyColor ?? '#c8e5ff' }),
+        h('pointLight', { position: [-4,1,2], intensity: customLights?.fillIntensity ?? 1.6, color: customLights?.fillColor ?? '#3fc9f4', distance: 9 }),
+        h('pointLight', { position: customLights?.accentPosition ?? [0,2,-2], intensity: customLights ? customLights.accentIntensity : (aligned ? 2 : .55), color: customLights?.accentColor ?? '#fac27e', distance: 8 }),
+        h(FloorScene, { profile: sceneProfile, custom: roomKey === 'custom' || roomKey === 'waiting', waiting: roomKey === 'waiting' }),
         !scanned ? h(ChapterRoom, { roomKey, clues, cluesFound, onClue, sceneProfile }) : h('group', { position: [-.58,0,0] },
           h(CrystalCluster, { scanned, onScan, resonance, glyph }),
           h(Gimbal, { gearAngle, aligned }),
@@ -682,6 +720,7 @@
       const [chapterIndex, setChapterIndex] = useState(0);
       const [customText, setCustomText] = useState('');
       const [customLevel, setCustomLevel] = useState(null);
+      const [hasStarted, setHasStarted] = useState(false);
       const [scanned, setScanned] = useState(false);
       const [aligned, setAligned] = useState(false);
       const [choice, setChoice] = useState(null);
@@ -704,38 +743,51 @@
       const resonance = Math.round((camMatch * .56 + gearMatch * .44) * 100);
       const stage = choice === current.answer ? 3 : aligned ? 2 : scanned ? 1 : 0;
       const resetPuzzle = useCallback(() => { setScanned(false); setAligned(false); setChoice(null); setFeedback(''); setCluesFound([]); setGearAngle(18); setCameraYaw(0); setGearTouched(false); }, []);
-      const selectChapter = i => { setCustomLevel(null); setChapterIndex(i); resetPuzzle(); if(soundOn) playTone(470,.08); };
+      const selectChapter = i => { setHasStarted(true); setCustomLevel(null); setChapterIndex(i); resetPuzzle(); if(soundOn) playTone(470,.08); };
       const discoverClue = index => { setCluesFound(found => found.includes(index) ? found : [...found,index]); if(soundOn) { playTone(560,.1,'triangle',.03); setTimeout(()=>playTone(720,.14,'sine',.025),80); } };
       const scan = () => { if (!scanned && cluesFound.length >= current.clues.length) { setScanned(true); if(soundOn) { playTone(330,.18,'triangle'); setTimeout(()=>playTone(440,.16,'triangle'),100); } } };
       const align = () => { if (resonance < 93) return; setAligned(true); setFeedback('光束已穿過稜鏡。接住這束光，再選擇一個不急著定罪的理解。'); if(soundOn) playChime(); };
       const choose = i => { setChoice(i); if (i === current.answer) { setFeedback('共鳴完成。理解不是替傷害找藉口，而是讓你多一個能選擇的角度。'); if(soundOn) playChime(); } else { setFeedback('這是一種可能，但還太快替對方下了定論。試著選擇一個保留好奇、也不抹去你感受的理解。'); if(soundOn) playTone(226,.2,'triangle'); } };
-      const startCustom = e => { e.preventDefault(); if (!customText.trim()) return; setCustomLevel(makeCustomLevel(customText)); resetPuzzle(); if(soundOn) playTone(590,.11); };
+      const startCustom = e => { e.preventDefault(); if (!customText.trim()) return; setCustomLevel(makeCustomLevel(customText)); setHasStarted(true); resetPuzzle(); if(soundOn) playTone(590,.11); };
       const nextChapter = () => { if (customLevel) { setCustomLevel(null); resetPuzzle(); } else { setChapterIndex((chapterIndex+1)%chapters.length); resetPuzzle(); } };
-      useEffect(() => { document.title = `心靈鏡界 — ${current.title}`; return () => { document.title = '心靈鏡界 — 同理心轉化器 3D'; }; }, [current.title]);
+      useEffect(() => { document.title = hasStarted ? `心靈鏡界 — ${current.title}` : '心靈鏡界 — 描述情境'; return () => { document.title = '心靈鏡界 — 同理心轉化器 3D'; }; }, [current.title, hasStarted]);
       useEffect(() => { if (!guideOpen && !reflectionOpen) return; const closeOnEscape = e => { if (e.key === 'Escape') { setGuideOpen(false); setReflectionOpen(false); } }; window.addEventListener('keydown', closeOnEscape); return () => window.removeEventListener('keydown', closeOnEscape); }, [guideOpen, reflectionOpen]);
 
-      const status = stage === 3 ? '心靈共振完成' : aligned ? '情感調頻 · 選擇理解' : scanned ? '調整視角，找到共鳴' : `探索情境線索 · ${cluesFound.length}/${current.clues.length}`;
+      const status = !hasStarted ? '等待描述情境 · 尚未生成 3D 場景' : stage === 3 ? '心靈共振完成' : aligned ? '情感調頻 · 選擇理解' : scanned ? '調整視角，找到共鳴' : `探索情境線索 · ${cluesFound.length}/${current.clues.length}`;
       return h(React.Fragment, null,
-        h('div', { className: 'scene-wrap' }, h('div', { className: 'tiny-grid', style:{position:'absolute',inset:0,opacity:.35,pointerEvents:'none'} }),
-          h(Scene, { scanned, aligned, completed: stage===3, resonance, gearAngle, onScan: scan, glyph: current.glyph, controlsRef, setCameraYaw, roomKey:current.roomKey, clues:current.clues, cluesFound, onClue:discoverClue, sceneProfile:current.sceneProfile })),
+        h('div', { className: 'scene-wrap', style: !hasStarted ? { background:`radial-gradient(ellipse at 50% 44%, ${WAITING_SCENE_PROFILE.palette.wall} 0%, ${WAITING_SCENE_PROFILE.palette.shadow} 72%, #090e1c 100%)` } : current.roomKey === 'custom' && current.sceneProfile?.palette ? { background:`radial-gradient(ellipse at 50% 44%, ${current.sceneProfile.palette.wall} 0%, ${current.sceneProfile.palette.shadow} 72%, #090e1c 100%)` } : undefined }, h('div', { className: 'tiny-grid', style:{position:'absolute',inset:0,opacity:hasStarted ? .35 : .12,pointerEvents:'none'} }),
+          h(Scene, { scanned, aligned, completed: stage===3, resonance, gearAngle, onScan: scan, glyph: current.glyph, controlsRef, setCameraYaw, roomKey:hasStarted?current.roomKey:'waiting', clues:hasStarted?current.clues:[], cluesFound, onClue:discoverClue, sceneProfile:hasStarted?current.sceneProfile:WAITING_SCENE_PROFILE })),
         h('header', { className: 'mobile-header', style: {position:'fixed',top:24,left:28,zIndex:20,display:'flex',alignItems:'center',gap:14,right:388,pointerEvents:'none'} },
           h('div', { style:{width:42,height:42,borderRadius:15,display:'grid',placeItems:'center',background:'linear-gradient(145deg,rgba(139,225,246,.18),rgba(255,190,121,.13))',border:'1px solid rgba(195,232,255,.2)',boxShadow:'0 0 30px rgba(92,202,236,.12)',flexShrink:0} }, h('span',{style:{fontSize:23,color:'#c3ecf5',lineHeight:1}},'✧')),
           h('div', null, h('div',{className:'eyebrow',style:{fontSize:9,color:'#93a5c4',marginBottom:4}},'EMPATHY CONVERTER 3D'), h('div',{style:{fontSize:17,fontWeight:600,letterSpacing:'.04em',color:'#f1f1f5'}},'心靈鏡界')),
           h('div',{className:'desktop-only',style:{marginLeft:'auto',color:'#8d9ab1',fontSize:12,letterSpacing:'.08em',whiteSpace:'nowrap'}},'旋轉視角，穿越表象，靠近真實')
         ),
         h('div', { className:'mobile-utility', style:{position:'fixed',top:25,right:28,zIndex:30,display:'flex',alignItems:'center',gap:9} },
-          h('div',{className:'glass-soft mobile-status',style:{borderRadius:999,padding:'9px 13px',fontSize:10,color:'#b3c2d9',letterSpacing:'.12em'}},`${customLevel?'✦ 自訂':`CHAPTER ${String(chapterIndex+1).padStart(2,'0')} / 03`}`),
+          h('div',{className:'glass-soft mobile-status',style:{borderRadius:999,padding:'9px 13px',fontSize:10,color:'#b3c2d9',letterSpacing:'.12em'}},!hasStarted?'先描述情境':`${customLevel?'✦ 自訂':`CHAPTER ${String(chapterIndex+1).padStart(2,'0')} / 03`}`),
           h('button',{type:'button',className:'glass-soft guide-button',onClick:()=>setGuideOpen(true),'aria-label':'開啟玩法與練習原理導覽','aria-haspopup':'dialog','aria-expanded':guideOpen,style:{borderRadius:999,minHeight:37,padding:'0 12px',color:'#cfe6f1',fontSize:11,cursor:'pointer',whiteSpace:'nowrap'}},'玩法導覽'),
           h('button',{className:'glass-soft',title:soundOn?'關閉音效':'開啟音效',onClick:()=>setSoundOn(!soundOn),style:{width:37,height:37,borderRadius:999,color:'#d6e5f3',cursor:'pointer',fontSize:15}},soundOn?'♫':'♪')
         ),
         h('nav',{className:'mobile-chapters',style:{position:'fixed',top:86,left:28,zIndex:20,width:'min(460px, calc(100vw - 450px))',display:'flex',gap:7,flexWrap:'wrap'}},
           h('button',{type:'button',onClick:()=>{setGuideOpen(false);setReflectionOpen(true);},className:'chapter-chip',style:{borderRadius:999,padding:'8px 13px',fontSize:11,letterSpacing:'.04em',cursor:'pointer',color:'#ffe0b5',background:'linear-gradient(110deg,rgba(255,180,106,.16),rgba(111,207,234,.10))',border:'1px solid rgba(255,195,130,.34)',boxShadow:'0 5px 22px rgba(255,177,105,.08)'}},'✧ 此刻想轉念'),
-          ...chapters.map((c,i)=>h('button',{key:i,onClick:()=>selectChapter(i),className:'chapter-chip',style:{borderRadius:999,padding:'8px 13px',fontSize:11,letterSpacing:'.04em',cursor:'pointer',color:(!customLevel&&chapterIndex===i)?'#f7dbb7':'#9eabc2',background:(!customLevel&&chapterIndex===i)?'rgba(255,180,106,.13)':'rgba(13,20,38,.42)',border:`1px solid ${(!customLevel&&chapterIndex===i)?'rgba(255,185,112,.34)':'rgba(190,221,255,.11)'}`}},`${String(i+1).padStart(2,'0')}　${c.title}`)),
+          ...chapters.map((c,i)=>h('button',{key:i,onClick:()=>selectChapter(i),className:'chapter-chip',style:{borderRadius:999,padding:'8px 13px',fontSize:11,letterSpacing:'.04em',cursor:'pointer',color:(hasStarted&&!customLevel&&chapterIndex===i)?'#f7dbb7':'#9eabc2',background:(hasStarted&&!customLevel&&chapterIndex===i)?'rgba(255,180,106,.13)':'rgba(13,20,38,.42)',border:`1px solid ${(hasStarted&&!customLevel&&chapterIndex===i)?'rgba(255,185,112,.34)':'rgba(190,221,255,.11)'}`}},`${String(i+1).padStart(2,'0')}　${c.title}`)),
           customLevel?h('button',{onClick:()=>{setCustomLevel(null);resetPuzzle();},className:'chapter-chip',style:{borderRadius:999,padding:'8px 13px',fontSize:11,cursor:'pointer',color:'#ffe0b5',background:'rgba(255,180,106,.14)',border:'1px solid rgba(255,185,112,.38)'}},'✦ 自訂情境'):null
         ),
-        h('div',{className:'mobile-progress desktop-only',style:{position:'fixed',top:25,left:'50%',transform:'translateX(-50%)',zIndex:20,display:'flex',alignItems:'center',gap:10,color:'#94a4bd',fontSize:10,letterSpacing:'.1em'}},
+        h('div',{className:'mobile-progress desktop-only',style:{position:'fixed',top:25,left:'50%',transform:'translateX(-50%)',zIndex:20,display:hasStarted?'flex':'none',alignItems:'center',gap:10,color:'#94a4bd',fontSize:10,letterSpacing:'.1em'}},
           h('span',null,'SCAN'),h('i',{style:{width:32,height:1,background:scanned?'#9bdbef':'rgba(170,196,224,.24)'}}),h('span',null,'ALIGN'),h('i',{style:{width:32,height:1,background:aligned?'#ffc27c':'rgba(170,196,224,.24)'}}),h('span',null,'REFRAME')),
-        h(motion.aside,{className:'glass mobile-pane scroll-soft',initial:{opacity:0,x:24},animate:{opacity:1,x:0},transition:{duration:.5,ease:'easeOut'},style:{position:'fixed',top:102,right:24,bottom:24,width:326,zIndex:25,borderRadius:25,padding:'20px 20px 18px',overflowY:'auto',display:'flex',flexDirection:'column',gap:16}},
+        !hasStarted ? h(motion.aside,{className:'glass mobile-pane scroll-soft',initial:{opacity:0,x:18},animate:{opacity:1,x:0},transition:{duration:.45,ease:'easeOut'},style:{position:'fixed',top:102,right:24,bottom:24,width:326,zIndex:25,borderRadius:25,padding:'22px 20px 20px',overflowY:'auto',display:'flex',flexDirection:'column',gap:13}},
+          h('div',{className:'eyebrow',style:{fontSize:9,color:'#9edced',letterSpacing:'.14em'}},'自訂情境 · 本機生成'),
+          h('h1',{style:{fontSize:22,lineHeight:1.35,margin:0,fontWeight:620,color:'#f1f4f5'}},'先描述情境，再生成 3D 房間'),
+          h('p',{style:{fontSize:12,color:'#aebdca',lineHeight:1.75,margin:0}},'寫下你觀察到的處境。送出後，頁面才會依文字中明確出現的線索安排房間、燈光與物件；無法分類時會先保持簡潔中性。'),
+          h('form',{onSubmit:startCustom,style:{display:'flex',flexDirection:'column',gap:9,marginTop:2}},
+            h('label',{htmlFor:'scenario-input',style:{fontSize:11,color:'#d7e4e7'}},'你想理解的情境'),
+            h('textarea',{id:'scenario-input',value:customText,onChange:e=>setCustomText(e.target.value),maxLength:300,rows:5,placeholder:'例如：最近要照顧家人，工作也很忙，常常很疲累。',style:{resize:'vertical',minHeight:116,borderRadius:13,border:'1px solid rgba(190,221,255,.15)',background:'rgba(5,10,20,.35)',padding:'12px 13px',color:'#e5edf0',fontSize:12,lineHeight:1.7,outline:'none'}}),
+            h('div',{style:{display:'flex',justifyContent:'space-between',gap:10,fontSize:9,color:'#8192a4',lineHeight:1.6}},h('span',null,'只在本頁處理，不會上傳或保存'),h('span',null,`${customText.length}/300`)),
+            h('button',{type:'submit',disabled:!customText.trim(),style:{borderRadius:13,border:'1px solid rgba(129,207,232,.2)',padding:'12px 13px',background:customText.trim()?'linear-gradient(110deg,rgba(111,207,234,.2),rgba(191,225,211,.16))':'rgba(255,255,255,.025)',color:customText.trim()?'#d1f0f0':'#64728a',fontSize:11,fontWeight:600,cursor:customText.trim()?'pointer':'not-allowed'}},'生成我的情境 3D 場景　↗')
+          ),
+          h('div',{style:{height:1,background:'linear-gradient(90deg,transparent,rgba(156,217,239,.16),transparent)',margin:'2px 0'}}),
+          h('p',{style:{fontSize:10,color:'#8392a3',lineHeight:1.7,margin:0}},'也可以直接選上方三章，體驗原有的情境、導覽與轉念流程。自訂場景只代表文字線索，不推測當事人的真實心理。')
+        ) : null,
+        h(motion.aside,{className:'glass mobile-pane scroll-soft',initial:{opacity:0,x:24},animate:{opacity:1,x:0},transition:{duration:.5,ease:'easeOut'},style:{position:'fixed',top:102,right:24,bottom:24,width:326,zIndex:25,borderRadius:25,padding:'20px 20px 18px',overflowY:'auto',display:hasStarted?'flex':'none',flexDirection:'column',gap:16}},
           h('div',{style:{display:'flex',alignItems:'flex-start',justifyContent:'space-between',gap:10}},h('div',null,h('div',{className:'eyebrow',style:{fontSize:9,color:'#9baac2',marginBottom:8}},current.tag),h('h1',{style:{fontSize:22,lineHeight:1.25,margin:0,fontWeight:600,letterSpacing:'.035em'}},current.title),h('p',{style:{fontSize:12,color:'#a0aec4',margin:'6px 0 0'}},current.subtitle),h('p',{style:{fontSize:10,color:'#d1b78f',margin:'8px 0 0',letterSpacing:'.04em'}},current.roomTitle)),h('span',{style:{color:aligned?'#ffc47c':'#89d8ee',fontSize:17,marginTop:3}},aligned?'✦':'◌')),
           h('div',{style:{height:1,background:'linear-gradient(90deg,rgba(156,217,239,.22),transparent)'}}),
           !scanned ? h(motion.div,{key:'pre-scan',initial:{opacity:0,y:9},animate:{opacity:1,y:0},style:{display:'flex',flexDirection:'column',gap:11}},
@@ -785,7 +837,7 @@
           h('div',{style:{fontSize:9,color:'#637189',textAlign:'center',paddingBottom:1}},scanned?'拖曳旋轉視角　·　滾輪縮放　·　點擊冷藍結晶':'拖曳環顧場景　·　點擊發光線索　·　滾輪縮放')
         ),
         h('div',{className:'desktop-only',style:{position:'fixed',left:29,bottom:28,zIndex:15,color:'#8b9ab1',fontSize:10,letterSpacing:'.08em',display:'flex',alignItems:'center',gap:9}},h('span',{style:{width:6,height:6,borderRadius:9,background:stage===3?'#ffc47c':scanned?'#7dd4ef':'#6e7d96',boxShadow:'0 0 11px currentColor'}}),status),
-        h('div',{className:'desktop-only',style:{position:'fixed',left:'50%',bottom:27,transform:'translateX(-50%)',zIndex:15,color:'#71819a',fontSize:9,letterSpacing:'.12em',whiteSpace:'nowrap'}},stage===0?'DRAG TO EXPLORE　·　CLICK STORY CLUES　·　SCROLL TO ZOOM':'DRAG TO ROTATE　·　SCROLL TO ZOOM　·　LISTEN BEFORE YOU REFRAME'),
+        h('div',{className:'desktop-only',style:{position:'fixed',left:'50%',bottom:27,transform:'translateX(-50%)',zIndex:15,color:'#71819a',fontSize:9,letterSpacing:'.12em',whiteSpace:'nowrap'}},!hasStarted?'DESCRIBE A SCENARIO TO GENERATE ITS 3D ROOM':stage===0?'DRAG TO EXPLORE　·　CLICK STORY CLUES　·　SCROLL TO ZOOM':'DRAG TO ROTATE　·　SCROLL TO ZOOM　·　LISTEN BEFORE YOU REFRAME'),
         h(AnimatePresence,null,reflectionOpen ? h(motion.div,{className:'reframe-backdrop',initial:{opacity:0},animate:{opacity:1},exit:{opacity:0},onMouseDown:e=>{if(e.target===e.currentTarget)setReflectionOpen(false);},role:'presentation'},
           h(motion.section,{className:'glass reframe-dialog scroll-soft',initial:{y:16,scale:.985},animate:{y:0,scale:1},exit:{y:8,scale:.99},transition:{duration:.22},role:'dialog','aria-modal':true,'aria-labelledby':'reflection-title'},
             h('div',{style:{display:'flex',alignItems:'flex-start',justifyContent:'space-between',gap:14,marginBottom:8}},h('div',null,h('div',{className:'eyebrow',style:{fontSize:9,color:'#a5e5f2',marginBottom:8}},'A MOMENT TO REFRAME · 給自己一點空間'),h('h2',{id:'reflection-title',style:{fontSize:23,lineHeight:1.3,margin:0,fontWeight:650,color:'#f4f5fa'}},'此刻，有什麼事卡在心上？')),h('button',{type:'button',onClick:()=>setReflectionOpen(false),'aria-label':'關閉轉念練習',style:{flexShrink:0,width:36,height:36,borderRadius:999,border:'1px solid rgba(190,221,255,.14)',background:'rgba(255,255,255,.035)',color:'#d6e5f3',fontSize:19,cursor:'pointer'}},'×')),
@@ -801,7 +853,7 @@
               h('div',{className:'glass-soft',style:{padding:'13px 15px',borderRadius:16}},h('div',{style:{fontSize:10,color:'#a8e3ef',letterSpacing:'.08em',marginBottom:6}},'多留一個可能'),h('p',{style:{fontSize:11,color:'#c5d1df',lineHeight:1.75,margin:0}},reflection.perspective)),
               h('div',{className:'glass-soft',style:{padding:'13px 15px',borderRadius:16,borderColor:'rgba(255,190,123,.14)'}},h('div',{style:{fontSize:10,color:'#ffd19b',letterSpacing:'.08em',marginBottom:6}},'可以先試試這一步'),h('p',{style:{fontSize:11,color:'#e4dfd8',lineHeight:1.8,margin:0}},reflection.nextStep)),
               h('div',{style:{fontSize:10,color:'#8795aa',lineHeight:1.7}},'這是依你輸入內容提供的練習提示，不是心理診斷，也不代表已知他人的想法。若你正面臨威脅或傷害，請先以安全與尋求可信任的協助為優先。'),
-              h('div',{style:{display:'flex',gap:9,flexWrap:'wrap'}},h('button',{type:'button',onClick:()=>{setCustomText(reflectionText);setCustomLevel(makeCustomLevel(reflectionText));resetPuzzle();setReflectionOpen(false);},style:{flex:'1 1 210px',border:0,borderRadius:13,padding:'11px 13px',background:'linear-gradient(110deg,#efa76d,#ffdb9b)',color:'#261a18',fontWeight:650,fontSize:11,cursor:'pointer'}},'帶進 3D 心靈鏡界　✦'),h('button',{type:'button',onClick:()=>{setReflection(null);setReflectionText('');},style:{flex:'1 1 150px',border:'1px solid rgba(190,221,255,.14)',borderRadius:13,padding:'10px 13px',background:'rgba(255,255,255,.025)',color:'#c6d4e4',fontSize:11,cursor:'pointer'}},'再整理一件事'))
+              h('div',{style:{display:'flex',gap:9,flexWrap:'wrap'}},h('button',{type:'button',onClick:()=>{setCustomText(reflectionText);setCustomLevel(makeCustomLevel(reflectionText));setHasStarted(true);resetPuzzle();setReflectionOpen(false);},style:{flex:'1 1 210px',border:0,borderRadius:13,padding:'11px 13px',background:'linear-gradient(110deg,#efa76d,#ffdb9b)',color:'#261a18',fontWeight:650,fontSize:11,cursor:'pointer'}},'帶進 3D 心靈鏡界　✦'),h('button',{type:'button',onClick:()=>{setReflection(null);setReflectionText('');},style:{flex:'1 1 150px',border:'1px solid rgba(190,221,255,.14)',borderRadius:13,padding:'10px 13px',background:'rgba(255,255,255,.025)',color:'#c6d4e4',fontSize:11,cursor:'pointer'}},'再整理一件事'))
             ) : null
           )) : null),
         h(AnimatePresence,null,guideOpen ? h(motion.div,{className:'guide-backdrop',initial:{opacity:0},animate:{opacity:1},exit:{opacity:0},onMouseDown:e=>{if(e.target===e.currentTarget)setGuideOpen(false);},role:'presentation'},
