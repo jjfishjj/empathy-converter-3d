@@ -309,67 +309,110 @@
     }
 
     function makeReframe(text) {
-      const value = text.trim();
+      const value = String(text || '').trim();
       if (detectCrisisInput(value)) return makeCrisisResponse(value);
       const has = (...words) => words.some(word => value.includes(word));
-      let category = 'general', feeling, thought, need, perspective, nextStep;
-      if (has('房租','房貸','欠債','負債','帳單','薪水','薪資','失業','收入','生活費','支出','存款','債務','經濟','財務','錢不夠','賺錢','還款','信用卡','繳費','周轉')) {
-        category = 'finance';
-        feeling = '面對帳單、收入或不確定的財務壓力，感到焦慮、羞愧或喘不過氣都可以理解；這不代表你不夠努力。';
-        thought = '「我怎麼會把事情弄成這樣？」';
-        need = '先看清眼前的數字、期限與可用支持，而不是獨自責怪自己。';
-        perspective = '財務困難可能同時受到收入、支出、突發事件與環境影響，不是人格好壞的證明。現在不必一次解決全部，只需要先找到最急的一件事。';
-        nextStep = '花五分鐘列出最近一筆到期支出和日期；若願意，找一位可信任的人一起確認可用的求助或協商選項。';
-      } else if (has('生病','病痛','疲憊','疲累','疲勞','疲倦','失眠','疼痛','看診','醫院','吃藥','藥物','治療','健康','身體','心理','焦慮','恐慌','憂鬱','低落','發燒','感冒','睡不著','休息','檢查結果')) {
-        category = 'health';
-        feeling = '身體不舒服或等待答案，可能讓人害怕、煩躁，也可能只是很累；你不必假裝沒事。';
-        thought = '「我應該要撐住，不能麻煩別人。」';
-        need = '休息、清楚的醫療資訊，或有人陪你處理下一步。';
-        perspective = '健康上的困難不是意志力不足的證明。你可以先照顧眼前的身體需要；如果狀況持續或加重，讓醫療專業人員和你一起評估。';
-        nextStep = '選一個最小的照顧行動：預約或聯絡醫療人員、告訴一位可信任的人，或安排一段不必硬撐的休息時間。';
-      } else if (has('照顧','家人','家庭','長輩','父母','孩子','小孩','家務','婆媳','爸爸','媽媽','哥哥','姊姊','弟弟','妹妹')) {
-        category = 'family';
-        feeling = '家人之間的責任、牽掛和疲累可能同時存在；感到委屈或需要喘息，不代表你不在乎家人。';
-        thought = '「如果我不全部扛起來，就是我做得不夠。」';
-        need = '被理解、有人分擔，或一段可以休息的時間。';
-        perspective = '關心家人不等於只能靠一個人承擔。實際的時間、資源和界線也很重要；事情未必能馬上改變，但可以先把需求說得更具體。';
-        nextStep = '挑一件最想被分擔的事，寫成一句具體請求，找合適且安全的時機向一位家人或可信任的人提出。';
-      } else if (has('伴侶','男友','女友','老公','老婆','分手','交往','感情','戀愛','曖昧','被拒絕','不愛我','冷戰','背叛')) {
-        category = 'relationship';
-        feeling = '關係裡的疏遠、衝突或不確定可能很刺痛；你的感受值得被看見，不需要立刻說服自己沒關係。';
-        thought = '「這是不是代表我不值得被愛？」';
-        need = '連結、尊重、清楚的回應，或安全的界線。';
-        perspective = '一次回應或一段低潮不等於你的價值，也不一定能說明對方完整的想法。理解彼此可以慢慢來；尊重與安全不能被拿來交換。';
-        nextStep = '先用一句話寫下「發生了什麼、我感到什麼、我希望得到什麼」；只有在你覺得安全且準備好時，再決定是否和對方談。';
-      } else if (has('主管','工作','職場','加班','上班','同事','期限','專案','業績','裁員','求職','履歷','面試','升遷','績效')) {
-        category = 'work';
-        feeling = '工作壓力、期限或不確定感可能讓人緊繃、挫折，甚至懷疑自己；先承認它真的不容易。';
-        thought = '「如果我做不好，就代表我沒有能力。」';
-        need = '清楚的優先順序、合理的工作量、回饋或一點協助。';
-        perspective = '工作遇到阻礙不等於你沒有能力；工作量、資源和期待也會影響結果。先把已知的事實和對自己的評價分開，保留調整做法的空間。';
-        nextStep = '把待辦只圈出今天最重要的一項；若工作量超出可負擔範圍，向主管或同事提出一個具體的排序或支援請求。';
-      } else if (has('爭吵','吵架','衝突','冷戰','爭執','大吼','被罵','責怪','誤會','無理取鬧','控制','被打','威脅')) {
-        category = 'conflict';
-        feeling = '被責怪、被吼或意見不合，可能讓人受傷、害怕或很生氣；你不需要把這些感受吞下去。';
-        thought = '「是不是只能忍耐，或立刻反擊？」';
-        need = '安全、被尊重，或先暫停對話的空間。';
-        perspective = '理解彼此的處境不代表替傷害找藉口，也不要求你現在就原諒。可以先讓自己安全，再決定要不要、何時以及如何回應。';
-        nextStep = '如果當下安全，先暫停對話並找一位可信任的人說說；若有威脅或暴力，先離開危險處並尋求現實中的協助。';
-      } else if (has('一直都','每次都','又一次','反覆','老是','總是','重複','同樣的問題','每段感情')) {
-        category = 'pattern';
-        feeling = '同樣的困難一再出現，可能讓人疲倦、挫折，甚至覺得是不是自己有問題；先不用責怪自己。';
-        thought = '「事情每次都這樣，我大概永遠改不了。」';
-        need = '看懂模式、獲得支持，或找到一個能重新選擇的地方。';
-        perspective = '看見重複不等於你注定如此，也不代表所有原因都在你身上。它只是提供一個線索：哪些條件總在重現，哪一小處也許可以多一種選擇。';
-        nextStep = '回想最近一次相似情況，只記下「發生了什麼、我當時需要什麼」；再挑一個下次想嘗試的微小改變。';
-      } else {
-        feeling = '現在的焦慮、委屈、疲累或混亂，都可以先被看見；你不必逼自己立刻樂觀。';
-        thought = '最擔心的那個結論，是此刻的想法，不一定是已經證實的全部事實。';
-        need = '你可能需要休息、支持、更多資訊、一條界線，或一點時間；挑最貼近自己的即可。';
-        perspective = '困難未必能馬上解決，也不代表是你造成的。把已知事實和擔心的推測分開，能為其他可能留一點空間。';
-        nextStep = '花兩分鐘寫下「我確定知道的一件事」和「我現在最需要的一件事」，再挑一個你願意、做得到的小步驟。';
-      }
-      return { kind: 'reframe', concern: value, category, feeling, thought, need, perspective, nextStep };
+      let category = 'general';
+      if (has('房租','房貸','欠債','負債','帳單','薪水','薪資','失業','收入','生活費','支出','存款','債務','經濟','財務','金錢','錢','賺錢','還款','信用卡','繳費','周轉')) category = 'finance';
+      else if (has('照顧','家人','家庭','長輩','父母','孩子','小孩','家務','婆媳','爸爸','媽媽','哥哥','姊姊','弟弟','妹妹')) category = 'family';
+      else if (has('伴侶','男友','女友','老公','老婆','分手','交往','感情','戀愛','曖昧','被拒絕','不愛我','冷戰','背叛')) category = 'relationship';
+      else if (has('主管','工作','職場','加班','上班','同事','期限','專案','業績','裁員','求職','履歷','面試','升遷','績效')) category = 'work';
+      else if (has('生病','病痛','疲憊','疲累','疲勞','疲倦','失眠','疼痛','看診','醫院','吃藥','藥物','治療','健康','身體','心理','焦慮','恐慌','憂鬱','低落','發燒','感冒','睡不著','休息','檢查結果')) category = 'health';
+      else if (has('爭吵','吵架','衝突','冷戰','爭執','大吼','被罵','責怪','誤會','無理取鬧','控制','被打','威脅')) category = 'conflict';
+      else if (has('一直都','每次都','又一次','反覆','老是','總是','重複','同樣的問題','每段感情')) category = 'pattern';
+
+      const profiles = {
+        work: {
+          categoryLabel: '工作',
+          feeling: '期限、工作量或回饋帶來壓力時，緊繃、挫折或自我懷疑都可能出現；如果這貼近你此刻的感受，先不必責怪自己。',
+          observable: '可以先核對交辦內容、期限、已完成的項目，以及收到的具體回饋。把這些可描述的事，和「我能力不夠」這類自我評價分開。',
+          thought: '可能浮現的念頭是：「我得全部做好，否則就證明我不行。」看看這句話是否貼近你，而不是把它當成結論。',
+          need: '你也許需要更清楚的優先順序、可負擔的工作量、具體回饋或一點協助；只挑符合自己的部分。',
+          angles: ['卡住可能和期限、資源或期待同時有關，不必直接等同於你的全部能力。', '先確認「什麼最重要、什麼可以延後」，也許比一個人硬撐所有事更能指出下一步。'],
+          nextStep: '如果你願意，花五分鐘把今天待辦分成「必須先做」與「可稍後」，再向主管或同事提出一個具體的排序或支援問題。',
+          practice: '收工前用三分鐘記下：一件已完成的事、一件仍待確認的事、明天的第一小步。這不是績效評分，只是替大腦暫存。',
+          support: '若工作壓力長期影響睡眠或健康，你可以考慮找可信任的同事、主管、員工協助資源或專業者談談；由你決定對誰、說多少。'
+        },
+        finance: {
+          categoryLabel: '金錢',
+          feeling: '帳單、收入或財務不確定可能讓人焦慮、羞愧或覺得喘不過氣；這些感受值得被承認，不代表你不夠努力。',
+          observable: '先只寫已確認的數字與日期：哪一筆款項、金額多少、何時到期、目前知道哪些可用資源。把「一定會完蛋」等預測另外標記為擔心，而非已發生的事。',
+          thought: '可能冒出的念頭是：「我怎麼會弄成這樣？」「我永遠也補不起來。」先辨認這是壓力中的想法，不必立刻相信它就是全貌。',
+          need: '你也許需要一點可預測性、保有隱私地整理資訊、可行的選項，或有人陪你看清下一步；不需要一次說出所有細節。',
+          angles: ['財務狀況會受收入、固定支出、突發事件和環境影響，不是人格好壞的證明。', '先找出最近、最急的一個期限，可能比同時解決所有問題更容易開始；暫時沒有答案也可以先保留。'],
+          nextStep: '如果你願意，花五分鐘列出最近一筆到期款項、日期與想確認的問題；再選擇是否聯絡相關單位、可信任的人或合格的財務／債務諮詢資源。',
+          practice: '每天或每週挑一個固定的五分鐘，只更新「已確認金額、到期日、下一個聯絡步驟」；時間到就先停，不必反覆檢查。',
+          support: '若一個人整理太難，你可以找可信任的人陪你核對，或詢問合格的財務與債務諮詢資源。分享多少由你決定；避免在壓力下急著答應不理解的方案。'
+        },
+        family: {
+          categoryLabel: '家庭',
+          feeling: '對家人的牽掛、責任感和疲累可能一起出現；感到委屈或想喘口氣，不表示你不在乎家人。',
+          observable: '先列出實際發生的事：你做了哪些照顧或家務、花了多少時間、曾提出什麼請求、目前有哪些安排。把「只有我能做好」和已確認的分工分開看。',
+          thought: '可能浮現的念頭是：「如果我不全部扛起來，就是我不夠好／不孝。」看看它是否符合你的經驗，也留意這是不是過重的自我要求。',
+          need: '你也許需要有人分擔一件具體的事、獲得理解、安排休息，或和家人談清楚責任與界線。',
+          angles: ['關心家人不一定要由一個人承擔所有事；可用時間、體力與資源也是現實限制。', '提出一個小而明確的請求，不保證立刻改變分工，但能讓需要更容易被聽懂與討論。'],
+          nextStep: '如果你願意，選一件最想被分擔的事，寫成具體請求（誰、做什麼、何時）；只有在你覺得安全和合適時才提出。',
+          practice: '每天用三分鐘問自己：「今天我實際做了什麼？我現在還有多少力氣？哪一件事可以請人一起想？」答案只需寫一行。',
+          support: '若照顧責任讓你長期耗竭，可以和可信任的親友、照顧者支持團體或專業社工／心理專業者討論可用支持；不用獨自決定所有安排。'
+        },
+        relationship: {
+          categoryLabel: '感情',
+          feeling: '關係裡的疏遠、衝突或不確定可能很刺痛；你的感受值得被看見，不必急著說服自己「沒關係」。',
+          observable: '先寫下對方實際說了什麼、做了什麼、發生在何時；「他一定不在乎我」或「我不值得被愛」是可能的解讀，不等於已確認的事實。',
+          thought: '可能冒出的念頭是：「這是不是代表我不值得被愛？」或「我必須立刻得到答案。」看看哪一句最貼近此刻，不用把它當作對自己的判決。',
+          need: '你也許需要連結、尊重、清楚的回應、可預期的溝通，或一條讓自己安心的界線。',
+          angles: ['一次沉默、一場爭執或一段低潮，未必能說明對方完整的想法，也不決定你的價值。', '理解彼此可以慢慢來；尊重與安全不必拿來交換，也不需要勉強自己立刻原諒或留下。'],
+          nextStep: '如果你願意，先寫一句「發生了什麼／我感到什麼／我希望得到什麼」。只有在你覺得安全且準備好時，再決定要不要邀請對方談。',
+          practice: '用兩分鐘分三欄記下「看見的事、腦中的猜測、我真正想問或需要的事」。先保存，不必急著傳訊息或作決定。',
+          support: '若這段關係令你持續受傷、害怕或難以判斷界線，可以找一位可信任且不會逼你做決定的人，或合格的諮商／支持資源一起整理。'
+        },
+        health: {
+          categoryLabel: '健康',
+          feeling: '身體不舒服、疲倦或等待檢查結果，可能讓人害怕、煩躁或無助；你不必假裝沒事，也不必只靠意志力撐住。',
+          observable: '先記下你實際感受到的症狀、開始時間、頻率，以及它如何影響睡眠或日常；把這些觀察與對病因的猜測分開，判斷交給醫療專業者。',
+          thought: '可能浮現的念頭是：「我應該撐住，不能麻煩別人。」或「不知道結果就一定很糟。」它們是可以被留意的擔心，不是診斷。',
+          need: '你也許需要休息、清楚的醫療資訊、有人陪伴就醫，或把下一步拆小一點。',
+          angles: ['健康上的困難不是意志力或品格的測驗；身體狀況值得被認真照顧。', '暫時不確定不等於已有最壞結果；若症狀持續、加重或讓你擔心，可以請醫療專業者評估。'],
+          nextStep: '如果你願意，選一個最小的照顧行動：記下要詢問的問題、聯絡醫療人員、請可信任的人陪同，或安排一段休息。',
+          practice: '花三分鐘做一次不評分的身體盤點：此刻哪裡不舒服、我需要什麼、接下來可以做哪一件安全的小事；若這樣讓你更不舒服，就停下來。',
+          support: '若狀況持續、加重或干擾日常，可聯絡醫療專業人員；若你覺得難以獨自處理，也可以請可信任的人陪你整理或就醫。'
+        },
+        conflict: {
+          categoryLabel: '衝突',
+          feeling: '被責怪、被吼或意見不合，可能讓人受傷、害怕或生氣；你不需要把這些感受吞下去。',
+          observable: '先確認具體發生的言語或行動、時間與目前是否安全；不要急著推測對方動機，也不必把傷害合理化。',
+          thought: '可能出現「我只能忍耐，或立刻反擊」的念頭；也許還有先離開、暫停或找人陪伴的選項。',
+          need: '你也許需要安全、被尊重、暫停對話的空間，或可信任的人協助。',
+          angles: ['理解可能的背景不代表替傷害找藉口，也不要求你立刻原諒。', '先確保安全，再決定是否以及何時談；你可以不在情緒最強烈時作決定。'],
+          nextStep: '若當下安全，可以先暫停對話並聯絡可信任的人；若有威脅或暴力，優先離開危險處並尋求現實中的協助。',
+          practice: '如果安全，花一分鐘確認自己所在位置、可聯絡的人和下一個安全去處；若不安全，略過練習並先求助。',
+          support: '若有立即危險，先聯絡所在地緊急服務或身邊可信任的人，不必獨自處理。'
+        },
+        pattern: {
+          categoryLabel: '反覆出現的困難',
+          feeling: '相似的困難一再出現，可能讓人疲倦、挫折或懷疑自己；先不用把責任全推給自己。',
+          observable: '回想最近一次，只記下發生了什麼、前後有哪些條件、你做了什麼；先不替整段人生下結論。',
+          thought: '可能浮現「事情永遠都會這樣，我改不了」的念頭。它值得被聽見，但不必當成已證實的預言。',
+          need: '你也許需要看懂重複模式、獲得支持，或找到一個可以重新選擇的小位置。',
+          angles: ['看見重複是一條線索，不代表你注定如此，也不表示所有原因都在你身上。', '條件未必能一次改變；辨認其中一個可調整的小環節，已經是一種不同的嘗試。'],
+          nextStep: '如果你願意，花五分鐘寫下「最近一次發生了什麼／當時我需要什麼」，再選一個下次想試的小改變。',
+          practice: '連續幾天用一分鐘記錄相似情境的觸發點、感受和需要；只為觀察，不做自我打分。',
+          support: '若這個模式令你很痛苦或獨自難以整理，可以找可信任的人或合格的心理專業者一起梳理。'
+        },
+        general: {
+          categoryLabel: '先保留未知',
+          feeling: '焦慮、委屈、疲累或混亂都可以先被看見；你不必逼自己立刻樂觀，也不必急著找出原因。',
+          observable: '先圈出輸入裡能直接確認的一件事，再把猜測或最擔心的結論另列一邊；目前沒有足夠線索分類也完全可以。',
+          thought: '最擔心的結論可能是此刻浮現的想法，不一定已經是全部事實。你可以看看它是否貼近自己。',
+          need: '你可能需要休息、支持、更多資訊、一條界線或一點時間；挑最貼近自己的即可。',
+          angles: ['困難未必能馬上解決，也不代表是你造成的；可以先不急著下結論。', '把已知事實、推測和目前需要分開，或許能留出一點選擇空間。'],
+          nextStep: '如果你願意，花兩分鐘寫下「我確定知道的一件事」和「我現在最需要的一件事」，再挑一個做得到的小步驟。',
+          practice: '用兩分鐘慢慢看一看周遭，或寫下一件眼前可確認的事、一種感受和一項需要；不必解決全部。',
+          support: '若你想找人一起整理，可以選一位可信任的人；若困擾持續或影響生活，也可考慮尋求合格專業者支持。'
+        }
+      };
+      const profile = profiles[category] || profiles.general;
+      return { kind: 'reframe', concern: value, category, ...profile, perspective: profile.angles.join(' ') };
     }
 
     function label(text, sub) {
@@ -992,11 +1035,13 @@
               h('button',{type:'submit',disabled:!reflectionText.trim(),style:{border:0,borderRadius:14,padding:'12px 16px',background:reflectionText.trim()?'linear-gradient(110deg,#80d4ec,#ffd09a)':'rgba(142,163,191,.12)',color:reflectionText.trim()?'#17202a':'#718099',fontWeight:700,fontSize:12,cursor:reflectionText.trim()?'pointer':'not-allowed',boxShadow:reflectionText.trim()?'0 8px 28px rgba(124,207,224,.15)':'none'}},'一起整理一個可選的角度　↗')
             ),
             reflection ? h(motion.div,{key:reflection.concern,initial:{opacity:0,y:9},animate:{opacity:1,y:0},style:{display:'flex',flexDirection:'column',gap:11,marginTop:18}},
-              h('div',{className:'reframe-result',style:{padding:'15px 16px',borderRadius:18}},h('div',{style:{fontSize:9,color:'#ffc98e',letterSpacing:'.16em',marginBottom:8}},'✦ 先接住感受'),h('p',{style:{fontSize:12,color:'#fff0dd',lineHeight:1.8,margin:0}},reflection.feeling)),
-              h('div',{className:'glass-soft',style:{padding:'13px 15px',borderRadius:16}},h('div',{style:{fontSize:10,color:'#a8e3ef',letterSpacing:'.08em',marginBottom:6}},'辨認想法與需要'),h('p',{style:{fontSize:11,color:'#c5d1df',lineHeight:1.75,margin:'0 0 6px'}},h('strong',{style:{color:'#e7eef5'}},'心裡的想法： '),reflection.thought),h('p',{style:{fontSize:11,color:'#c5d1df',lineHeight:1.75,margin:0}},h('strong',{style:{color:'#e7eef5'}},'可能的需要： '),reflection.need)),
-              h('div',{className:'glass-soft',style:{padding:'13px 15px',borderRadius:16}},h('div',{style:{fontSize:10,color:'#a8e3ef',letterSpacing:'.08em',marginBottom:6}},'一個不強迫樂觀的角度'),h('p',{style:{fontSize:11,color:'#c5d1df',lineHeight:1.75,margin:0}},reflection.perspective)),
+              h('div',{className:'reframe-result',style:{padding:'15px 16px',borderRadius:18}},h('div',{style:{fontSize:9,color:'#ffc98e',letterSpacing:'.16em',marginBottom:8}},`✦ ${reflection.categoryLabel} · 先接住感受`),h('p',{style:{fontSize:12,color:'#fff0dd',lineHeight:1.8,margin:0}},reflection.feeling)),
+              h('div',{className:'glass-soft',style:{padding:'13px 15px',borderRadius:16}},h('div',{style:{fontSize:10,color:'#a8e3ef',letterSpacing:'.08em',marginBottom:6}},'先分清可觀察的事實'),h('p',{style:{fontSize:11,color:'#c5d1df',lineHeight:1.75,margin:0}},reflection.observable)),
+              h('div',{className:'glass-soft',style:{padding:'13px 15px',borderRadius:16}},h('div',{style:{fontSize:10,color:'#a8e3ef',letterSpacing:'.08em',marginBottom:6}},'可能的想法與背後需要'),h('p',{style:{fontSize:11,color:'#c5d1df',lineHeight:1.75,margin:'0 0 7px'}},h('strong',{style:{color:'#e7eef5'}},'可能浮現的想法： '),reflection.thought),h('p',{style:{fontSize:11,color:'#c5d1df',lineHeight:1.75,margin:0}},h('strong',{style:{color:'#e7eef5'}},'可能的需要： '),reflection.need)),
+              h('div',{className:'glass-soft',style:{padding:'13px 15px',borderRadius:16}},h('div',{style:{fontSize:10,color:'#a8e3ef',letterSpacing:'.08em',marginBottom:7}},'可考慮的兩個新角度'),...reflection.angles.map((angle,i)=>h('p',{key:i,style:{fontSize:11,color:'#c5d1df',lineHeight:1.75,margin:i===0?'0 0 7px':0}},h('strong',{style:{color:'#e7eef5'}},`${i+1}. `),angle))),
               h('div',{className:'glass-soft',style:{padding:'13px 15px',borderRadius:16,borderColor:'rgba(255,190,123,.14)'}},h('div',{style:{fontSize:10,color:'#ffd19b',letterSpacing:'.08em',marginBottom:6}},'你可以自行選擇的一小步'),h('p',{style:{fontSize:11,color:'#e4dfd8',lineHeight:1.8,margin:0}},reflection.nextStep)),
-              h('div',{style:{fontSize:10,color:'#8795aa',lineHeight:1.7}},'這是陪你整理思緒的提示，不是心理診斷，也不代表困境是你造成的。自傷相關輸入會改走支持與求助流程，不套用一般轉念或 3D 劇情。'),
+              h('div',{className:'glass-soft',style:{padding:'13px 15px',borderRadius:16}},h('div',{style:{fontSize:10,color:'#a8e3ef',letterSpacing:'.08em',marginBottom:7}},'幾分鐘練習與支持'),h('p',{style:{fontSize:11,color:'#c5d1df',lineHeight:1.75,margin:'0 0 7px'}},h('strong',{style:{color:'#e7eef5'}},'日常練習： '),reflection.practice),h('p',{style:{fontSize:11,color:'#c5d1df',lineHeight:1.75,margin:0}},h('strong',{style:{color:'#e7eef5'}},'需要時可以： '),reflection.support)),
+              h('div',{style:{fontSize:10,color:'#8795aa',lineHeight:1.7}},'這是陪你整理思緒的提示，不是心理診斷，也不代表困境是你造成的。所有角度與行動都由你自行判斷；自傷相關輸入會改走原有支持與求助流程，不套用一般轉念或 3D 劇情。'),
               h('div',{style:{display:'flex',gap:9,flexWrap:'wrap'}},h('button',{type:'button',onClick:openReflectionScene,style:{flex:'1 1 210px',border:0,borderRadius:13,padding:'11px 13px',background:'linear-gradient(110deg,#efa76d,#ffdb9b)',color:'#261a18',fontWeight:650,fontSize:11,cursor:'pointer'}},'帶著情境進入 3D 練習　✦'),h('button',{type:'button',onClick:()=>{setReflection(null);setReflectionText('');},style:{flex:'1 1 150px',border:'1px solid rgba(190,221,255,.14)',borderRadius:13,padding:'10px 13px',background:'rgba(255,255,255,.025)',color:'#c6d4e4',fontSize:11,cursor:'pointer'}},'再整理一件事'))
             ) : null
           )) : null),

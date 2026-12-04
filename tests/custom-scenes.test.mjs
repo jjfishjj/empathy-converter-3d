@@ -165,6 +165,54 @@ test('general reframe is not forced positivity or blame and leaves action option
   assert.match(response.nextStep, /你願意/);
 });
 
+test('five requested domains return distinct, grounded and actionable reflections', () => {
+  const cases = [
+    ['期限很多，我怕工作做不好。', 'work', /交辦內容|期限/, /優先順序|工作量/, /待辦|主管|同事/],
+    ['房租和帳單快到期，錢不夠讓我焦慮。', 'finance', /已確認的數字|金額/, /到期|可預測性/, /到期款項|債務諮詢/],
+    ['照顧父母和家務都落在我身上，我很累。', 'family', /照顧或家務|分工/, /分擔|休息/, /分擔|家人/],
+    ['伴侶最近不回訊息，我很受傷。', 'relationship', /實際說了什麼|實際/, /連結|尊重/, /發生了什麼|訊息/],
+    ['生病後一直疲憊，晚上也睡不著。', 'health', /症狀|睡眠|日常/, /醫療資訊|休息/, /醫療人員|就醫/]
+  ];
+  const responses = cases.map(([input, category]) => {
+    const response = makeReframe(input);
+    assert.equal(response.category, category, input);
+    assert.ok(response.categoryLabel.length > 0);
+    assert.ok(response.feeling.length > 20, `${category} acknowledges feelings`);
+    assert.ok(response.observable.length > 20, `${category} separates observable facts`);
+    assert.ok(response.thought.includes('可能'), `${category} frames thought as tentative`);
+    assert.ok(response.need.includes('可能') || response.need.includes('也許'), `${category} frames needs as tentative`);
+    assert.equal(response.angles.length, 2, `${category} has two optional perspectives`);
+    assert.ok(response.angles.every(angle => angle.length > 15));
+    assert.ok(response.nextStep.length > 20 && /如果你願意|可以/.test(response.nextStep));
+    assert.ok(response.practice.length > 15, `${category} has a brief practice`);
+    assert.ok(response.support.length > 15, `${category} mentions optional support`);
+    return response;
+  });
+  assert.equal(new Set(responses.map(response => response.feeling)).size, 5, 'domain acknowledgements are not generic duplicates');
+  assert.equal(new Set(responses.map(response => response.observable)).size, 5, 'fact prompts are domain-specific');
+  assert.equal(new Set(responses.map(response => response.nextStep)).size, 5, 'small actions are domain-specific');
+  assert.match(moduleScript, /先分清可觀察的事實/);
+  assert.match(moduleScript, /可考慮的兩個新角度/);
+  assert.match(moduleScript, /幾分鐘練習與支持/);
+  for (const [input, category] of [
+    ['最近金錢壓力好大。', 'finance'],
+    ['家庭責任讓我很低落。', 'family'],
+    ['感情問題讓我很焦慮。', 'relationship'],
+    ['工作上的事情讓我焦慮。', 'work'],
+    ['最近健康狀況讓我很不安。', 'health']
+  ]) assert.equal(makeReframe(input).category, category, input);
+});
+
+test('unclassified input stays neutral and does not invent a category or facts', () => {
+  const response = makeReframe('今天桌上有一張藍色的卡片。');
+  assert.equal(response.category, 'general');
+  assert.equal(response.categoryLabel, '先保留未知');
+  assert.match(response.observable, /目前沒有足夠線索分類/);
+  assert.match(response.thought, /可能|不一定/);
+  assert.equal(response.angles.length, 2);
+  assert.match(response.nextStep, /如果你願意/);
+});
+
 test('suicide and self-harm language routes to a dedicated support response', () => {
   const inputs = ['我想要自殺', '我不想再活下去了', '我想傷害自己', '我想去死', '我不想活了', '我想自杀', 'I want to die', 'self-harm'];
   for (const input of inputs) assert.equal(detectCrisisInput(input), true, input);
