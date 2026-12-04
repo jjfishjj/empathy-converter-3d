@@ -39,8 +39,8 @@
     .scroll-soft::-webkit-scrollbar { width: 4px; }
     .scroll-soft::-webkit-scrollbar-thumb { background: rgba(174,225,255,.24); border-radius: 9px; }
     .waiting-backdrop { background: radial-gradient(ellipse at 50% 48%, #142033 0%, #0d1525 47%, #090e1c 100%); }
-    .home-main { position: fixed; inset: 145px 0 0; z-index: 24; display: grid; place-items: center; overflow-y: auto; padding: 0 22px 24px; }
-    .home-card { width: min(760px, 100%); max-height: 100%; overflow-y: auto; border-radius: 30px; padding: clamp(24px, 4.4vw, 42px); background: linear-gradient(145deg, rgba(16,25,43,.94), rgba(10,16,30,.91)); border-color: rgba(166,219,239,.18); box-shadow: 0 28px 100px rgba(0,0,0,.38), inset 0 1px 0 rgba(255,255,255,.07); }
+    .home-main { position: fixed; inset: 88px 0 0; z-index: 24; display: grid; place-items: center; overflow-y: auto; padding: 0 22px 24px; }
+    .home-card { width: min(900px, 100%); max-height: 100%; overflow-y: auto; border-radius: 30px; padding: clamp(24px, 4.4vw, 42px); background: linear-gradient(145deg, rgba(16,25,43,.94), rgba(10,16,30,.91)); border-color: rgba(166,219,239,.18); box-shadow: 0 28px 100px rgba(0,0,0,.38), inset 0 1px 0 rgba(255,255,255,.07); }
     .home-eyebrow { display: flex; align-items: center; gap: 9px; color: #a4e5f2; font-size: 10px; letter-spacing: .16em; }
     .home-eyebrow::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: #93deed; box-shadow: 0 0 14px rgba(125,220,240,.62); }
     .home-title { margin: 18px 0 10px; color: #f4f6fa; font-size: clamp(30px, 4.1vw, 43px); font-weight: 650; line-height: 1.28; letter-spacing: .015em; white-space: pre-line; }
@@ -58,6 +58,28 @@
     .home-submit:disabled { border-color: rgba(190,221,255,.08); background: rgba(142,163,191,.13); color: #75849a; box-shadow: none; cursor: not-allowed; }
     .home-privacy { display: flex; align-items: center; justify-content: center; gap: 7px; margin: 0; color: #91a2b4; font-size: 11px; line-height: 1.65; text-align: center; }
     .home-privacy-mark { color: #a9dfdb; }
+    .home-domain-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; margin-top: 21px; }
+    .home-example { min-width: 0; min-height: 82px; border: 1px solid rgba(174,220,237,.14); border-radius: 14px; padding: 10px 11px; text-align: left; color: #b9c9d7; background: rgba(255,255,255,.025); cursor: pointer; transition: border-color .18s, background .18s, transform .18s; }
+    .home-example:hover { border-color: rgba(142,222,239,.42); background: rgba(111,207,234,.07); transform: translateY(-1px); }
+    .home-example:focus-visible, .story-entry-button:focus-visible, .home-result-action:focus-visible { outline: 2px solid #a8e9f7; outline-offset: 3px; }
+    .home-example-label { display: block; margin-bottom: 5px; color: #a8e3ef; font-size: 10px; font-weight: 700; }
+    .home-example-copy { display: -webkit-box; overflow: hidden; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow-wrap: anywhere; color: #aab8c8; font-size: 10px; line-height: 1.55; }
+    .home-flow { display: flex; align-items: center; flex-wrap: wrap; gap: 7px; margin-top: 16px; color: #93a5b7; font-size: 10px; line-height: 1.6; }
+    .home-flow span { border: 1px solid rgba(190,221,255,.1); border-radius: 999px; padding: 5px 9px; background: rgba(255,255,255,.025); }
+    .home-flow i { color: #d8ae7f; font-style: normal; }
+    .home-reflection { display: flex; flex-direction: column; gap: 10px; margin-top: 22px; }
+    .home-reflection-heading { margin: 0 0 2px; color: #a8e3ef; font-size: 14px; font-weight: 700; }
+    .home-reflection-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
+    .home-reflection-block { min-width: 0; border: 1px solid rgba(190,221,255,.1); border-radius: 15px; padding: 12px 13px; background: rgba(255,255,255,.025); }
+    .home-reflection-block strong { display: block; margin-bottom: 5px; color: #a8e3ef; font-size: 10px; }
+    .home-reflection-block p { margin: 0; color: #c5d1df; font-size: 11px; line-height: 1.75; overflow-wrap: anywhere; }
+    .home-reflection-block.warm { border-color: rgba(255,190,123,.14); background: rgba(255,179,103,.045); }
+    .home-reflection-block.warm strong { color: #ffd19b; }
+    .home-secondary-actions { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 20px; }
+    .home-result-action, .story-entry-button { min-height: 43px; border-radius: 13px; padding: 10px 14px; font-size: 11px; cursor: pointer; }
+    .home-result-action { flex: 1 1 230px; border: 0; color: #261a18; background: linear-gradient(110deg,#efa76d,#ffdb9b); font-weight: 700; }
+    .story-entry-button { width: 100%; margin-top: 18px; border: 1px solid rgba(190,221,255,.13); color: #c9d8e4; background: rgba(255,255,255,.025); text-align: left; }
+    .story-entry-button:hover { border-color: rgba(255,195,130,.32); color: #ffe0b5; background: rgba(255,180,106,.06); }
     .mobile-chapters { scrollbar-width: none; }
     .mobile-chapters::-webkit-scrollbar { display: none; }
     .guide-backdrop { position: fixed; inset: 0; z-index: 100; display: grid; place-items: center; padding: 20px; background: rgba(4,8,17,.78); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
@@ -89,12 +111,16 @@
       .mobile-chapters { top: 78px !important; left: 12px !important; right: 12px !important; width: auto !important; }
       .mobile-chapters { flex-wrap: nowrap !important; justify-content: flex-start !important; overflow-x: auto; }
       .mobile-progress { display: none !important; }
-      .home-main { inset: 132px 0 0; padding: 0 12px 14px; }
-      .home-card { width: min(640px, 100%); border-radius: 25px; padding: clamp(21px, 5vw, 32px); }
+      .home-main { inset: 66px 0 0; padding: 0 12px 14px; }
+      .home-card { width: min(720px, 100%); border-radius: 25px; padding: clamp(21px, 5vw, 32px); }
       .home-title { font-size: clamp(28px, 7.2vw, 36px); }
       .home-description { font-size: 13px; }
-      .home-form { margin-top: 22px; gap: 11px; }
-      .home-textarea { min-height: clamp(150px, 22dvh, 205px); font-size: 16px; }
+      .home-form { margin-top: 17px; gap: 11px; }
+      .home-textarea { min-height: clamp(112px, 18dvh, 165px); font-size: 16px; }
+      .home-domain-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; margin-top: 16px; }
+      .home-example { min-height: 70px; padding: 9px 10px; }
+      .home-reflection { margin-top: 17px; }
+      .home-flow { gap: 5px; font-size: 9px; }
       .mobile-header { right: 118px !important; gap: 10px !important; }
       .mobile-header > div:first-child { width: 36px !important; height: 36px !important; border-radius: 13px !important; }
       .mobile-header > div:first-child span { font-size: 20px !important; }
@@ -108,7 +134,8 @@
       .reframe-backdrop { padding: 10px; }
       .reframe-dialog { max-height: 92dvh; border-radius: 21px; padding: 17px; }
     }
-    @media (max-width: 420px) { .chapter-chip { padding: 7px 9px !important; font-size: 10px !important; } .home-card { padding: 20px 17px; border-radius: 22px; } .home-meta { font-size: 10px; } .home-submit { min-height: 54px; font-size: 14px; } }
+    @media (max-width: 520px) { .home-reflection-grid { grid-template-columns: 1fr; } }
+    @media (max-width: 420px) { .chapter-chip { padding: 7px 9px !important; font-size: 10px !important; } .home-card { padding: 20px 17px; border-radius: 22px; } .home-meta { font-size: 10px; } .home-submit { min-height: 54px; font-size: 14px; } .home-example { min-height: 72px; } .home-example-copy { font-size: 9px; } }
   </style>
   <script type="importmap">
     {
@@ -884,7 +911,8 @@
       const [soundOn, setSoundOn] = useState(true);
       const [gearTouched, setGearTouched] = useState(false);
       const [guideOpen, setGuideOpen] = useState(false);
-      const [reflectionOpen, setReflectionOpen] = useState(false);
+      const [storyPickerOpen, setStoryPickerOpen] = useState(false);
+      const [storyMode, setStoryMode] = useState(false);
       const [reflectionText, setReflectionText] = useState('');
       const [reflection, setReflection] = useState(null);
       const controlsRef = useRef();
@@ -896,7 +924,7 @@
       const resonance = Math.round((camMatch * .56 + gearMatch * .44) * 100);
       const stage = choice === current.answer ? 3 : aligned ? 2 : scanned ? 1 : 0;
       const resetPuzzle = useCallback(() => { setScanned(false); setAligned(false); setChoice(null); setFeedback(''); setCluesFound([]); setGearAngle(18); setCameraYaw(0); setGearTouched(false); }, []);
-      const selectChapter = i => { setHasStarted(true); setCustomLevel(null); setChapterIndex(i); resetPuzzle(); if(soundOn) playTone(470,.08); };
+      const selectChapter = i => { setStoryPickerOpen(false); setStoryMode(true); setHasStarted(true); setCustomLevel(null); setChapterIndex(i); resetPuzzle(); if(soundOn) playTone(470,.08); };
       const discoverClue = index => { setCluesFound(found => found.includes(index) ? found : [...found,index]); if(soundOn) { playTone(560,.1,'triangle',.03); setTimeout(()=>playTone(720,.14,'sine',.025),80); } };
       const scan = () => { if (!scanned && cluesFound.length >= current.clues.length) { setScanned(true); if(soundOn) { playTone(330,.18,'triangle'); setTimeout(()=>playTone(440,.16,'triangle'),100); } } };
       const align = () => { if (resonance < 93) return; setAligned(true); setFeedback('光束已穿過稜鏡。接住這束光，再選擇一個不急著定罪的理解。'); if(soundOn) playChime(); };
@@ -905,7 +933,7 @@
         e.preventDefault();
         const value = customText.trim();
         if (!value) return;
-        setReflectionOpen(false); setReflection(null); setCrisisAnswer('');
+        setStoryMode(false); setStoryPickerOpen(false); setReflection(null); setCrisisAnswer('');
         if (detectCrisisInput(value)) { setCustomLevel(null); setHasStarted(false); setCrisisResponse(true); resetPuzzle(); return; }
         setCrisisResponse(false); setCustomLevel(makeCustomLevel(value)); setHasStarted(true); resetPuzzle(); if(soundOn) playTone(590,.11);
       };
@@ -913,17 +941,17 @@
         e.preventDefault();
         const value = reflectionText.trim();
         if (!value) return;
-        if (detectCrisisInput(value)) { setCustomText(value); setCustomLevel(null); setReflection(null); setReflectionOpen(false); setCrisisAnswer(''); setCrisisResponse(true); setHasStarted(false); resetPuzzle(); return; }
+        if (detectCrisisInput(value)) { setCustomText(value); setCustomLevel(null); setReflection(null); setStoryPickerOpen(false); setCrisisAnswer(''); setCrisisResponse(true); setHasStarted(false); resetPuzzle(); return; }
         setReflection(makeReframe(value)); if(soundOn) playChime();
       };
       const openReflectionScene = () => {
         const value = reflectionText.trim();
-        if (detectCrisisInput(value)) { setCustomText(value); setCustomLevel(null); setReflection(null); setReflectionOpen(false); setCrisisAnswer(''); setCrisisResponse(true); setHasStarted(false); resetPuzzle(); return; }
-        setCustomText(value); setCustomLevel(makeCustomLevel(value)); setCrisisResponse(false); setHasStarted(true); resetPuzzle(); setReflectionOpen(false);
+        if (detectCrisisInput(value)) { setCustomText(value); setCustomLevel(null); setReflection(null); setStoryPickerOpen(false); setCrisisAnswer(''); setCrisisResponse(true); setHasStarted(false); resetPuzzle(); return; }
+        setCustomText(value); setCustomLevel(makeCustomLevel(value)); setCrisisResponse(false); setStoryMode(false); setHasStarted(true); resetPuzzle(); setStoryPickerOpen(false);
       };
-      const nextChapter = () => { if (customLevel) { setCustomLevel(null); resetPuzzle(); } else { setChapterIndex((chapterIndex+1)%chapters.length); resetPuzzle(); } };
+      const nextChapter = () => { if (customLevel) { setCustomLevel(null); setStoryMode(false); setHasStarted(false); resetPuzzle(); } else { setChapterIndex((chapterIndex+1)%chapters.length); resetPuzzle(); } };
       useEffect(() => { document.title = crisisResponse ? '心靈鏡界 — 支持與求助' : hasStarted ? `心靈鏡界 — ${current.title}` : '心靈鏡界 — 描述情境'; return () => { document.title = '心靈鏡界 — 同理心轉化器 3D'; }; }, [current.title, hasStarted, crisisResponse]);
-      useEffect(() => { if (!guideOpen && !reflectionOpen) return; const closeOnEscape = e => { if (e.key === 'Escape') { setGuideOpen(false); setReflectionOpen(false); } }; window.addEventListener('keydown', closeOnEscape); return () => window.removeEventListener('keydown', closeOnEscape); }, [guideOpen, reflectionOpen]);
+      useEffect(() => { if (!guideOpen && !storyPickerOpen) return; const closeOnEscape = e => { if (e.key === 'Escape') { setGuideOpen(false); setStoryPickerOpen(false); } }; window.addEventListener('keydown', closeOnEscape); return () => window.removeEventListener('keydown', closeOnEscape); }, [guideOpen, storyPickerOpen]);
 
       const crisisSupportPanel = h('div',{className:'crisis-support',role:'region','aria-label':'安全支持與求助資訊'},
         h('p',{className:'crisis-question'},'先確認一下：你現在或接下來幾小時，是否有可能傷害自己，或已經做了準備？'),
@@ -948,17 +976,15 @@
         h('header', { className: 'mobile-header', style: {position:'fixed',top:24,left:28,zIndex:20,display:'flex',alignItems:'center',gap:14,right:388,pointerEvents:'none'} },
           h('div', { style:{width:42,height:42,borderRadius:15,display:'grid',placeItems:'center',background:'linear-gradient(145deg,rgba(139,225,246,.18),rgba(255,190,121,.13))',border:'1px solid rgba(195,232,255,.2)',boxShadow:'0 0 30px rgba(92,202,236,.12)',flexShrink:0} }, h('span',{style:{fontSize:23,color:'#c3ecf5',lineHeight:1}},'✧')),
           h('div', null, h('div',{className:'eyebrow',style:{fontSize:9,color:'#93a5c4',marginBottom:4}},'EMPATHY CONVERTER 3D'), h('div',{style:{fontSize:17,fontWeight:600,letterSpacing:'.04em',color:'#f1f1f5'}},'心靈鏡界')),
-          h('div',{className:'desktop-only',style:{marginLeft:'auto',color:'#8d9ab1',fontSize:12,letterSpacing:'.08em',whiteSpace:'nowrap'}},'旋轉視角，穿越表象，靠近真實')
+          h('div',{className:'desktop-only',style:{marginLeft:'auto',color:'#8d9ab1',fontSize:12,letterSpacing:'.08em',whiteSpace:'nowrap'}},'把感受慢慢轉成理解，也保留自己的界線')
         ),
-        !crisisResponse ? h('div', { className:'mobile-utility', style:{position:'fixed',top:25,right:28,zIndex:30,display:'flex',alignItems:'center',gap:9} },
-          h('div',{className:'glass-soft mobile-status',style:{borderRadius:999,padding:'9px 13px',fontSize:10,color:'#b3c2d9',letterSpacing:'.12em'}},!hasStarted?'先描述情境':`${customLevel?'✦ 自訂':`CHAPTER ${String(chapterIndex+1).padStart(2,'0')} / 03`}`),
+        !crisisResponse && hasStarted ? h('div', { className:'mobile-utility', style:{position:'fixed',top:25,right:28,zIndex:30,display:'flex',alignItems:'center',gap:9} },
+          h('div',{className:'glass-soft mobile-status',style:{borderRadius:999,padding:'9px 13px',fontSize:10,color:'#b3c2d9',letterSpacing:'.12em'}},`${customLevel?'✦ 自訂':storyMode?`劇情 ${String(chapterIndex+1).padStart(2,'0')} / 03`:'自訂 3D 情境'}`),
           h('button',{type:'button',className:'glass-soft guide-button',onClick:()=>setGuideOpen(true),'aria-label':'開啟玩法與練習原理導覽','aria-haspopup':'dialog','aria-expanded':guideOpen,style:{borderRadius:999,minHeight:37,padding:'0 12px',color:'#cfe6f1',fontSize:11,cursor:'pointer',whiteSpace:'nowrap'}},'玩法導覽'),
           h('button',{className:'glass-soft',title:soundOn?'關閉音效':'開啟音效',onClick:()=>setSoundOn(!soundOn),style:{width:37,height:37,borderRadius:999,color:'#d6e5f3',cursor:'pointer',fontSize:15}},soundOn?'♫':'♪')
         ) : null,
-        !crisisResponse ? h('nav',{className:'mobile-chapters',style:{position:'fixed',top:86,left:28,zIndex:20,width:'min(460px, calc(100vw - 450px))',display:'flex',gap:7,flexWrap:'wrap'}},
-          h('button',{type:'button',onClick:()=>{setGuideOpen(false);setReflectionOpen(true);},className:'chapter-chip',style:{borderRadius:999,padding:'8px 13px',fontSize:11,letterSpacing:'.04em',cursor:'pointer',color:'#ffe0b5',background:'linear-gradient(110deg,rgba(255,180,106,.16),rgba(111,207,234,.10))',border:'1px solid rgba(255,195,130,.34)',boxShadow:'0 5px 22px rgba(255,177,105,.08)'}},'✧ 此刻想轉念'),
-          ...chapters.map((c,i)=>h('button',{key:i,onClick:()=>selectChapter(i),className:'chapter-chip',style:{borderRadius:999,padding:'8px 13px',fontSize:11,letterSpacing:'.04em',cursor:'pointer',color:(hasStarted&&!customLevel&&chapterIndex===i)?'#f7dbb7':'#9eabc2',background:(hasStarted&&!customLevel&&chapterIndex===i)?'rgba(255,180,106,.13)':'rgba(13,20,38,.42)',border:`1px solid ${(hasStarted&&!customLevel&&chapterIndex===i)?'rgba(255,185,112,.34)':'rgba(190,221,255,.11)'}`}},`${String(i+1).padStart(2,'0')}　${c.title}`)),
-          customLevel?h('button',{onClick:()=>{setCustomLevel(null);resetPuzzle();},className:'chapter-chip',style:{borderRadius:999,padding:'8px 13px',fontSize:11,cursor:'pointer',color:'#ffe0b5',background:'rgba(255,180,106,.14)',border:'1px solid rgba(255,185,112,.38)'}},'✦ 自訂情境'):null
+        !crisisResponse && hasStarted && storyMode ? h('nav',{className:'mobile-chapters','aria-label':'劇情練習章節',style:{position:'fixed',top:86,left:28,zIndex:20,width:'min(610px, calc(100vw - 450px))',display:'flex',gap:7,flexWrap:'wrap'}},
+          ...chapters.map((c,i)=>h('button',{key:i,onClick:()=>selectChapter(i),className:'chapter-chip',style:{borderRadius:999,padding:'8px 13px',fontSize:11,letterSpacing:'.04em',cursor:'pointer',color:chapterIndex===i?'#f7dbb7':'#9eabc2',background:chapterIndex===i?'rgba(255,180,106,.13)':'rgba(13,20,38,.42)',border:`1px solid ${chapterIndex===i?'rgba(255,185,112,.34)':'rgba(190,221,255,.11)'}`}},`${String(i+1).padStart(2,'0')}　${c.title}`))
         ) : null,
         h('div',{className:'mobile-progress desktop-only',style:{position:'fixed',top:25,left:'50%',transform:'translateX(-50%)',zIndex:20,display:hasStarted?'flex':'none',alignItems:'center',gap:10,color:'#94a4bd',fontSize:10,letterSpacing:'.1em'}},
           h('span',null,'SCAN'),h('i',{style:{width:32,height:1,background:scanned?'#9bdbef':'rgba(170,196,224,.24)'}}),h('span',null,'ALIGN'),h('i',{style:{width:32,height:1,background:aligned?'#ffc27c':'rgba(170,196,224,.24)'}}),h('span',null,'REFRAME')),
@@ -974,20 +1000,36 @@
         ) : null,
         !hasStarted && !crisisResponse ? h(motion.main,{className:'home-main',initial:{opacity:0,y:12},animate:{opacity:1,y:0},transition:{duration:.42,ease:'easeOut'},'aria-labelledby':'home-title'},
           h(motion.section,{className:'glass home-card scroll-soft',initial:{scale:.985},animate:{scale:1},transition:{duration:.4,ease:'easeOut'}},
-            h('div',{className:'home-eyebrow'},'自訂情境 · 本機生成'),
-            h('h1',{id:'home-title',className:'home-title'},'先寫下情境，\n再看見另一種可能'),
-            h('p',{className:'home-description'},'描述一件你在意的事。送出後，心靈鏡界會依文字中明確出現的線索生成 3D 情境；自傷相關內容會先顯示支持與求助資訊，不進入一般 3D 練習。'),
-            h('form',{className:'home-form',onSubmit:startCustom},
-              h('label',{className:'home-label',htmlFor:'scenario-input'},'最近發生了什麼？'),
-              h('textarea',{id:'scenario-input',className:'home-textarea',value:customText,onChange:e=>setCustomText(e.target.value),maxLength:300,rows:5,placeholder:'例如：最近同時照顧家人和工作，常常忙到很晚，也覺得有點疲累。','aria-describedby':'scenario-help scenario-count'}),
-              h('div',{className:'home-meta'},h('span',{id:'scenario-help'},'不必替任何人下定論，寫下你觀察到的情況就好。'),h('span',{id:'scenario-count',className:'home-meta-count','aria-live':'polite'},`${customText.length}/300`)),
-              h('button',{type:'submit',className:'home-submit',disabled:!customText.trim()},'生成我的情境空間',h('span',{'aria-hidden':true},'↗')),
-              h('p',{className:'home-privacy'},h('span',{className:'home-privacy-mark','aria-hidden':true},'✦'),h('span',null,'文字只在本頁處理，不會上傳或保存。'))
-            )
+            h('div',{className:'home-eyebrow'},'同理心轉念 · 主入口'),
+            h('h1',{id:'home-title',className:'home-title'},'先接住感受，\n再替自己找一個新角度'),
+            h('p',{className:'home-description'},'寫下此刻讓你卡住的事。這裡會陪你分清可觀察的事、可能浮現的想法與需要，再提供可自行選擇的小步驟；不強迫正向，也不替任何人讀心。'),
+            h('div',{className:'home-domain-grid',role:'group','aria-label':'工作、金錢、家庭、感情與健康的轉念範例'},...REFRAME_EXAMPLES.map(example=>h('button',{key:example.category,type:'button',className:'home-example',onClick:()=>applyReframeExample(example,setReflectionText,setReflection),'aria-label':`帶入${example.label}範例`},h('span',{className:'home-example-label'},example.label),h('span',{className:'home-example-copy'},example.text)))),
+            h('div',{className:'home-flow','aria-label':'轉念流程'},h('span',null,'接住感受'),h('i',{'aria-hidden':true},'→'),h('span',null,'分清事實與想法'),h('i',{'aria-hidden':true},'→'),h('span',null,'看見需要與新角度'),h('i',{'aria-hidden':true},'→'),h('span',null,'選一個小步驟')),
+            h('form',{className:'home-form',onSubmit:submitReflection},
+              h('label',{className:'home-label',htmlFor:'scenario-input'},'我現在在意的是……'),
+              h('textarea',{id:'scenario-input',className:'home-textarea',value:reflectionText,onChange:e=>{setReflectionText(e.target.value);setReflection(null);},maxLength:300,rows:4,placeholder:'例如：最近工作期限愈來愈近，我有點擔心自己做不好，也不知道該先處理哪一件事。','aria-describedby':'scenario-help scenario-count'}),
+              h('div',{className:'home-meta'},h('span',{id:'scenario-help'},'可以直接寫自己的事；例子也能先帶入，再改成符合你的描述。'),h('span',{id:'scenario-count',className:'home-meta-count','aria-live':'polite'},`${reflectionText.length}/300`)),
+              h('button',{type:'submit',className:'home-submit',disabled:!reflectionText.trim()},'整理一個可選的新角度',h('span',{'aria-hidden':true},'↗')),
+              h('p',{className:'home-privacy'},h('span',{className:'home-privacy-mark','aria-hidden':true},'✦'),h('span',null,'文字只在本頁處理，不會上傳或保存。自傷相關內容會先轉至支持與求助資訊。'))
+            ),
+            reflection ? h(motion.section,{className:'home-reflection',key:reflection.concern,initial:{opacity:0,y:9},animate:{opacity:1,y:0},'aria-live':'polite','aria-label':'轉念整理結果'},
+              h('h2',{className:'home-reflection-heading'},`${reflection.categoryLabel} · 先接住感受`),
+              h('div',{className:'home-reflection-grid'},
+                h('article',{className:'home-reflection-block'},h('strong',null,'此刻的感受'),h('p',null,reflection.feeling)),
+                h('article',{className:'home-reflection-block'},h('strong',null,'先分清可觀察的事實'),h('p',null,reflection.observable)),
+                h('article',{className:'home-reflection-block'},h('strong',null,'可能浮現的想法與需要'),h('p',null,h('b',null,'想法： '),reflection.thought,h('br'),h('b',null,'需要： '),reflection.need)),
+                h('article',{className:'home-reflection-block'},h('strong',null,'可考慮的兩個新角度'),...reflection.angles.map((angle,index)=>h('p',{key:index,style:{marginBottom:index===0?7:0}},`${index+1}. ${angle}`))),
+                h('article',{className:'home-reflection-block warm'},h('strong',null,'你可以自行選擇的一小步'),h('p',null,reflection.nextStep)),
+                h('article',{className:'home-reflection-block'},h('strong',null,'幾分鐘練習與支持'),h('p',null,h('b',null,'日常練習： '),reflection.practice,h('br'),h('b',null,'需要時： '),reflection.support))
+              ),
+              h('p',{className:'crisis-note'},'這些是整理思緒的提示，不是心理診斷，也不代表困境是你造成的；所有角度與行動都由你自行判斷。'),
+              h('div',{className:'home-secondary-actions'},h('button',{type:'button',className:'home-result-action',onClick:openReflectionScene},'帶著這段描述生成專屬 3D 情境　✦'),h('button',{type:'button',className:'story-entry-button',style:{width:'auto',marginTop:0},onClick:()=>{setReflectionText('');setReflection(null);}},'再整理一件事'))
+            ) : null,
+            h('button',{type:'button',className:'story-entry-button',onClick:()=>setStoryPickerOpen(true)},'劇情練習｜另外探索三段完整故事　↗')
           )
         ) : null,
         h(motion.aside,{className:'glass mobile-pane scroll-soft',initial:{opacity:0,x:24},animate:{opacity:1,x:0},transition:{duration:.5,ease:'easeOut'},style:{position:'fixed',top:102,right:24,bottom:24,width:326,zIndex:25,borderRadius:25,padding:'20px 20px 18px',overflowY:'auto',display:hasStarted?'flex':'none',flexDirection:'column',gap:16}},
-          h('div',{style:{display:'flex',alignItems:'flex-start',justifyContent:'space-between',gap:10}},h('div',null,h('div',{className:'eyebrow',style:{fontSize:9,color:'#9baac2',marginBottom:8}},current.tag),h('h1',{style:{fontSize:22,lineHeight:1.25,margin:0,fontWeight:600,letterSpacing:'.035em'}},current.title),h('p',{style:{fontSize:12,color:'#a0aec4',margin:'6px 0 0'}},current.subtitle),h('p',{style:{fontSize:10,color:'#d1b78f',margin:'8px 0 0',letterSpacing:'.04em'}},current.roomTitle)),h('span',{style:{color:aligned?'#ffc47c':'#89d8ee',fontSize:17,marginTop:3}},aligned?'✦':'◌')),
+          h('div',{style:{display:'flex',alignItems:'flex-start',justifyContent:'space-between',gap:10}},h('div',null,h('div',{className:'eyebrow',style:{fontSize:9,color:'#9baac2',marginBottom:8}},current.tag),h('h1',{style:{fontSize:22,lineHeight:1.25,margin:0,fontWeight:600,letterSpacing:'.035em'}},current.title),h('p',{style:{fontSize:12,color:'#a0aec4',margin:'6px 0 0'}},current.subtitle),h('p',{style:{fontSize:10,color:'#d1b78f',margin:'8px 0 0',letterSpacing:'.04em'}},current.roomTitle)),h('button',{type:'button',onClick:()=>{setHasStarted(false);setStoryMode(false);setCustomLevel(null);setStoryPickerOpen(false);setReflection(null);resetPuzzle();},style:{flexShrink:0,border:'1px solid rgba(190,221,255,.14)',borderRadius:999,padding:'7px 10px',color:'#cfe6f1',background:'rgba(255,255,255,.035)',fontSize:10,cursor:'pointer',whiteSpace:'nowrap'}},'回轉念主頁')),
           h('div',{style:{height:1,background:'linear-gradient(90deg,rgba(156,217,239,.22),transparent)'}}),
           !scanned ? h(motion.div,{key:'pre-scan',initial:{opacity:0,y:9},animate:{opacity:1,y:0},style:{display:'flex',flexDirection:'column',gap:11}},
             h('div',{style:{fontSize:10,color:'#81c9e6',letterSpacing:'.16em'}},`01 / 探索情境　${cluesFound.length}/${current.clues.length}`),
@@ -1021,7 +1063,7 @@
             h('p',{style:{fontSize:12,color:'#e6e3df',lineHeight:1.7,margin:0}},feedback),
             h('div',{className:'glass-soft',style:{padding:'15px 15px 14px',borderRadius:16,borderColor:'rgba(255,191,124,.2)'}},h('div',{style:{fontSize:9,color:'#ffc687',letterSpacing:'.14em',marginBottom:10}},'非暴力溝通 · 金句卡片'),h('p',{style:{fontSize:12,color:'#f5eee8',lineHeight:1.8,margin:0}},current.nvc)),
             h('button',{onClick:()=>downloadPhrase(current),style:{borderRadius:14,border:'1px solid rgba(255,195,130,.3)',padding:'11px 14px',background:'rgba(255,184,111,.1)',color:'#ffdaa9',fontSize:11,cursor:'pointer'}},'下載金句卡片　↓'),
-            h('button',{onClick:nextChapter,style:{border:0,borderRadius:14,padding:'12px 16px',background:'linear-gradient(110deg,#efa76d,#ffdb9b)',color:'#261a18',fontWeight:650,fontSize:12,cursor:'pointer'}},customLevel?'回到三章旅程':'前往下一道心門　→'),
+            h('button',{onClick:nextChapter,style:{border:0,borderRadius:14,padding:'12px 16px',background:'linear-gradient(110deg,#efa76d,#ffdb9b)',color:'#261a18',fontWeight:650,fontSize:12,cursor:'pointer'}},customLevel?'回到轉念主頁':'前往下一道心門　→'),
             h('div',{style:{fontSize:9,color:'#7e8ba0',textAlign:'center'}},'這是一種可能的觀點，不是心理診斷或關係定論。')
           ),
           h('div',{style:{height:1,background:'linear-gradient(90deg,transparent,rgba(156,217,239,.16),transparent)',margin:'-2px 0 -2px'}}),
@@ -1037,30 +1079,12 @@
         ),
         h('div',{className:'desktop-only',style:{position:'fixed',left:29,bottom:28,zIndex:15,color:'#8b9ab1',fontSize:10,letterSpacing:'.08em',display:'flex',alignItems:'center',gap:9}},h('span',{style:{width:6,height:6,borderRadius:9,background:stage===3?'#ffc47c':scanned?'#7dd4ef':'#6e7d96',boxShadow:'0 0 11px currentColor'}}),status),
         h('div',{className:'desktop-only',style:{position:'fixed',left:'50%',bottom:27,transform:'translateX(-50%)',zIndex:15,color:'#71819a',fontSize:9,letterSpacing:'.12em',whiteSpace:'nowrap'}},!hasStarted?'DESCRIBE A SCENARIO TO GENERATE ITS 3D ROOM':stage===0?'DRAG TO EXPLORE　·　CLICK STORY CLUES　·　SCROLL TO ZOOM':'DRAG TO ROTATE　·　SCROLL TO ZOOM　·　LISTEN BEFORE YOU REFRAME'),
-        h(AnimatePresence,null,reflectionOpen ? h(motion.div,{className:'reframe-backdrop',initial:{opacity:0},animate:{opacity:1},exit:{opacity:0},onMouseDown:e=>{if(e.target===e.currentTarget)setReflectionOpen(false);},role:'presentation'},
-          h(motion.section,{className:'glass reframe-dialog scroll-soft',initial:{y:16,scale:.985},animate:{y:0,scale:1},exit:{y:8,scale:.99},transition:{duration:.22},role:'dialog','aria-modal':true,'aria-labelledby':'reflection-title'},
-            h('div',{style:{display:'flex',alignItems:'flex-start',justifyContent:'space-between',gap:14,marginBottom:8}},h('div',null,h('div',{className:'eyebrow',style:{fontSize:9,color:'#a5e5f2',marginBottom:8}},'A MOMENT TO REFRAME · 給自己一點空間'),h('h2',{id:'reflection-title',style:{fontSize:23,lineHeight:1.3,margin:0,fontWeight:650,color:'#f4f5fa'}},'此刻，有什麼事卡在心上？')),h('button',{type:'button',onClick:()=>setReflectionOpen(false),'aria-label':'關閉轉念練習',style:{flexShrink:0,width:36,height:36,borderRadius:999,border:'1px solid rgba(190,221,255,.14)',background:'rgba(255,255,255,.035)',color:'#d6e5f3',fontSize:19,cursor:'pointer'}},'×')),
-            h('p',{style:{fontSize:12,color:'#aebbd0',lineHeight:1.75,margin:'0 0 17px'}},'寫下一件讓你煩惱的事，先不用把它說得完整。先接住感受，再辨認想法與需要；不必強迫自己正向，只挑一個願意嘗試的小步驟。'),
-            h('form',{onSubmit:submitReflection,style:{display:'flex',flexDirection:'column',gap:10}},
-              h('label',{htmlFor:'reflection-input',style:{fontSize:11,color:'#d0d9e6'}},'我現在煩惱的是……'),
-              h('div',{role:'group','aria-label':'選擇一個轉念範例',style:{display:'flex',flexDirection:'column',gap:8}},
-                h('div',{style:{fontSize:10,color:'#899ab0',lineHeight:1.6}},'不知道從哪裡開始？選一則帶入輸入框，之後可以自行修改。'),
-                h('div',{style:{display:'grid',gridTemplateColumns:'repeat(auto-fit,minmax(190px,1fr))',gap:7}},...REFRAME_EXAMPLES.map(example=>h('button',{key:example.category,type:'button',onClick:()=>applyReframeExample(example,setReflectionText,setReflection),style:{textAlign:'left',borderRadius:12,border:'1px solid rgba(190,221,255,.12)',background:'rgba(255,255,255,.025)',padding:'9px 11px',color:'#c9d8e4',cursor:'pointer',fontSize:10,lineHeight:1.65}},h('span',{style:{display:'block',color:'#a8e3ef',fontSize:9,letterSpacing:'.06em',marginBottom:3}},example.label),example.text)))
-              ),
-              h('textarea',{id:'reflection-input',className:'reframe-input',value:reflectionText,onChange:e=>{setReflectionText(e.target.value);setReflection(null);},maxLength:300,rows:4,placeholder:'例如：最近工作和家裡的事都很多，我很累，也不知道先處理哪一件……',style:{resize:'vertical',minHeight:110,borderRadius:15,border:'1px solid rgba(190,221,255,.15)',background:'rgba(5,10,20,.42)',padding:'13px 14px',color:'#edf2f8',fontSize:13,lineHeight:1.75,outline:'none'}}),
-              h('div',{style:{display:'flex',justifyContent:'space-between',gap:12,fontSize:10,color:'#8292aa'}},h('span',null,'只在此頁暫存，不會上傳或保存。'),h('span',null,`${reflectionText.length}/300`)),
-              h('button',{type:'submit',disabled:!reflectionText.trim(),style:{border:0,borderRadius:14,padding:'12px 16px',background:reflectionText.trim()?'linear-gradient(110deg,#80d4ec,#ffd09a)':'rgba(142,163,191,.12)',color:reflectionText.trim()?'#17202a':'#718099',fontWeight:700,fontSize:12,cursor:reflectionText.trim()?'pointer':'not-allowed',boxShadow:reflectionText.trim()?'0 8px 28px rgba(124,207,224,.15)':'none'}},'一起整理一個可選的角度　↗')
-            ),
-            reflection ? h(motion.div,{key:reflection.concern,initial:{opacity:0,y:9},animate:{opacity:1,y:0},style:{display:'flex',flexDirection:'column',gap:11,marginTop:18}},
-              h('div',{className:'reframe-result',style:{padding:'15px 16px',borderRadius:18}},h('div',{style:{fontSize:9,color:'#ffc98e',letterSpacing:'.16em',marginBottom:8}},`✦ ${reflection.categoryLabel} · 先接住感受`),h('p',{style:{fontSize:12,color:'#fff0dd',lineHeight:1.8,margin:0}},reflection.feeling)),
-              h('div',{className:'glass-soft',style:{padding:'13px 15px',borderRadius:16}},h('div',{style:{fontSize:10,color:'#a8e3ef',letterSpacing:'.08em',marginBottom:6}},'先分清可觀察的事實'),h('p',{style:{fontSize:11,color:'#c5d1df',lineHeight:1.75,margin:0}},reflection.observable)),
-              h('div',{className:'glass-soft',style:{padding:'13px 15px',borderRadius:16}},h('div',{style:{fontSize:10,color:'#a8e3ef',letterSpacing:'.08em',marginBottom:6}},'可能的想法與背後需要'),h('p',{style:{fontSize:11,color:'#c5d1df',lineHeight:1.75,margin:'0 0 7px'}},h('strong',{style:{color:'#e7eef5'}},'可能浮現的想法： '),reflection.thought),h('p',{style:{fontSize:11,color:'#c5d1df',lineHeight:1.75,margin:0}},h('strong',{style:{color:'#e7eef5'}},'可能的需要： '),reflection.need)),
-              h('div',{className:'glass-soft',style:{padding:'13px 15px',borderRadius:16}},h('div',{style:{fontSize:10,color:'#a8e3ef',letterSpacing:'.08em',marginBottom:7}},'可考慮的兩個新角度'),...reflection.angles.map((angle,i)=>h('p',{key:i,style:{fontSize:11,color:'#c5d1df',lineHeight:1.75,margin:i===0?'0 0 7px':0}},h('strong',{style:{color:'#e7eef5'}},`${i+1}. `),angle))),
-              h('div',{className:'glass-soft',style:{padding:'13px 15px',borderRadius:16,borderColor:'rgba(255,190,123,.14)'}},h('div',{style:{fontSize:10,color:'#ffd19b',letterSpacing:'.08em',marginBottom:6}},'你可以自行選擇的一小步'),h('p',{style:{fontSize:11,color:'#e4dfd8',lineHeight:1.8,margin:0}},reflection.nextStep)),
-              h('div',{className:'glass-soft',style:{padding:'13px 15px',borderRadius:16}},h('div',{style:{fontSize:10,color:'#a8e3ef',letterSpacing:'.08em',marginBottom:7}},'幾分鐘練習與支持'),h('p',{style:{fontSize:11,color:'#c5d1df',lineHeight:1.75,margin:'0 0 7px'}},h('strong',{style:{color:'#e7eef5'}},'日常練習： '),reflection.practice),h('p',{style:{fontSize:11,color:'#c5d1df',lineHeight:1.75,margin:0}},h('strong',{style:{color:'#e7eef5'}},'需要時可以： '),reflection.support)),
-              h('div',{style:{fontSize:10,color:'#8795aa',lineHeight:1.7}},'這是陪你整理思緒的提示，不是心理診斷，也不代表困境是你造成的。所有角度與行動都由你自行判斷；自傷相關輸入會改走原有支持與求助流程，不套用一般轉念或 3D 劇情。'),
-              h('div',{style:{display:'flex',gap:9,flexWrap:'wrap'}},h('button',{type:'button',onClick:openReflectionScene,style:{flex:'1 1 210px',border:0,borderRadius:13,padding:'11px 13px',background:'linear-gradient(110deg,#efa76d,#ffdb9b)',color:'#261a18',fontWeight:650,fontSize:11,cursor:'pointer'}},'帶著情境進入 3D 練習　✦'),h('button',{type:'button',onClick:()=>{setReflection(null);setReflectionText('');},style:{flex:'1 1 150px',border:'1px solid rgba(190,221,255,.14)',borderRadius:13,padding:'10px 13px',background:'rgba(255,255,255,.025)',color:'#c6d4e4',fontSize:11,cursor:'pointer'}},'再整理一件事'))
-            ) : null
+        h(AnimatePresence,null,storyPickerOpen ? h(motion.div,{className:'reframe-backdrop',initial:{opacity:0},animate:{opacity:1},exit:{opacity:0},onMouseDown:e=>{if(e.target===e.currentTarget)setStoryPickerOpen(false);},role:'presentation'},
+          h(motion.section,{className:'glass reframe-dialog scroll-soft',initial:{y:16,scale:.985},animate:{y:0,scale:1},exit:{y:8,scale:.99},transition:{duration:.22},role:'dialog','aria-modal':true,'aria-labelledby':'story-picker-title'},
+            h('div',{style:{display:'flex',alignItems:'flex-start',justifyContent:'space-between',gap:14,marginBottom:8}},h('div',null,h('div',{className:'eyebrow',style:{fontSize:9,color:'#a5e5f2',marginBottom:8}},'獨立入口 · 劇情練習'),h('h2',{id:'story-picker-title',style:{fontSize:23,lineHeight:1.3,margin:0,fontWeight:650,color:'#f4f5fa'}},'選擇一段故事開始探索')),h('button',{type:'button',onClick:()=>setStoryPickerOpen(false),'aria-label':'關閉劇情選擇',style:{flexShrink:0,width:36,height:36,borderRadius:999,border:'1px solid rgba(190,221,255,.14)',background:'rgba(255,255,255,.035)',color:'#d6e5f3',fontSize:19,cursor:'pointer'}},'×')),
+            h('p',{style:{fontSize:12,color:'#aebbd0',lineHeight:1.75,margin:'0 0 15px'}},'這三段是獨立的互動故事，會進入 3D 線索探索與視角練習；若想整理自己的經驗，請關閉此選單回到轉念主頁。'),
+            h('div',{style:{display:'flex',flexDirection:'column',gap:9}},...chapters.map((chapter,index)=>h('button',{key:chapter.title,type:'button',className:'choice-card',onClick:()=>selectChapter(index),style:{width:'100%',textAlign:'left',borderRadius:15,padding:'13px 14px',color:'#d3deea',background:'rgba(255,255,255,.03)',border:'1px solid rgba(190,221,255,.12)',cursor:'pointer'}},h('strong',{style:{display:'block',color:'#ffe0b5',fontSize:12,marginBottom:4}},`${String(index+1).padStart(2,'0')} · ${chapter.title}`),h('span',{style:{display:'block',color:'#a8e3ef',fontSize:10,marginBottom:5}},`${chapter.tag} · ${chapter.subtitle}`),h('span',{style:{display:'block',color:'#bac7d6',fontSize:11,lineHeight:1.65}},chapter.surface)))),
+            h('button',{type:'button',onClick:()=>setStoryPickerOpen(false),style:{width:'100%',marginTop:13,border:'1px solid rgba(190,221,255,.14)',borderRadius:13,padding:'11px 14px',background:'rgba(255,255,255,.025)',color:'#c6d4e4',fontSize:11,cursor:'pointer'}},'先回轉念主頁')
           )) : null),
         h(AnimatePresence,null,guideOpen ? h(motion.div,{className:'guide-backdrop',initial:{opacity:0},animate:{opacity:1},exit:{opacity:0},onMouseDown:e=>{if(e.target===e.currentTarget)setGuideOpen(false);},role:'presentation'},
           h(motion.section,{className:'glass guide-dialog scroll-soft',initial:{y:14,scale:.985},animate:{y:0,scale:1},exit:{y:8,scale:.99},transition:{duration:.2},role:'dialog','aria-modal':true,'aria-labelledby':'guide-title','aria-describedby':'guide-intro'},

@@ -110,27 +110,37 @@ test('custom input remains capped at 300 characters and says text is not uploade
   assert.match(html, /不會上傳或保存/);
 });
 
-test('initial page foregrounds the scenario form and does not mount 3D before input submission', () => {
+test('initial page foregrounds reframing, five domain examples, and does not mount 3D before a chosen action', () => {
   assert.match(moduleScript, /const \[hasStarted, setHasStarted\] = useState\(false\)/);
   assert.match(moduleScript, /className:\s*'home-main'/);
   assert.match(moduleScript, /className:\s*'home-textarea'/);
   assert.match(moduleScript, /className:\s*'home-submit'/);
-  assert.match(moduleScript, /先寫下情境，\\n再看見另一種可能/);
+  assert.match(moduleScript, /同理心轉念 · 主入口/);
+  assert.match(moduleScript, /先接住感受，\\n再替自己找一個新角度/);
+  assert.match(moduleScript, /className:'home-domain-grid'/);
+  assert.match(moduleScript, /onSubmit:submitReflection/);
+  assert.match(moduleScript, /className:'home-flow'/);
   assert.match(moduleScript, /hasStarted \? h\('div', \{ className: 'tiny-grid'/);
   assert.match(moduleScript, /hasStarted \? h\(Scene, \{ scanned/);
   assert.doesNotMatch(moduleScript, /roomKey:hasStarted\?current\.roomKey:'waiting'/);
   assert.match(moduleScript, /if \(detectCrisisInput\(value\)\).*setCrisisResponse\(true\)/s);
-  assert.match(moduleScript, /setCustomLevel\(makeCustomLevel\(value\)\); setHasStarted\(true\)/);
+  assert.match(moduleScript, /setCustomLevel\(makeCustomLevel\(value\)\); setCrisisResponse\(false\); setStoryMode\(false\); setHasStarted\(true\)/);
+  assert.match(moduleScript, /onClick:openReflectionScene/);
   assert.match(moduleScript, /!hasStarted && crisisResponse \? h\(motion\.main/);
   assert.match(moduleScript, /hasStarted \? h\(Scene/);
   assert.match(html, /\.waiting-backdrop \{ background: radial-gradient/);
 });
 
-test('three chapters, navigation, reflection flow, and mobile camera remain in place', () => {
+test('three chapters remain available in the separate story-practice picker, with 3D and reflection behavior intact', () => {
   const chapterBlock = moduleScript.slice(moduleScript.indexOf('const chapters = ['), moduleScript.indexOf('let audioContext'));
   assert.equal((chapterBlock.match(/^\s{8}title: '[^']+', subtitle:/gm) || []).length, 3);
   assert.match(moduleScript, /const selectChapter = i =>/);
-  assert.match(moduleScript, /此刻想轉念/);
+  assert.match(moduleScript, /劇情練習｜另外探索三段完整故事/);
+  assert.match(moduleScript, /className:'mobile-chapters','aria-label':'劇情練習章節'/);
+  assert.match(moduleScript, /hasStarted && storyMode \? h\('nav'/);
+  assert.match(moduleScript, /'aria-labelledby':'story-picker-title'/);
+  assert.match(moduleScript, /chapters\.map\(\(chapter,index\)=>h\('button'/);
+  assert.doesNotMatch(moduleScript, /此刻想轉念/);
   assert.match(moduleScript, /function makeReframe\(text\)/);
   assert.match(moduleScript, /window\.innerWidth <= 800/);
   assert.match(moduleScript, /camera: compact \? \{ position: \[-\.65,1\.95,11\.7\], fov: 64 \}/);
@@ -223,7 +233,7 @@ test('suicide and self-harm language routes to a dedicated support response', ()
 
 test('crisis inputs bypass normal 3D generation from both entry points and offer Taiwan support', () => {
   assert.match(moduleScript, /if \(detectCrisisInput\(value\)\) \{ setCustomLevel\(null\); setHasStarted\(false\); setCrisisResponse\(true\)/);
-  assert.match(moduleScript, /if \(detectCrisisInput\(value\)\) \{ setCustomText\(value\); setCustomLevel\(null\); setReflection\(null\); setReflectionOpen\(false\); setCrisisAnswer\(''\); setCrisisResponse\(true\); setHasStarted\(false\)/);
+  assert.match(moduleScript, /if \(detectCrisisInput\(value\)\) \{ setCustomText\(value\); setCustomLevel\(null\); setReflection\(null\); setStoryPickerOpen\(false\); setCrisisAnswer\(''\); setCrisisResponse\(true\); setHasStarted\(false\)/);
   assert.match(moduleScript, /href:'tel:119'/);
   assert.match(moduleScript, /href:'tel:1925'/);
   assert.match(moduleScript, /nfa\.gov\.tw/);
@@ -263,8 +273,8 @@ test('selecting an example only prefills and clears the prior response; edited t
   const response = makeReframe(input);
   assert.equal(response.concern, input, 'submission uses the edited text');
   assert.equal(response.category, 'work');
-  assert.match(moduleScript, /key:example\.category,type:'button',onClick:\(\)=>applyReframeExample\(example,setReflectionText,setReflection\)/);
-  assert.match(moduleScript, /h\('form',\{onSubmit:submitReflection/);
+  assert.match(moduleScript, /key:example\.category,type:'button',className:'home-example',onClick:\(\)=>applyReframeExample\(example,setReflectionText,setReflection\)/);
+  assert.match(moduleScript, /h\('form',\{className:'home-form',onSubmit:submitReflection/);
   assert.match(moduleScript, /value:reflectionText,onChange:e=>\{setReflectionText\(e\.target\.value\);setReflection\(null\);\}/);
 });
 
