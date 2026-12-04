@@ -68,6 +68,15 @@
     .reframe-dialog { width: min(640px, 100%); max-height: min(88dvh, 820px); overflow-y: auto; border-radius: 26px; padding: 24px; }
     .reframe-input:focus-visible { outline: 2px solid rgba(145,225,242,.72); outline-offset: 2px; border-color: rgba(145,225,242,.54) !important; }
     .reframe-result { border: 1px solid rgba(255,193,130,.2); background: linear-gradient(145deg,rgba(255,179,103,.10),rgba(112,199,226,.07)); }
+    .crisis-card { border-color: rgba(255,190,160,.3); background: linear-gradient(145deg,rgba(35,27,35,.97),rgba(16,20,33,.96)); }
+    .crisis-support { display: flex; flex-direction: column; gap: 11px; border: 1px solid rgba(255,190,160,.18); border-radius: 18px; padding: 15px; background: rgba(255,255,255,.025); }
+    .crisis-question { margin: 0; color: #f4e7e1; font-size: 13px; line-height: 1.75; font-weight: 600; }
+    .crisis-choices, .crisis-actions { display: flex; flex-wrap: wrap; gap: 9px; }
+    .crisis-option, .crisis-link { display: inline-flex; align-items: center; justify-content: center; min-height: 42px; border: 1px solid rgba(255,204,181,.26); border-radius: 12px; padding: 9px 13px; color: #ffdfcf; background: rgba(255,255,255,.035); text-decoration: none; font-size: 12px; line-height: 1.5; cursor: pointer; }
+    .crisis-option[aria-pressed="true"], .crisis-link-primary { color: #291b1a; background: linear-gradient(110deg,#ffc09f,#ffe0b6); border-color: transparent; font-weight: 700; }
+    .crisis-feedback { margin: 0; border-left: 3px solid #ffc09f; padding: 9px 11px; color: #f6e8de; background: rgba(255,190,160,.08); border-radius: 0 10px 10px 0; font-size: 12px; line-height: 1.8; }
+    .crisis-note { margin: 0; color: #a9b5c4; font-size: 10px; line-height: 1.75; }
+    .crisis-back { min-height: 44px; border: 1px solid rgba(190,221,255,.16); border-radius: 13px; padding: 10px 14px; color: #d1e1ec; background: rgba(255,255,255,.025); font-size: 12px; cursor: pointer; }
     @keyframes breathe { 0%,100% { box-shadow: 0 0 0 0 rgba(121,214,248,.0), 0 0 24px rgba(121,214,248,.12); } 50% { box-shadow: 0 0 0 7px rgba(121,214,248,.035), 0 0 36px rgba(121,214,248,.22); } }
     .breathe { animation: breathe 3.6s ease-in-out infinite; }
     @media (max-width: 800px) {
@@ -289,28 +298,78 @@
       return { title: '自訂情境', subtitle, tag: '自訂 · 僅在此頁暫存', surface, context: `你描述的情況：${value}`, truth, options: choices, answer: 1, nvc, targetYaw, targetGear, glyph, roomKey, roomTitle, sceneProfile, clues };
     }
 
+    function detectCrisisInput(text) {
+      const value = String(text || '').normalize('NFKC').toLowerCase().replace(/\s+/g, '');
+      const signals = ['自殺','自杀','輕生','轻生','不想活','不想再活','不想繼續活','不想继续活','活不下去','活不下去了','結束生命','结束生命','結束自己的生命','结束自己的生命','結束一切','结束一切','傷害自己','伤害自己','自我傷害','自我伤害','自殘','自残','不如死','死了算了','想死','想去死','去死','不想醒來','不想醒来','活著沒意思','活着没意思','消失算了','killmyself','wanttodie','endmylife','suicid','self-harm','selfharm'];
+      return signals.some(signal => value.includes(signal.replace(/\s+/g, '')));
+    }
+
+    function makeCrisisResponse(text) {
+      return { kind: 'crisis', concern: String(text || '').trim() };
+    }
+
     function makeReframe(text) {
       const value = text.trim();
+      if (detectCrisisInput(value)) return makeCrisisResponse(value);
       const has = (...words) => words.some(word => value.includes(word));
-      let belief, perspective, nextStep;
-      if (has('加班','工作','賺錢','忙','陪','家')) {
-        belief = '對方的忙碌也許和責任或壓力有關，但我的陪伴需求同樣真實，值得被溫柔而清楚地說出來。';
-        perspective = '先把「他不在乎我」放回一個尚待確認的猜測。你可以理解對方可能的處境，也同時承認自己感到孤單或失望。';
-        nextStep = '試著說：「我很在意我們的相處。最近比較少有一起的時間，我有些想念你；我們能不能找一段彼此都做得到的時間？」';
-      } else if (has('吼','大叫','生氣','失控','無理取鬧','情緒','吵架','爭吵')) {
-        belief = '我的感受值得被重視；理解對方可能的情緒，不代表我要替傷人的行為找理由或放棄安全界線。';
-        perspective = '一次激烈的互動不必立刻定義整段關係，也不能用來否定你的感受。先讓自己安全、平靜，再決定是否以及如何談。';
-        nextStep = '等到安全且彼此冷靜時，可以說：「剛才的音量讓我很難繼續談。我願意理解你在意什麼，也需要我們用不互相傷害的方式溝通。」';
-      } else if (has('主管','長輩','挑剔','干涉','管','控制','要求')) {
-        belief = '我可以理解對方也許在意成果或害怕出錯，同時保有說明需要、協商責任範圍與設定界線的權利。';
-        perspective = '對方的顧慮是一種可能，不是你必須照單全收的命令。你可以先問清楚期待，再說明自己能承擔的部分。';
-        nextStep = '試著說：「我願意了解你最在意的風險，也想和你確認哪些部分由我決定、哪些需要一起討論。」';
+      let category = 'general', feeling, thought, need, perspective, nextStep;
+      if (has('房租','房貸','欠債','負債','帳單','薪水','薪資','失業','收入','生活費','支出','存款','債務','經濟','財務','錢不夠','賺錢','還款','信用卡','繳費','周轉')) {
+        category = 'finance';
+        feeling = '面對帳單、收入或不確定的財務壓力，感到焦慮、羞愧或喘不過氣都可以理解；這不代表你不夠努力。';
+        thought = '「我怎麼會把事情弄成這樣？」';
+        need = '先看清眼前的數字、期限與可用支持，而不是獨自責怪自己。';
+        perspective = '財務困難可能同時受到收入、支出、突發事件與環境影響，不是人格好壞的證明。現在不必一次解決全部，只需要先找到最急的一件事。';
+        nextStep = '花五分鐘列出最近一筆到期支出和日期；若願意，找一位可信任的人一起確認可用的求助或協商選項。';
+      } else if (has('生病','病痛','疲憊','疲累','疲勞','疲倦','失眠','疼痛','看診','醫院','吃藥','藥物','治療','健康','身體','心理','焦慮','恐慌','憂鬱','低落','發燒','感冒','睡不著','休息','檢查結果')) {
+        category = 'health';
+        feeling = '身體不舒服或等待答案，可能讓人害怕、煩躁，也可能只是很累；你不必假裝沒事。';
+        thought = '「我應該要撐住，不能麻煩別人。」';
+        need = '休息、清楚的醫療資訊，或有人陪你處理下一步。';
+        perspective = '健康上的困難不是意志力不足的證明。你可以先照顧眼前的身體需要；如果狀況持續或加重，讓醫療專業人員和你一起評估。';
+        nextStep = '選一個最小的照顧行動：預約或聯絡醫療人員、告訴一位可信任的人，或安排一段不必硬撐的休息時間。';
+      } else if (has('照顧','家人','家庭','長輩','父母','孩子','小孩','家務','婆媳','爸爸','媽媽','哥哥','姊姊','弟弟','妹妹')) {
+        category = 'family';
+        feeling = '家人之間的責任、牽掛和疲累可能同時存在；感到委屈或需要喘息，不代表你不在乎家人。';
+        thought = '「如果我不全部扛起來，就是我做得不夠。」';
+        need = '被理解、有人分擔，或一段可以休息的時間。';
+        perspective = '關心家人不等於只能靠一個人承擔。實際的時間、資源和界線也很重要；事情未必能馬上改變，但可以先把需求說得更具體。';
+        nextStep = '挑一件最想被分擔的事，寫成一句具體請求，找合適且安全的時機向一位家人或可信任的人提出。';
+      } else if (has('伴侶','男友','女友','老公','老婆','分手','交往','感情','戀愛','曖昧','被拒絕','不愛我','冷戰','背叛')) {
+        category = 'relationship';
+        feeling = '關係裡的疏遠、衝突或不確定可能很刺痛；你的感受值得被看見，不需要立刻說服自己沒關係。';
+        thought = '「這是不是代表我不值得被愛？」';
+        need = '連結、尊重、清楚的回應，或安全的界線。';
+        perspective = '一次回應或一段低潮不等於你的價值，也不一定能說明對方完整的想法。理解彼此可以慢慢來；尊重與安全不能被拿來交換。';
+        nextStep = '先用一句話寫下「發生了什麼、我感到什麼、我希望得到什麼」；只有在你覺得安全且準備好時，再決定是否和對方談。';
+      } else if (has('主管','工作','職場','加班','上班','同事','期限','專案','業績','裁員','求職','履歷','面試','升遷','績效')) {
+        category = 'work';
+        feeling = '工作壓力、期限或不確定感可能讓人緊繃、挫折，甚至懷疑自己；先承認它真的不容易。';
+        thought = '「如果我做不好，就代表我沒有能力。」';
+        need = '清楚的優先順序、合理的工作量、回饋或一點協助。';
+        perspective = '工作遇到阻礙不等於你沒有能力；工作量、資源和期待也會影響結果。先把已知的事實和對自己的評價分開，保留調整做法的空間。';
+        nextStep = '把待辦只圈出今天最重要的一項；若工作量超出可負擔範圍，向主管或同事提出一個具體的排序或支援請求。';
+      } else if (has('爭吵','吵架','衝突','冷戰','爭執','大吼','被罵','責怪','誤會','無理取鬧','控制','被打','威脅')) {
+        category = 'conflict';
+        feeling = '被責怪、被吼或意見不合，可能讓人受傷、害怕或很生氣；你不需要把這些感受吞下去。';
+        thought = '「是不是只能忍耐，或立刻反擊？」';
+        need = '安全、被尊重，或先暫停對話的空間。';
+        perspective = '理解彼此的處境不代表替傷害找藉口，也不要求你現在就原諒。可以先讓自己安全，再決定要不要、何時以及如何回應。';
+        nextStep = '如果當下安全，先暫停對話並找一位可信任的人說說；若有威脅或暴力，先離開危險處並尋求現實中的協助。';
+      } else if (has('一直都','每次都','又一次','反覆','老是','總是','重複','同樣的問題','每段感情')) {
+        category = 'pattern';
+        feeling = '同樣的困難一再出現，可能讓人疲倦、挫折，甚至覺得是不是自己有問題；先不用責怪自己。';
+        thought = '「事情每次都這樣，我大概永遠改不了。」';
+        need = '看懂模式、獲得支持，或找到一個能重新選擇的地方。';
+        perspective = '看見重複不等於你注定如此，也不代表所有原因都在你身上。它只是提供一個線索：哪些條件總在重現，哪一小處也許可以多一種選擇。';
+        nextStep = '回想最近一次相似情況，只記下「發生了什麼、我當時需要什麼」；再挑一個下次想嘗試的微小改變。';
       } else {
-        belief = '我現在的擔心是一個值得照顧的訊號，卻不一定是最糟結果的證明；我可以先看清楚已知的事，再選擇下一小步。';
-        perspective = '把已發生的事、自己的感受，以及對它的推測分開看。保留「我還不確定」的空間，不是否定自己，而是讓選擇多一點。';
-        nextStep = '先問自己：「我確定知道什麼？我正在擔心什麼？此刻我最需要的是什麼？」再挑一件能照顧自己的小事。';
+        feeling = '現在的焦慮、委屈、疲累或混亂，都可以先被看見；你不必逼自己立刻樂觀。';
+        thought = '最擔心的那個結論，是此刻的想法，不一定是已經證實的全部事實。';
+        need = '你可能需要休息、支持、更多資訊、一條界線，或一點時間；挑最貼近自己的即可。';
+        perspective = '困難未必能馬上解決，也不代表是你造成的。把已知事實和擔心的推測分開，能為其他可能留一點空間。';
+        nextStep = '花兩分鐘寫下「我確定知道的一件事」和「我現在最需要的一件事」，再挑一個你願意、做得到的小步驟。';
       }
-      return { concern: value, belief, perspective, nextStep };
+      return { kind: 'reframe', concern: value, category, feeling, thought, need, perspective, nextStep };
     }
 
     function label(text, sub) {
@@ -757,6 +816,8 @@
       const [customText, setCustomText] = useState('');
       const [customLevel, setCustomLevel] = useState(null);
       const [hasStarted, setHasStarted] = useState(false);
+      const [crisisResponse, setCrisisResponse] = useState(false);
+      const [crisisAnswer, setCrisisAnswer] = useState('');
       const [scanned, setScanned] = useState(false);
       const [aligned, setAligned] = useState(false);
       const [choice, setChoice] = useState(null);
@@ -784,10 +845,44 @@
       const scan = () => { if (!scanned && cluesFound.length >= current.clues.length) { setScanned(true); if(soundOn) { playTone(330,.18,'triangle'); setTimeout(()=>playTone(440,.16,'triangle'),100); } } };
       const align = () => { if (resonance < 93) return; setAligned(true); setFeedback('光束已穿過稜鏡。接住這束光，再選擇一個不急著定罪的理解。'); if(soundOn) playChime(); };
       const choose = i => { setChoice(i); if (i === current.answer) { setFeedback('共鳴完成。理解不是替傷害找藉口，而是讓你多一個能選擇的角度。'); if(soundOn) playChime(); } else { setFeedback('這是一種可能，但還太快替對方下了定論。試著選擇一個保留好奇、也不抹去你感受的理解。'); if(soundOn) playTone(226,.2,'triangle'); } };
-      const startCustom = e => { e.preventDefault(); if (!customText.trim()) return; setCustomLevel(makeCustomLevel(customText)); setHasStarted(true); resetPuzzle(); if(soundOn) playTone(590,.11); };
+      const startCustom = e => {
+        e.preventDefault();
+        const value = customText.trim();
+        if (!value) return;
+        setReflectionOpen(false); setReflection(null); setCrisisAnswer('');
+        if (detectCrisisInput(value)) { setCustomLevel(null); setHasStarted(false); setCrisisResponse(true); resetPuzzle(); return; }
+        setCrisisResponse(false); setCustomLevel(makeCustomLevel(value)); setHasStarted(true); resetPuzzle(); if(soundOn) playTone(590,.11);
+      };
+      const submitReflection = e => {
+        e.preventDefault();
+        const value = reflectionText.trim();
+        if (!value) return;
+        if (detectCrisisInput(value)) { setCustomText(value); setCustomLevel(null); setReflection(null); setReflectionOpen(false); setCrisisAnswer(''); setCrisisResponse(true); setHasStarted(false); resetPuzzle(); return; }
+        setReflection(makeReframe(value)); if(soundOn) playChime();
+      };
+      const openReflectionScene = () => {
+        const value = reflectionText.trim();
+        if (detectCrisisInput(value)) { setCustomText(value); setCustomLevel(null); setReflection(null); setReflectionOpen(false); setCrisisAnswer(''); setCrisisResponse(true); setHasStarted(false); resetPuzzle(); return; }
+        setCustomText(value); setCustomLevel(makeCustomLevel(value)); setCrisisResponse(false); setHasStarted(true); resetPuzzle(); setReflectionOpen(false);
+      };
       const nextChapter = () => { if (customLevel) { setCustomLevel(null); resetPuzzle(); } else { setChapterIndex((chapterIndex+1)%chapters.length); resetPuzzle(); } };
-      useEffect(() => { document.title = hasStarted ? `心靈鏡界 — ${current.title}` : '心靈鏡界 — 描述情境'; return () => { document.title = '心靈鏡界 — 同理心轉化器 3D'; }; }, [current.title, hasStarted]);
+      useEffect(() => { document.title = crisisResponse ? '心靈鏡界 — 支持與求助' : hasStarted ? `心靈鏡界 — ${current.title}` : '心靈鏡界 — 描述情境'; return () => { document.title = '心靈鏡界 — 同理心轉化器 3D'; }; }, [current.title, hasStarted, crisisResponse]);
       useEffect(() => { if (!guideOpen && !reflectionOpen) return; const closeOnEscape = e => { if (e.key === 'Escape') { setGuideOpen(false); setReflectionOpen(false); } }; window.addEventListener('keydown', closeOnEscape); return () => window.removeEventListener('keydown', closeOnEscape); }, [guideOpen, reflectionOpen]);
+
+      const crisisSupportPanel = h('div',{className:'crisis-support',role:'region','aria-label':'安全支持與求助資訊'},
+        h('p',{className:'crisis-question'},'先確認一下：你現在或接下來幾小時，是否有可能傷害自己，或已經做了準備？'),
+        h('div',{className:'crisis-choices',role:'group','aria-label':'選擇最符合目前狀況的選項'},
+          h('button',{type:'button',className:'crisis-option',onClick:()=>setCrisisAnswer('urgent'),'aria-pressed':crisisAnswer==='urgent'},'是／不確定'),
+          h('button',{type:'button',className:'crisis-option',onClick:()=>setCrisisAnswer('not-urgent'),'aria-pressed':crisisAnswer==='not-urgent'},'目前沒有立即危險')),
+        crisisAnswer==='urgent' ? h('p',{className:'crisis-feedback'},'謝謝你告訴我。先把當下安全放第一：請立刻聯絡 119 或到最近的急診，先到有其他人在的地方，並請一位可信任的人現在陪著你；暫時遠離可能傷害自己的物品或場所。') : crisisAnswer==='not-urgent' ? h('p',{className:'crisis-feedback'},'謝謝你先確認。即使此刻沒有立即危險，這份難受也值得被聽見；可以先打 1925，或現在聯絡一位你信任的人陪你。') : null,
+        h('p',{className:'crisis-note'},'如果你現在不能確保自己安全，或已經做了準備，請立刻聯絡緊急服務或前往最近的急診；先不要獨處，請身邊可信任的人陪著你。'),
+        h('div',{className:'crisis-actions'},
+          h('a',{className:'crisis-link crisis-link-primary',href:'tel:119'},'有立即危險：撥 119'),
+          h('a',{className:'crisis-link',href:'tel:1925'},'撥 1925 安心專線')),
+        h('p',{className:'crisis-note'},'台灣 119 為消防署 24 小時緊急報案專線： ',h('a',{href:'https://www.nfa.gov.tw/cht/index.php?code=list&ids=9',target:'_blank',rel:'noopener noreferrer',style:{color:'#b9dbe5'}},'官方資訊')),
+        h('p',{className:'crisis-note'},'台灣衛福部 1925 安心專線提供 24 小時、免付費心理諮詢： ',h('a',{href:'https://dep.mohw.gov.tw/DOMHAOH/cp-4906-54077-107.html',target:'_blank',rel:'noopener noreferrer',style:{color:'#b9dbe5'}},'官方服務資訊')),
+        h('p',{className:'crisis-note'},'若你不在台灣，請聯絡所在地的緊急服務或危機支援。')
+      );
 
       const status = !hasStarted ? '等待描述情境 · 尚未生成 3D 場景' : stage === 3 ? '心靈共振完成' : aligned ? '情感調頻 · 選擇理解' : scanned ? '調整視角，找到共鳴' : `探索情境線索 · ${cluesFound.length}/${current.clues.length}`;
       return h(React.Fragment, null,
@@ -799,23 +894,33 @@
           h('div', null, h('div',{className:'eyebrow',style:{fontSize:9,color:'#93a5c4',marginBottom:4}},'EMPATHY CONVERTER 3D'), h('div',{style:{fontSize:17,fontWeight:600,letterSpacing:'.04em',color:'#f1f1f5'}},'心靈鏡界')),
           h('div',{className:'desktop-only',style:{marginLeft:'auto',color:'#8d9ab1',fontSize:12,letterSpacing:'.08em',whiteSpace:'nowrap'}},'旋轉視角，穿越表象，靠近真實')
         ),
-        h('div', { className:'mobile-utility', style:{position:'fixed',top:25,right:28,zIndex:30,display:'flex',alignItems:'center',gap:9} },
+        !crisisResponse ? h('div', { className:'mobile-utility', style:{position:'fixed',top:25,right:28,zIndex:30,display:'flex',alignItems:'center',gap:9} },
           h('div',{className:'glass-soft mobile-status',style:{borderRadius:999,padding:'9px 13px',fontSize:10,color:'#b3c2d9',letterSpacing:'.12em'}},!hasStarted?'先描述情境':`${customLevel?'✦ 自訂':`CHAPTER ${String(chapterIndex+1).padStart(2,'0')} / 03`}`),
           h('button',{type:'button',className:'glass-soft guide-button',onClick:()=>setGuideOpen(true),'aria-label':'開啟玩法與練習原理導覽','aria-haspopup':'dialog','aria-expanded':guideOpen,style:{borderRadius:999,minHeight:37,padding:'0 12px',color:'#cfe6f1',fontSize:11,cursor:'pointer',whiteSpace:'nowrap'}},'玩法導覽'),
           h('button',{className:'glass-soft',title:soundOn?'關閉音效':'開啟音效',onClick:()=>setSoundOn(!soundOn),style:{width:37,height:37,borderRadius:999,color:'#d6e5f3',cursor:'pointer',fontSize:15}},soundOn?'♫':'♪')
-        ),
-        h('nav',{className:'mobile-chapters',style:{position:'fixed',top:86,left:28,zIndex:20,width:'min(460px, calc(100vw - 450px))',display:'flex',gap:7,flexWrap:'wrap'}},
+        ) : null,
+        !crisisResponse ? h('nav',{className:'mobile-chapters',style:{position:'fixed',top:86,left:28,zIndex:20,width:'min(460px, calc(100vw - 450px))',display:'flex',gap:7,flexWrap:'wrap'}},
           h('button',{type:'button',onClick:()=>{setGuideOpen(false);setReflectionOpen(true);},className:'chapter-chip',style:{borderRadius:999,padding:'8px 13px',fontSize:11,letterSpacing:'.04em',cursor:'pointer',color:'#ffe0b5',background:'linear-gradient(110deg,rgba(255,180,106,.16),rgba(111,207,234,.10))',border:'1px solid rgba(255,195,130,.34)',boxShadow:'0 5px 22px rgba(255,177,105,.08)'}},'✧ 此刻想轉念'),
           ...chapters.map((c,i)=>h('button',{key:i,onClick:()=>selectChapter(i),className:'chapter-chip',style:{borderRadius:999,padding:'8px 13px',fontSize:11,letterSpacing:'.04em',cursor:'pointer',color:(hasStarted&&!customLevel&&chapterIndex===i)?'#f7dbb7':'#9eabc2',background:(hasStarted&&!customLevel&&chapterIndex===i)?'rgba(255,180,106,.13)':'rgba(13,20,38,.42)',border:`1px solid ${(hasStarted&&!customLevel&&chapterIndex===i)?'rgba(255,185,112,.34)':'rgba(190,221,255,.11)'}`}},`${String(i+1).padStart(2,'0')}　${c.title}`)),
           customLevel?h('button',{onClick:()=>{setCustomLevel(null);resetPuzzle();},className:'chapter-chip',style:{borderRadius:999,padding:'8px 13px',fontSize:11,cursor:'pointer',color:'#ffe0b5',background:'rgba(255,180,106,.14)',border:'1px solid rgba(255,185,112,.38)'}},'✦ 自訂情境'):null
-        ),
+        ) : null,
         h('div',{className:'mobile-progress desktop-only',style:{position:'fixed',top:25,left:'50%',transform:'translateX(-50%)',zIndex:20,display:hasStarted?'flex':'none',alignItems:'center',gap:10,color:'#94a4bd',fontSize:10,letterSpacing:'.1em'}},
           h('span',null,'SCAN'),h('i',{style:{width:32,height:1,background:scanned?'#9bdbef':'rgba(170,196,224,.24)'}}),h('span',null,'ALIGN'),h('i',{style:{width:32,height:1,background:aligned?'#ffc27c':'rgba(170,196,224,.24)'}}),h('span',null,'REFRAME')),
-        !hasStarted ? h(motion.main,{className:'home-main',initial:{opacity:0,y:12},animate:{opacity:1,y:0},transition:{duration:.42,ease:'easeOut'},'aria-labelledby':'home-title'},
+        !hasStarted && crisisResponse ? h(motion.main,{className:'home-main',initial:{opacity:0,y:12},animate:{opacity:1,y:0},transition:{duration:.3,ease:'easeOut'},'aria-labelledby':'crisis-title'},
+          h(motion.section,{className:'glass home-card crisis-card scroll-soft',initial:{scale:.99},animate:{scale:1},transition:{duration:.28,ease:'easeOut'}},
+            h('div',{className:'home-eyebrow'},'安全優先 · 支持與求助'),
+            h('h1',{id:'crisis-title',className:'home-title'},'你不必獨自撐著'),
+            h('p',{className:'home-description'},'謝謝你把這句話寫下來。聽起來你可能正在承受很重的痛苦；你不需要先解釋清楚，也不必逼自己立刻樂觀。這個頁面不會判斷你的狀況，我們先把安全和有人陪伴放在前面。'),
+            crisisSupportPanel,
+            h('p',{className:'crisis-note',style:{marginTop:12}},'若你是在引用、寫作或測試，這是預防性的文字分流，不代表網站判定你正處於危險；你可以返回修改輸入。文字仍只在本頁處理。'),
+            h('button',{type:'button',className:'crisis-back',onClick:()=>{setCrisisResponse(false);setCrisisAnswer('');}},'返回修改情境')
+          )
+        ) : null,
+        !hasStarted && !crisisResponse ? h(motion.main,{className:'home-main',initial:{opacity:0,y:12},animate:{opacity:1,y:0},transition:{duration:.42,ease:'easeOut'},'aria-labelledby':'home-title'},
           h(motion.section,{className:'glass home-card scroll-soft',initial:{scale:.985},animate:{scale:1},transition:{duration:.4,ease:'easeOut'}},
             h('div',{className:'home-eyebrow'},'自訂情境 · 本機生成'),
             h('h1',{id:'home-title',className:'home-title'},'先寫下情境，\n再看見另一種可能'),
-            h('p',{className:'home-description'},'描述一件你在意的事。送出後，心靈鏡界才會依文字中明確出現的線索，生成專屬的 3D 房間、燈光與物件。'),
+            h('p',{className:'home-description'},'描述一件你在意的事。送出後，心靈鏡界會依文字中明確出現的線索生成 3D 情境；自傷相關內容會先顯示支持與求助資訊，不進入一般 3D 練習。'),
             h('form',{className:'home-form',onSubmit:startCustom},
               h('label',{className:'home-label',htmlFor:'scenario-input'},'最近發生了什麼？'),
               h('textarea',{id:'scenario-input',className:'home-textarea',value:customText,onChange:e=>setCustomText(e.target.value),maxLength:300,rows:5,placeholder:'例如：最近同時照顧家人和工作，常常忙到很晚，也覺得有點疲累。','aria-describedby':'scenario-help scenario-count'}),
@@ -879,19 +984,20 @@
         h(AnimatePresence,null,reflectionOpen ? h(motion.div,{className:'reframe-backdrop',initial:{opacity:0},animate:{opacity:1},exit:{opacity:0},onMouseDown:e=>{if(e.target===e.currentTarget)setReflectionOpen(false);},role:'presentation'},
           h(motion.section,{className:'glass reframe-dialog scroll-soft',initial:{y:16,scale:.985},animate:{y:0,scale:1},exit:{y:8,scale:.99},transition:{duration:.22},role:'dialog','aria-modal':true,'aria-labelledby':'reflection-title'},
             h('div',{style:{display:'flex',alignItems:'flex-start',justifyContent:'space-between',gap:14,marginBottom:8}},h('div',null,h('div',{className:'eyebrow',style:{fontSize:9,color:'#a5e5f2',marginBottom:8}},'A MOMENT TO REFRAME · 給自己一點空間'),h('h2',{id:'reflection-title',style:{fontSize:23,lineHeight:1.3,margin:0,fontWeight:650,color:'#f4f5fa'}},'此刻，有什麼事卡在心上？')),h('button',{type:'button',onClick:()=>setReflectionOpen(false),'aria-label':'關閉轉念練習',style:{flexShrink:0,width:36,height:36,borderRadius:999,border:'1px solid rgba(190,221,255,.14)',background:'rgba(255,255,255,.035)',color:'#d6e5f3',fontSize:19,cursor:'pointer'}},'×')),
-            h('p',{style:{fontSize:12,color:'#aebbd0',lineHeight:1.75,margin:'0 0 17px'}},'寫下一件讓你煩惱的事，先不用把它說得完整。這裡會陪你找一個不否定感受、也不急著下結論的新角度。'),
-            h('form',{onSubmit:e=>{e.preventDefault();if(!reflectionText.trim())return;setReflection(makeReframe(reflectionText));if(soundOn)playChime();},style:{display:'flex',flexDirection:'column',gap:10}},
+            h('p',{style:{fontSize:12,color:'#aebbd0',lineHeight:1.75,margin:'0 0 17px'}},'寫下一件讓你煩惱的事，先不用把它說得完整。先接住感受，再辨認想法與需要；不必強迫自己正向，只挑一個願意嘗試的小步驟。'),
+            h('form',{onSubmit:submitReflection,style:{display:'flex',flexDirection:'column',gap:10}},
               h('label',{htmlFor:'reflection-input',style:{fontSize:11,color:'#d0d9e6'}},'我現在煩惱的是……'),
-              h('textarea',{id:'reflection-input',className:'reframe-input',value:reflectionText,onChange:e=>{setReflectionText(e.target.value);setReflection(null);},maxLength:300,rows:4,placeholder:'例如：我很努力準備了，卻還是擔心自己做得不夠好……',style:{resize:'vertical',minHeight:110,borderRadius:15,border:'1px solid rgba(190,221,255,.15)',background:'rgba(5,10,20,.42)',padding:'13px 14px',color:'#edf2f8',fontSize:13,lineHeight:1.75,outline:'none'}}),
+              h('textarea',{id:'reflection-input',className:'reframe-input',value:reflectionText,onChange:e=>{setReflectionText(e.target.value);setReflection(null);},maxLength:300,rows:4,placeholder:'例如：最近工作和家裡的事都很多，我很累，也不知道先處理哪一件……',style:{resize:'vertical',minHeight:110,borderRadius:15,border:'1px solid rgba(190,221,255,.15)',background:'rgba(5,10,20,.42)',padding:'13px 14px',color:'#edf2f8',fontSize:13,lineHeight:1.75,outline:'none'}}),
               h('div',{style:{display:'flex',justifyContent:'space-between',gap:12,fontSize:10,color:'#8292aa'}},h('span',null,'只在此頁暫存，不會上傳或保存。'),h('span',null,`${reflectionText.length}/300`)),
-              h('button',{type:'submit',disabled:!reflectionText.trim(),style:{border:0,borderRadius:14,padding:'12px 16px',background:reflectionText.trim()?'linear-gradient(110deg,#80d4ec,#ffd09a)':'rgba(142,163,191,.12)',color:reflectionText.trim()?'#17202a':'#718099',fontWeight:700,fontSize:12,cursor:reflectionText.trim()?'pointer':'not-allowed',boxShadow:reflectionText.trim()?'0 8px 28px rgba(124,207,224,.15)':'none'}},'給我一個新的看法　↗')
+              h('button',{type:'submit',disabled:!reflectionText.trim(),style:{border:0,borderRadius:14,padding:'12px 16px',background:reflectionText.trim()?'linear-gradient(110deg,#80d4ec,#ffd09a)':'rgba(142,163,191,.12)',color:reflectionText.trim()?'#17202a':'#718099',fontWeight:700,fontSize:12,cursor:reflectionText.trim()?'pointer':'not-allowed',boxShadow:reflectionText.trim()?'0 8px 28px rgba(124,207,224,.15)':'none'}},'一起整理一個可選的角度　↗')
             ),
             reflection ? h(motion.div,{key:reflection.concern,initial:{opacity:0,y:9},animate:{opacity:1,y:0},style:{display:'flex',flexDirection:'column',gap:11,marginTop:18}},
-              h('div',{className:'reframe-result',style:{padding:'16px 17px',borderRadius:18}},h('div',{style:{fontSize:9,color:'#ffc98e',letterSpacing:'.16em',marginBottom:9}},'✦ 給自己的一個新信念'),h('p',{style:{fontSize:15,color:'#fff0dd',lineHeight:1.8,margin:0,fontWeight:550}},`「${reflection.belief}」`)),
-              h('div',{className:'glass-soft',style:{padding:'13px 15px',borderRadius:16}},h('div',{style:{fontSize:10,color:'#a8e3ef',letterSpacing:'.08em',marginBottom:6}},'多留一個可能'),h('p',{style:{fontSize:11,color:'#c5d1df',lineHeight:1.75,margin:0}},reflection.perspective)),
-              h('div',{className:'glass-soft',style:{padding:'13px 15px',borderRadius:16,borderColor:'rgba(255,190,123,.14)'}},h('div',{style:{fontSize:10,color:'#ffd19b',letterSpacing:'.08em',marginBottom:6}},'可以先試試這一步'),h('p',{style:{fontSize:11,color:'#e4dfd8',lineHeight:1.8,margin:0}},reflection.nextStep)),
-              h('div',{style:{fontSize:10,color:'#8795aa',lineHeight:1.7}},'這是依你輸入內容提供的練習提示，不是心理診斷，也不代表已知他人的想法。若你正面臨威脅或傷害，請先以安全與尋求可信任的協助為優先。'),
-              h('div',{style:{display:'flex',gap:9,flexWrap:'wrap'}},h('button',{type:'button',onClick:()=>{setCustomText(reflectionText);setCustomLevel(makeCustomLevel(reflectionText));setHasStarted(true);resetPuzzle();setReflectionOpen(false);},style:{flex:'1 1 210px',border:0,borderRadius:13,padding:'11px 13px',background:'linear-gradient(110deg,#efa76d,#ffdb9b)',color:'#261a18',fontWeight:650,fontSize:11,cursor:'pointer'}},'帶進 3D 心靈鏡界　✦'),h('button',{type:'button',onClick:()=>{setReflection(null);setReflectionText('');},style:{flex:'1 1 150px',border:'1px solid rgba(190,221,255,.14)',borderRadius:13,padding:'10px 13px',background:'rgba(255,255,255,.025)',color:'#c6d4e4',fontSize:11,cursor:'pointer'}},'再整理一件事'))
+              h('div',{className:'reframe-result',style:{padding:'15px 16px',borderRadius:18}},h('div',{style:{fontSize:9,color:'#ffc98e',letterSpacing:'.16em',marginBottom:8}},'✦ 先接住感受'),h('p',{style:{fontSize:12,color:'#fff0dd',lineHeight:1.8,margin:0}},reflection.feeling)),
+              h('div',{className:'glass-soft',style:{padding:'13px 15px',borderRadius:16}},h('div',{style:{fontSize:10,color:'#a8e3ef',letterSpacing:'.08em',marginBottom:6}},'辨認想法與需要'),h('p',{style:{fontSize:11,color:'#c5d1df',lineHeight:1.75,margin:'0 0 6px'}},h('strong',{style:{color:'#e7eef5'}},'心裡的想法： '),reflection.thought),h('p',{style:{fontSize:11,color:'#c5d1df',lineHeight:1.75,margin:0}},h('strong',{style:{color:'#e7eef5'}},'可能的需要： '),reflection.need)),
+              h('div',{className:'glass-soft',style:{padding:'13px 15px',borderRadius:16}},h('div',{style:{fontSize:10,color:'#a8e3ef',letterSpacing:'.08em',marginBottom:6}},'一個不強迫樂觀的角度'),h('p',{style:{fontSize:11,color:'#c5d1df',lineHeight:1.75,margin:0}},reflection.perspective)),
+              h('div',{className:'glass-soft',style:{padding:'13px 15px',borderRadius:16,borderColor:'rgba(255,190,123,.14)'}},h('div',{style:{fontSize:10,color:'#ffd19b',letterSpacing:'.08em',marginBottom:6}},'你可以自行選擇的一小步'),h('p',{style:{fontSize:11,color:'#e4dfd8',lineHeight:1.8,margin:0}},reflection.nextStep)),
+              h('div',{style:{fontSize:10,color:'#8795aa',lineHeight:1.7}},'這是陪你整理思緒的提示，不是心理診斷，也不代表困境是你造成的。自傷相關輸入會改走支持與求助流程，不套用一般轉念或 3D 劇情。'),
+              h('div',{style:{display:'flex',gap:9,flexWrap:'wrap'}},h('button',{type:'button',onClick:openReflectionScene,style:{flex:'1 1 210px',border:0,borderRadius:13,padding:'11px 13px',background:'linear-gradient(110deg,#efa76d,#ffdb9b)',color:'#261a18',fontWeight:650,fontSize:11,cursor:'pointer'}},'帶著情境進入 3D 練習　✦'),h('button',{type:'button',onClick:()=>{setReflection(null);setReflectionText('');},style:{flex:'1 1 150px',border:'1px solid rgba(190,221,255,.14)',borderRadius:13,padding:'10px 13px',background:'rgba(255,255,255,.025)',color:'#c6d4e4',fontSize:11,cursor:'pointer'}},'再整理一件事'))
             ) : null
           )) : null),
         h(AnimatePresence,null,guideOpen ? h(motion.div,{className:'guide-backdrop',initial:{opacity:0},animate:{opacity:1},exit:{opacity:0},onMouseDown:e=>{if(e.target===e.currentTarget)setGuideOpen(false);},role:'presentation'},

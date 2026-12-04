@@ -8,10 +8,10 @@ const html = readFileSync(htmlPath, 'utf8');
 const moduleScript = html.match(/<script type="module">([\s\S]*?)<\/script>/)?.[1];
 assert.ok(moduleScript, 'app module exists');
 const start = moduleScript.indexOf('    const CUSTOM_SCENES = {');
-const end = moduleScript.indexOf('    function makeReframe(text)', start);
+const end = moduleScript.indexOf('    function label(text, sub)', start);
 assert.ok(start >= 0 && end > start, 'custom scene functions exist');
-const { classifyCustomText, makeCustomLevel } = new Function(
-  `${moduleScript.slice(start, end)}; return { classifyCustomText, makeCustomLevel };`
+const { classifyCustomText, makeCustomLevel, detectCrisisInput, makeCrisisResponse, makeReframe } = new Function(
+  `${moduleScript.slice(start, end)}; return { classifyCustomText, makeCustomLevel, detectCrisisInput, makeCrisisResponse, makeReframe };`
 )();
 
 function sceneFor(text) {
@@ -119,7 +119,10 @@ test('initial page foregrounds the scenario form and does not mount 3D before in
   assert.match(moduleScript, /hasStarted \? h\('div', \{ className: 'tiny-grid'/);
   assert.match(moduleScript, /hasStarted \? h\(Scene, \{ scanned/);
   assert.doesNotMatch(moduleScript, /roomKey:hasStarted\?current\.roomKey:'waiting'/);
-  assert.match(moduleScript, /setCustomLevel\(makeCustomLevel\(customText\)\); setHasStarted\(true\)/);
+  assert.match(moduleScript, /if \(detectCrisisInput\(value\)\).*setCrisisResponse\(true\)/s);
+  assert.match(moduleScript, /setCustomLevel\(makeCustomLevel\(value\)\); setHasStarted\(true\)/);
+  assert.match(moduleScript, /!hasStarted && crisisResponse \? h\(motion\.main/);
+  assert.match(moduleScript, /hasStarted \? h\(Scene/);
   assert.match(html, /\.waiting-backdrop \{ background: radial-gradient/);
 });
 
@@ -131,4 +134,52 @@ test('three chapters, navigation, reflection flow, and mobile camera remain in p
   assert.match(moduleScript, /function makeReframe\(text\)/);
   assert.match(moduleScript, /window\.innerWidth <= 800/);
   assert.match(moduleScript, /camera: compact \? \{ position: \[-\.65,1\.95,11\.7\], fov: 64 \}/);
+});
+
+test('reframes cover work, finance, family, relationships, health, and repeated patterns', () => {
+  const cases = [
+    ['工作期限讓我覺得自己不夠好。', 'work'],
+    ['房租和帳單讓我很焦慮。', 'finance'],
+    ['照顧父母讓我很累。', 'family'],
+    ['伴侶最近很冷淡，我很受傷。', 'relationship'],
+    ['生病後一直疲憊，晚上也睡不著。', 'health'],
+    ['每次都遇到同樣的困難，我很挫折。', 'pattern']
+  ];
+  for (const [input, category] of cases) {
+    const response = makeReframe(input);
+    assert.equal(response.kind, 'reframe');
+    assert.equal(response.category, category);
+    assert.ok(response.feeling.length > 10, `${category} should acknowledge feelings`);
+    assert.ok(response.thought.length > 5, `${category} should name a possible thought`);
+    assert.ok(response.need.length > 5, `${category} should identify a possible need`);
+    assert.ok(response.perspective.length > 10, `${category} should offer a gentle alternative`);
+    assert.ok(response.nextStep.length > 10, `${category} should offer a concrete step`);
+  }
+});
+
+test('general reframe is not forced positivity or blame and leaves action optional', () => {
+  const response = makeReframe('最近事情很多，我有點不知道怎麼辦。');
+  assert.equal(response.category, 'general');
+  assert.match(response.feeling, /不必逼自己立刻樂觀/);
+  assert.match(response.perspective, /不代表是你造成的/);
+  assert.match(response.nextStep, /你願意/);
+});
+
+test('suicide and self-harm language routes to a dedicated support response', () => {
+  const inputs = ['我想要自殺', '我不想再活下去了', '我想傷害自己', '我想去死', '我不想活了', '我想自杀', 'I want to die', 'self-harm'];
+  for (const input of inputs) assert.equal(detectCrisisInput(input), true, input);
+  assert.equal(detectCrisisInput('最近工作壓力很大，晚上睡不好。'), false);
+  assert.equal(makeReframe('我想要自殺').kind, 'crisis');
+  assert.equal(makeCrisisResponse('test').kind, 'crisis');
+});
+
+test('crisis inputs bypass normal 3D generation from both entry points and offer Taiwan support', () => {
+  assert.match(moduleScript, /if \(detectCrisisInput\(value\)\) \{ setCustomLevel\(null\); setHasStarted\(false\); setCrisisResponse\(true\)/);
+  assert.match(moduleScript, /if \(detectCrisisInput\(value\)\) \{ setCustomText\(value\); setCustomLevel\(null\); setReflection\(null\); setReflectionOpen\(false\); setCrisisAnswer\(''\); setCrisisResponse\(true\); setHasStarted\(false\)/);
+  assert.match(moduleScript, /href:'tel:119'/);
+  assert.match(moduleScript, /href:'tel:1925'/);
+  assert.match(moduleScript, /nfa\.gov\.tw/);
+  assert.match(moduleScript, /24 小時、免付費/);
+  assert.match(moduleScript, /預防性的文字分流，不代表網站判定你正處於危險/);
+  assert.match(html, /文字只在本頁處理，不會上傳或保存/);
 });
