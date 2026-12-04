@@ -196,6 +196,19 @@
     function wrapAngle(a) { while (a > Math.PI) a -= Math.PI * 2; while (a < -Math.PI) a += Math.PI * 2; return a; }
     function clamp(n, min, max) { return Math.max(min, Math.min(max, n)); }
 
+    const REFRAME_EXAMPLES = [
+      { category: 'work', label: '工作', text: '工作期限愈來愈近，我有點擔心自己做不好。' },
+      { category: 'finance', label: '金錢', text: '房租和帳單快到期，最近讓我有些焦慮。' },
+      { category: 'family', label: '家庭', text: '最近要照顧父母，也兼顧家務，感覺有些累。' },
+      { category: 'relationship', label: '感情', text: '伴侶最近比較少回訊息，我有點失落，也不確定怎麼開口。' },
+      { category: 'health', label: '健康', text: '最近常常疲憊、睡不太好，我有點擔心自己的狀態。' }
+    ];
+
+    function applyReframeExample(example, setText, setReflection) {
+      setText(example.text);
+      setReflection(null);
+    }
+
     const CUSTOM_SCENES = {
       work: { label: '工作與期限', roomTitle: '夜間工作室 · 期限仍亮著', palette: { wall:'#202d3a', floor:'#26282c', wood:'#4b5052', trim:'#d6a467', light:'#f1c17d', shadow:'#101720' }, lighting: { ambientColor:'#8794a3', ambientIntensity:.48, keyColor:'#f2d5a5', keyIntensity:1.18, fillColor:'#52788d', fillIntensity:.34, accentColor:'#ffc77f', accentIntensity:.82, accentPosition:[1.7,1.55,-.45] }, clues: [
         { type:'laptop', title:'工作筆電', text:'文字提到工作或職場。筆電只呈現可辨認的情境線索，不代表任何人的動機或選擇。' },
@@ -1030,6 +1043,10 @@
             h('p',{style:{fontSize:12,color:'#aebbd0',lineHeight:1.75,margin:'0 0 17px'}},'寫下一件讓你煩惱的事，先不用把它說得完整。先接住感受，再辨認想法與需要；不必強迫自己正向，只挑一個願意嘗試的小步驟。'),
             h('form',{onSubmit:submitReflection,style:{display:'flex',flexDirection:'column',gap:10}},
               h('label',{htmlFor:'reflection-input',style:{fontSize:11,color:'#d0d9e6'}},'我現在煩惱的是……'),
+              h('div',{role:'group','aria-label':'選擇一個轉念範例',style:{display:'flex',flexDirection:'column',gap:8}},
+                h('div',{style:{fontSize:10,color:'#899ab0',lineHeight:1.6}},'不知道從哪裡開始？選一則帶入輸入框，之後可以自行修改。'),
+                h('div',{style:{display:'grid',gridTemplateColumns:'repeat(auto-fit,minmax(190px,1fr))',gap:7}},...REFRAME_EXAMPLES.map(example=>h('button',{key:example.category,type:'button',onClick:()=>applyReframeExample(example,setReflectionText,setReflection),style:{textAlign:'left',borderRadius:12,border:'1px solid rgba(190,221,255,.12)',background:'rgba(255,255,255,.025)',padding:'9px 11px',color:'#c9d8e4',cursor:'pointer',fontSize:10,lineHeight:1.65}},h('span',{style:{display:'block',color:'#a8e3ef',fontSize:9,letterSpacing:'.06em',marginBottom:3}},example.label),example.text)))
+              ),
               h('textarea',{id:'reflection-input',className:'reframe-input',value:reflectionText,onChange:e=>{setReflectionText(e.target.value);setReflection(null);},maxLength:300,rows:4,placeholder:'例如：最近工作和家裡的事都很多，我很累，也不知道先處理哪一件……',style:{resize:'vertical',minHeight:110,borderRadius:15,border:'1px solid rgba(190,221,255,.15)',background:'rgba(5,10,20,.42)',padding:'13px 14px',color:'#edf2f8',fontSize:13,lineHeight:1.75,outline:'none'}}),
               h('div',{style:{display:'flex',justifyContent:'space-between',gap:12,fontSize:10,color:'#8292aa'}},h('span',null,'只在此頁暫存，不會上傳或保存。'),h('span',null,`${reflectionText.length}/300`)),
               h('button',{type:'submit',disabled:!reflectionText.trim(),style:{border:0,borderRadius:14,padding:'12px 16px',background:reflectionText.trim()?'linear-gradient(110deg,#80d4ec,#ffd09a)':'rgba(142,163,191,.12)',color:reflectionText.trim()?'#17202a':'#718099',fontWeight:700,fontSize:12,cursor:reflectionText.trim()?'pointer':'not-allowed',boxShadow:reflectionText.trim()?'0 8px 28px rgba(124,207,224,.15)':'none'}},'一起整理一個可選的角度　↗')

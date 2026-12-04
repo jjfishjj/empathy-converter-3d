@@ -231,3 +231,50 @@ test('crisis inputs bypass normal 3D generation from both entry points and offer
   assert.match(moduleScript, /預防性的文字分流，不代表網站判定你正處於危險/);
   assert.match(html, /文字只在本頁處理，不會上傳或保存/);
 });
+
+
+test('five selectable reframe examples route to work, finance, family, relationship, and health', () => {
+  const start = moduleScript.indexOf('    const REFRAME_EXAMPLES = [');
+  const end = moduleScript.indexOf('    const CUSTOM_SCENES = {', start);
+  assert.ok(start >= 0 && end > start, 'reframe examples and selection helper exist');
+  const { REFRAME_EXAMPLES } = new Function(`${moduleScript.slice(start, end)}; return { REFRAME_EXAMPLES };`)();
+  assert.equal(REFRAME_EXAMPLES.length, 5);
+  assert.deepEqual(REFRAME_EXAMPLES.map(example => example.category), ['work', 'finance', 'family', 'relationship', 'health']);
+  for (const example of REFRAME_EXAMPLES) {
+    const response = makeReframe(example.text);
+    assert.equal(response.kind, 'reframe', example.label);
+    assert.equal(response.category, example.category, example.text);
+  }
+});
+
+test('selecting an example only prefills and clears the prior response; edited text remains submittable', () => {
+  const start = moduleScript.indexOf('    const REFRAME_EXAMPLES = [');
+  const end = moduleScript.indexOf('    const CUSTOM_SCENES = {', start);
+  const { REFRAME_EXAMPLES, applyReframeExample } = new Function(`${moduleScript.slice(start, end)}; return { REFRAME_EXAMPLES, applyReframeExample };`)();
+  const example = REFRAME_EXAMPLES.find(item => item.category === 'work');
+  let input = '';
+  let reflection = { category: 'old-result' };
+  const updates = [];
+  applyReframeExample(example, value => { input = value; updates.push('prefill'); }, value => { reflection = value; updates.push('clear-result'); });
+  assert.equal(input, example.text);
+  assert.equal(reflection, null);
+  assert.deepEqual(updates, ['prefill', 'clear-result'], 'selecting a sample has no submit action');
+  input = input.replace('做不好', '跟不上步調');
+  const response = makeReframe(input);
+  assert.equal(response.concern, input, 'submission uses the edited text');
+  assert.equal(response.category, 'work');
+  assert.match(moduleScript, /key:example\.category,type:'button',onClick:\(\)=>applyReframeExample\(example,setReflectionText,setReflection\)/);
+  assert.match(moduleScript, /h\('form',\{onSubmit:submitReflection/);
+  assert.match(moduleScript, /value:reflectionText,onChange:e=>\{setReflectionText\(e\.target\.value\);setReflection\(null\);\}/);
+});
+
+test('self-harm language keeps priority over any sample category on reframe submission', () => {
+  const input = `${'工作期限愈來愈近，我有點擔心自己做不好。'} 我想傷害自己`;
+  assert.equal(makeReframe(input).kind, 'crisis');
+  const submitStart = moduleScript.indexOf('const submitReflection = e => {');
+  const submitEnd = moduleScript.indexOf('const openReflectionScene =', submitStart);
+  const submitHandler = moduleScript.slice(submitStart, submitEnd);
+  assert.ok(submitStart >= 0 && submitEnd > submitStart);
+  assert.ok(submitHandler.indexOf('if (detectCrisisInput(value))') < submitHandler.indexOf('setReflection(makeReframe(value))'));
+  assert.match(submitHandler, /if \(detectCrisisInput\(value\)\).*setCrisisResponse\(true\)/s);
+});
