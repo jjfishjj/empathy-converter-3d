@@ -80,7 +80,8 @@
     .home-reflection-block.warm strong { color: #ffd19b; }
     .home-secondary-actions { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 20px; }
     .home-result-action, .story-entry-button { min-height: 43px; border-radius: 13px; padding: 10px 14px; font-size: 11px; cursor: pointer; }
-    .home-result-action { flex: 1 1 230px; border: 0; color: #261a18; background: linear-gradient(110deg,#efa76d,#ffdb9b); font-weight: 700; }
+    .home-result-action { flex: 1 1 230px; border: 1px solid rgba(190,221,255,.13); color: #b7c9d8; background: rgba(255,255,255,.025); font-weight: 550; }
+    .home-result-action:hover { border-color: rgba(142,222,239,.3); color: #d7e8ef; background: rgba(111,207,234,.045); }
     .story-entry-button { width: 100%; margin-top: 18px; border: 1px solid rgba(190,221,255,.13); color: #c9d8e4; background: rgba(255,255,255,.025); text-align: left; }
     .story-entry-button:hover { border-color: rgba(255,195,130,.32); color: #ffe0b5; background: rgba(255,180,106,.06); }
     .mobile-chapters { scrollbar-width: none; }
@@ -1047,7 +1048,7 @@
                 h('article',{className:'home-reflection-block'},h('strong',null,'幾分鐘練習與支持'),h('p',null,h('b',null,'日常練習： '),reflection.practice,h('br'),h('b',null,'需要時： '),reflection.support))
               ),
               h('p',{className:'crisis-note'},'這些是整理思緒的提示，不是心理診斷，也不代表困境是你造成的；所有角度與行動都由你自行判斷。'),
-              h('div',{className:'home-secondary-actions'},h('button',{type:'button',className:'home-result-action',onClick:openReflectionScene},'帶著這段描述生成專屬 3D 情境　✦'),h('button',{type:'button',className:'story-entry-button',style:{width:'auto',marginTop:0},onClick:()=>{setReflectionText('');setReflection(null);}},'再整理一件事'))
+              h('div',{className:'home-secondary-actions'},h('button',{type:'button',className:'story-entry-button',style:{width:'auto',marginTop:0},onClick:()=>{setReflectionText('');setReflection(null);}},'再整理一件事'),h('button',{type:'button',className:'home-result-action',onClick:openReflectionScene},'可選：帶著這段描述進入 3D 情境'))
             ) : null,
             h('button',{type:'button',className:'story-entry-button',onClick:()=>setStoryPickerOpen(true)},'劇情練習｜另外探索三段完整故事　↗')
           )

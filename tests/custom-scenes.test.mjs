@@ -134,6 +134,16 @@ test('initial page foregrounds reframing, five domain examples, and does not mou
   assert.match(html, /\.waiting-backdrop \{ background: radial-gradient/);
 });
 
+test('3D remains a visually secondary option after the text reframe result', () => {
+  const actionStart = moduleScript.indexOf("className:'home-secondary-actions'");
+  const actionEnd = moduleScript.indexOf(') : null', actionStart);
+  const actions = moduleScript.slice(actionStart, actionEnd);
+  assert.ok(actionStart >= 0 && actionEnd > actionStart);
+  assert.ok(actions.indexOf('再整理一件事') < actions.indexOf('可選：帶著這段描述進入 3D 情境'));
+  assert.match(html, /\.home-result-action \{[^}]*border: 1px solid[^}]*background: rgba/);
+  assert.doesNotMatch(html.match(/\.home-result-action \{[^}]*\}/)?.[0] || '', /linear-gradient/);
+});
+
 test('three chapters remain available in the separate story-practice picker, with 3D and reflection behavior intact', () => {
   const chapterBlock = moduleScript.slice(moduleScript.indexOf('const chapters = ['), moduleScript.indexOf('let audioContext'));
   assert.equal((chapterBlock.match(/^\s{8}title: '[^']+', subtitle:/gm) || []).length, 3);
