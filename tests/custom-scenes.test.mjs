@@ -336,3 +336,12 @@ test('self-harm language keeps priority over any sample category on reframe subm
   assert.ok(submitHandler.indexOf('if (detectCrisisInput(value))') < submitHandler.indexOf('setReflection(makeReframe(value))'));
   assert.match(submitHandler, /if \(detectCrisisInput\(value\)\).*setCrisisResponse\(true\)/s);
 });
+
+test('generated text reflection scrolls into view and has a clear visual container', () => {
+  assert.match(moduleScript, /const reflectionResultRef = useRef\(null\)/);
+  assert.match(moduleScript, /if \(!reflection \|\| reflection\.kind !== 'reframe'\) return undefined/);
+  assert.match(moduleScript, /result\.scrollIntoView\(\{ behavior: reducedMotion \? 'auto' : 'smooth', block: 'start' \}\)/);
+  assert.match(moduleScript, /ref:reflectionResultRef,className:'home-reflection'/);
+  assert.match(html, /\.home-reflection \{[^}]*border: 1px solid rgba\(145,225,242,\.28\)[^}]*scroll-margin-top: 18px/);
+  assert.match(moduleScript, /prefers-reduced-motion: reduce/);
+});
