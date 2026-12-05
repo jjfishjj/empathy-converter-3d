@@ -67,6 +67,9 @@
     .home-flow { display: flex; align-items: center; flex-wrap: wrap; gap: 7px; margin-top: 16px; color: #93a5b7; font-size: 10px; line-height: 1.6; }
     .home-flow span { border: 1px solid rgba(190,221,255,.1); border-radius: 999px; padding: 5px 9px; background: rgba(255,255,255,.025); }
     .home-flow i { color: #d8ae7f; font-style: normal; }
+    .home-method { margin-top: 12px; border: 1px solid rgba(190,221,255,.1); border-radius: 14px; padding: 11px 13px; color: #aab9c9; background: rgba(255,255,255,.025); font-size: 10px; line-height: 1.75; }
+    .home-method strong { color: #c9e6ee; font-weight: 650; }
+    .home-method a { color: #a8e3ef; text-decoration: underline; text-underline-offset: 2px; }
     .home-reflection { display: flex; flex-direction: column; gap: 10px; margin-top: 22px; }
     .home-reflection-heading { margin: 0 0 2px; color: #a8e3ef; font-size: 14px; font-weight: 700; }
     .home-reflection-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
@@ -234,6 +237,22 @@
     function applyReframeExample(example, setText, setReflection) {
       setText(example.text);
       setReflection(null);
+    }
+
+    function explicitlyRequests3D(text) {
+      const value = String(text || '').normalize('NFKC').toLowerCase().replace(/\s+/g, '');
+      if (/(?:不要|不需要|不用|不想|先不|暫時不|暫不).{0,8}(?:3d|立體|情境|場景)/i.test(value)) return false;
+      return /(?:請|麻煩|幫我|我想|想要|希望|可以|能否|可否).{0,10}(?:3d|立體)(?:情境|場景)?|(?:3d|立體)(?:情境|場景)?[^，,。.!！?？;；\n]{0,8}(?:呈現|生成|建立|製作|進入|探索|看看|看一下)|(?:直接|進入|生成|呈現|探索|想看|看看|開啟)[^，,。.!！?？;；\n]{0,8}(?:3d|立體)/i.test(value);
+    }
+    function sceneDescriptionFromPrompt(text) {
+      const original = String(text || '').trim();
+      const cleaned = original
+        .replace(/(?:請|麻煩|可以|能否|可否|我想|想要|希望|幫我)?\s*(?:直接)?\s*(?:用|以)?\s*(?:3d|立體)\s*(?:情境|場景)?\s*(?:來)?\s*(?:呈現|生成|建立|製作|進入|探索|看看|看一下)?/gi, ' ')
+        .replace(/(?:請|麻煩|可以|能否|可否|我想|想要|希望|幫我)?\s*(?:直接)?\s*(?:進入|生成|呈現|探索|想看|看看|開啟)\s*(?:3d|立體)\s*(?:情境|場景)?/gi, ' ')
+        .replace(/\s+/g, ' ')
+        .replace(/^[，,：:；;。.!！?？\s]+|[，,：:；;。.!！?？\s]+$/g, '')
+        .trim();
+      return cleaned || original;
     }
 
     const CUSTOM_SCENES = {
@@ -942,6 +961,10 @@
         const value = reflectionText.trim();
         if (!value) return;
         if (detectCrisisInput(value)) { setCustomText(value); setCustomLevel(null); setReflection(null); setStoryPickerOpen(false); setCrisisAnswer(''); setCrisisResponse(true); setHasStarted(false); resetPuzzle(); return; }
+        if (explicitlyRequests3D(value)) {
+          const sceneText = sceneDescriptionFromPrompt(value);
+          setCustomText(sceneText); setCustomLevel(makeCustomLevel(sceneText)); setReflection(null); setCrisisAnswer(''); setCrisisResponse(false); setStoryMode(false); setHasStarted(true); setStoryPickerOpen(false); resetPuzzle(); if(soundOn) playTone(590,.11); return;
+        }
         setReflection(makeReframe(value)); if(soundOn) playChime();
       };
       const openReflectionScene = () => {
@@ -1002,13 +1025,14 @@
           h(motion.section,{className:'glass home-card scroll-soft',initial:{scale:.985},animate:{scale:1},transition:{duration:.4,ease:'easeOut'}},
             h('div',{className:'home-eyebrow'},'同理心轉念 · 主入口'),
             h('h1',{id:'home-title',className:'home-title'},'先接住感受，\n再替自己找一個新角度'),
-            h('p',{className:'home-description'},'寫下此刻讓你卡住的事。這裡會陪你分清可觀察的事、可能浮現的想法與需要，再提供可自行選擇的小步驟；不強迫正向，也不替任何人讀心。'),
+            h('p',{className:'home-description'},'寫下此刻讓你卡住的事。預設先整理文字轉念，不強迫正向，也不替任何人讀心；只有你明確要求 3D 情境時，才會直接進入 3D。'),
             h('div',{className:'home-domain-grid',role:'group','aria-label':'工作、金錢、家庭、感情與健康的轉念範例'},...REFRAME_EXAMPLES.map(example=>h('button',{key:example.category,type:'button',className:'home-example',onClick:()=>applyReframeExample(example,setReflectionText,setReflection),'aria-label':`帶入${example.label}範例`},h('span',{className:'home-example-label'},example.label),h('span',{className:'home-example-copy'},example.text)))),
-            h('div',{className:'home-flow','aria-label':'轉念流程'},h('span',null,'接住感受'),h('i',{'aria-hidden':true},'→'),h('span',null,'分清事實與想法'),h('i',{'aria-hidden':true},'→'),h('span',null,'看見需要與新角度'),h('i',{'aria-hidden':true},'→'),h('span',null,'選一個小步驟')),
+            h('div',{className:'home-flow','aria-label':'轉念流程'},h('span',null,'接住感受'),h('i',{'aria-hidden':true},'→'),h('span',null,'分清事實與推測'),h('i',{'aria-hidden':true},'→'),h('span',null,'想法與需要'),h('i',{'aria-hidden':true},'→'),h('span',null,'新角度'),h('i',{'aria-hidden':true},'→'),h('span',null,'自主小步驟')),
+            h('div',{className:'home-method','aria-label':'轉念呈現邏輯'},h('strong',null,'五個生活領域： '),'事業、金錢、感情、家庭、健康（',h('a',{href:'https://sleepyinvest.com/heartacad/',target:'_blank',rel:'noopener noreferrer'},'參考頁'), '）；按文字線索整理，不明確時保留未知。',h('br'),h('strong',null,'轉念如何呈現： '),'先接住感受，再分清事實與推測、看見可能的想法與需要、提供兩個新角度，最後由你選擇是否採取一個小步驟。',h('br'),h('strong',null,'想直接進入 3D： '),'在描述中加上「請用 3D 情境呈現」；不指定就先留在文字轉念。'),
             h('form',{className:'home-form',onSubmit:submitReflection},
               h('label',{className:'home-label',htmlFor:'scenario-input'},'我現在在意的是……'),
               h('textarea',{id:'scenario-input',className:'home-textarea',value:reflectionText,onChange:e=>{setReflectionText(e.target.value);setReflection(null);},maxLength:300,rows:4,placeholder:'例如：最近工作期限愈來愈近，我有點擔心自己做不好，也不知道該先處理哪一件事。','aria-describedby':'scenario-help scenario-count'}),
-              h('div',{className:'home-meta'},h('span',{id:'scenario-help'},'可以直接寫自己的事；例子也能先帶入，再改成符合你的描述。'),h('span',{id:'scenario-count',className:'home-meta-count','aria-live':'polite'},`${reflectionText.length}/300`)),
+              h('div',{className:'home-meta'},h('span',{id:'scenario-help'},'可以直接寫自己的事；想一開始進入 3D，請明確加上「請用 3D 情境呈現」。'),h('span',{id:'scenario-count',className:'home-meta-count','aria-live':'polite'},`${reflectionText.length}/300`)),
               h('button',{type:'submit',className:'home-submit',disabled:!reflectionText.trim()},'整理一個可選的新角度',h('span',{'aria-hidden':true},'↗')),
               h('p',{className:'home-privacy'},h('span',{className:'home-privacy-mark','aria-hidden':true},'✦'),h('span',null,'文字只在本頁處理，不會上傳或保存。自傷相關內容會先轉至支持與求助資訊。'))
             ),

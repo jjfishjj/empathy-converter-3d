@@ -120,6 +120,9 @@ test('initial page foregrounds reframing, five domain examples, and does not mou
   assert.match(moduleScript, /className:'home-domain-grid'/);
   assert.match(moduleScript, /onSubmit:submitReflection/);
   assert.match(moduleScript, /className:'home-flow'/);
+  assert.match(moduleScript, /轉念呈現邏輯/);
+  assert.match(moduleScript, /五個生活領域：/);
+  assert.match(moduleScript, /請用 3D 情境呈現/);
   assert.match(moduleScript, /hasStarted \? h\('div', \{ className: 'tiny-grid'/);
   assert.match(moduleScript, /hasStarted \? h\(Scene, \{ scanned/);
   assert.doesNotMatch(moduleScript, /roomKey:hasStarted\?current\.roomKey:'waiting'/);
@@ -255,6 +258,23 @@ test('five selectable reframe examples route to work, finance, family, relations
     assert.equal(response.kind, 'reframe', example.label);
     assert.equal(response.category, example.category, example.text);
   }
+});
+
+test('only an explicit positive 3D request skips straight to 3D; ordinary or negated mentions stay in text reframing', () => {
+  const start = moduleScript.indexOf('    const REFRAME_EXAMPLES = [');
+  const end = moduleScript.indexOf('    const CUSTOM_SCENES = {', start);
+  const { explicitlyRequests3D, sceneDescriptionFromPrompt } = new Function(`${moduleScript.slice(start, end)}; return { explicitlyRequests3D, sceneDescriptionFromPrompt };`)();
+  assert.equal(explicitlyRequests3D('工作期限快到了，我有點焦慮。'), false);
+  assert.equal(explicitlyRequests3D('工作期限快到了，我有點焦慮，請用 3D 情境呈現。'), true);
+  assert.equal(explicitlyRequests3D('工作期限快到了，我有點焦慮，但我不要 3D 情境。'), false);
+  assert.equal(explicitlyRequests3D('請直接進入 3D 情境'), true);
+  assert.equal(sceneDescriptionFromPrompt('工作期限快到了，我有點焦慮，請用 3D 情境呈現。'), '工作期限快到了，我有點焦慮');
+  const submitStart = moduleScript.indexOf('const submitReflection = e => {');
+  const submitEnd = moduleScript.indexOf('const openReflectionScene =', submitStart);
+  const submitHandler = moduleScript.slice(submitStart, submitEnd);
+  assert.ok(submitHandler.indexOf('if (detectCrisisInput(value))') < submitHandler.indexOf('if (explicitlyRequests3D(value))'));
+  assert.ok(submitHandler.indexOf('if (explicitlyRequests3D(value))') < submitHandler.indexOf('setReflection(makeReframe(value))'));
+  assert.match(submitHandler, /setCustomLevel\(makeCustomLevel\(sceneText\)\);[\s\S]*setHasStarted\(true\)/);
 });
 
 test('selecting an example only prefills and clears the prior response; edited text remains submittable', () => {
