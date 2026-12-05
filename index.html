@@ -73,6 +73,12 @@
     .home-reflection { display: flex; flex-direction: column; gap: 10px; margin-top: 22px; }
     .home-reflection-heading { margin: 0 0 2px; color: #a8e3ef; font-size: 14px; font-weight: 700; }
     .home-reflection-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
+    .home-companion-toggle { align-self: flex-start; min-height: 40px; border: 1px solid rgba(190,221,255,.14); border-radius: 12px; padding: 9px 12px; color: #bbcad8; background: rgba(255,255,255,.025); font-size: 11px; cursor: pointer; }
+    .home-companion-toggle:hover { border-color: rgba(142,222,239,.32); color: #d9eaf0; background: rgba(111,207,234,.045); }
+    .home-companion-toggle:focus-visible { outline: 2px solid #a8e9f7; outline-offset: 3px; }
+    .home-companion-figure { margin: 0; border: 1px solid rgba(190,221,255,.12); border-radius: 16px; padding: 8px; background: rgba(255,255,255,.025); }
+    .home-companion-figure img { display: block; width: 100%; max-height: 240px; border-radius: 11px; object-fit: cover; }
+    .home-companion-figure figcaption { padding: 9px 4px 2px; color: #9fadb9; font-size: 10px; line-height: 1.7; }
     .home-reflection-block { min-width: 0; border: 1px solid rgba(190,221,255,.1); border-radius: 15px; padding: 12px 13px; background: rgba(255,255,255,.025); }
     .home-reflection-block strong { display: block; margin-bottom: 5px; color: #a8e3ef; font-size: 10px; }
     .home-reflection-block p { margin: 0; color: #c5d1df; font-size: 11px; line-height: 1.75; overflow-wrap: anywhere; }
@@ -935,6 +941,7 @@
       const [storyMode, setStoryMode] = useState(false);
       const [reflectionText, setReflectionText] = useState('');
       const [reflection, setReflection] = useState(null);
+      const [companionImageOpen, setCompanionImageOpen] = useState(false);
       const controlsRef = useRef();
       const current = customLevel || chapters[chapterIndex];
       const camDiff = wrapAngle(cameraYaw - current.targetYaw);
@@ -966,7 +973,7 @@
           const sceneText = sceneDescriptionFromPrompt(value);
           setCustomText(sceneText); setCustomLevel(makeCustomLevel(sceneText)); setReflection(null); setCrisisAnswer(''); setCrisisResponse(false); setStoryMode(false); setHasStarted(true); setStoryPickerOpen(false); resetPuzzle(); if(soundOn) playTone(590,.11); return;
         }
-        setReflection(makeReframe(value)); if(soundOn) playChime();
+        setCompanionImageOpen(false); setReflection(makeReframe(value)); if(soundOn) playChime();
       };
       const openReflectionScene = () => {
         const value = reflectionText.trim();
@@ -1026,7 +1033,7 @@
           h(motion.section,{className:'glass home-card scroll-soft',initial:{scale:.985},animate:{scale:1},transition:{duration:.4,ease:'easeOut'}},
             h('div',{className:'home-eyebrow'},'同理心轉念 · 主入口'),
             h('h1',{id:'home-title',className:'home-title'},'先接住感受，\n再替自己找一個新角度'),
-            h('p',{className:'home-description'},'寫下此刻讓你卡住的事。預設先整理文字轉念，不強迫正向，也不替任何人讀心；只有你明確要求 3D 情境時，才會直接進入 3D。'),
+            h('p',{className:'home-description'},'寫下此刻讓你卡住的事。預設先整理文字轉念，不強迫正向，也不替任何人讀心；只有你明確要求 3D 情境時，才會直接進入 3D。回覆以文字為主；陪伴圖片只在一般轉念結果中由你選擇打開。'),
             h('div',{className:'home-domain-grid',role:'group','aria-label':'工作、金錢、家庭、感情與健康的轉念範例'},...REFRAME_EXAMPLES.map(example=>h('button',{key:example.category,type:'button',className:'home-example',onClick:()=>applyReframeExample(example,setReflectionText,setReflection),'aria-label':`帶入${example.label}範例`},h('span',{className:'home-example-label'},example.label),h('span',{className:'home-example-copy'},example.text)))),
             h('div',{className:'home-flow','aria-label':'轉念流程'},h('span',null,'接住感受'),h('i',{'aria-hidden':true},'→'),h('span',null,'分清事實與推測'),h('i',{'aria-hidden':true},'→'),h('span',null,'想法與需要'),h('i',{'aria-hidden':true},'→'),h('span',null,'新角度'),h('i',{'aria-hidden':true},'→'),h('span',null,'自主小步驟')),
             h('div',{className:'home-method','aria-label':'轉念呈現邏輯'},h('strong',null,'五個生活領域： '),'事業、金錢、感情、家庭、健康（',h('a',{href:'https://sleepyinvest.com/heartacad/',target:'_blank',rel:'noopener noreferrer'},'參考頁'), '）；按文字線索整理，不明確時保留未知。',h('br'),h('strong',null,'轉念如何呈現： '),'先接住感受，再分清事實與推測、看見可能的想法與需要、提供兩個新角度，最後由你選擇是否採取一個小步驟。',h('br'),h('strong',null,'想直接進入 3D： '),'在描述中加上「請用 3D 情境呈現」；不指定就先留在文字轉念。'),
@@ -1037,7 +1044,7 @@
               h('button',{type:'submit',className:'home-submit',disabled:!reflectionText.trim()},'整理一個可選的新角度',h('span',{'aria-hidden':true},'↗')),
               h('p',{className:'home-privacy'},h('span',{className:'home-privacy-mark','aria-hidden':true},'✦'),h('span',null,'文字只在本頁處理，不會上傳或保存。自傷相關內容會先轉至支持與求助資訊。'))
             ),
-            reflection ? h(motion.section,{className:'home-reflection',key:reflection.concern,initial:{opacity:0,y:9},animate:{opacity:1,y:0},'aria-live':'polite','aria-label':'轉念整理結果'},
+            reflection && reflection.kind === 'reframe' ? h(motion.section,{className:'home-reflection',key:reflection.concern,initial:{opacity:0,y:9},animate:{opacity:1,y:0},'aria-live':'polite','aria-label':'轉念整理結果'},
               h('h2',{className:'home-reflection-heading'},`${reflection.categoryLabel} · 先接住感受`),
               h('div',{className:'home-reflection-grid'},
                 h('article',{className:'home-reflection-block'},h('strong',null,'此刻的感受'),h('p',null,reflection.feeling)),
@@ -1047,6 +1054,8 @@
                 h('article',{className:'home-reflection-block warm'},h('strong',null,'你可以自行選擇的一小步'),h('p',null,reflection.nextStep)),
                 h('article',{className:'home-reflection-block'},h('strong',null,'幾分鐘練習與支持'),h('p',null,h('b',null,'日常練習： '),reflection.practice,h('br'),h('b',null,'需要時： '),reflection.support))
               ),
+              h('button',{type:'button',className:'home-companion-toggle','aria-expanded':companionImageOpen,'aria-controls':'companion-image',onClick:()=>setCompanionImageOpen(open=>!open)},companionImageOpen?'收起陪伴小圖':'想看看一張安靜的陪伴小圖嗎？（可略過）'),
+              companionImageOpen ? h('figure',{className:'home-companion-figure',id:'companion-image'},h('img',{src:'./assets/quiet-companion.jpg',alt:'暮色裡，窗台上一盆小植物與一杯溫茶，窗外是柔和的藍綠色夜色。',loading:'lazy'}),h('figcaption',null,'只是一幅陪伴畫面；你不需要因為看了圖片，就要求自己立刻感覺好一點。')) : null,
               h('p',{className:'crisis-note'},'這些是整理思緒的提示，不是心理診斷，也不代表困境是你造成的；所有角度與行動都由你自行判斷。'),
               h('div',{className:'home-secondary-actions'},h('button',{type:'button',className:'story-entry-button',style:{width:'auto',marginTop:0},onClick:()=>{setReflectionText('');setReflection(null);}},'再整理一件事'),h('button',{type:'button',className:'home-result-action',onClick:openReflectionScene},'可選：帶著這段描述進入 3D 情境'))
             ) : null,

@@ -1,4 +1,4 @@
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -142,6 +142,24 @@ test('3D remains a visually secondary option after the text reframe result', () 
   assert.ok(actions.indexOf('再整理一件事') < actions.indexOf('可選：帶著這段描述進入 3D 情境'));
   assert.match(html, /\.home-result-action \{[^}]*border: 1px solid[^}]*background: rgba/);
   assert.doesNotMatch(html.match(/\.home-result-action \{[^}]*\}/)?.[0] || '', /linear-gradient/);
+});
+
+test('companion image is optional, follows the written reflection, and is absent from crisis support', () => {
+  const resultStart = moduleScript.indexOf("reflection && reflection.kind === 'reframe' ? h(motion.section");
+  const resultEnd = moduleScript.indexOf(") : null,\n            h('button',{type:'button',className:'story-entry-button'", resultStart);
+  assert.ok(resultStart >= 0 && resultEnd > resultStart);
+  const resultMarkup = moduleScript.slice(resultStart, resultEnd);
+  assert.ok(resultMarkup.indexOf('home-reflection-grid') < resultMarkup.indexOf('home-companion-toggle'));
+  assert.match(resultMarkup, /className:'home-companion-toggle'.*'aria-expanded':companionImageOpen/);
+  assert.match(resultMarkup, /companionImageOpen \? h\('figure'/);
+  assert.match(resultMarkup, /src:'\.\/assets\/quiet-companion\.jpg'/);
+  assert.match(resultMarkup, /loading:'lazy'/);
+  assert.match(resultMarkup, /不需要因為看了圖片，就要求自己立刻感覺好一點/);
+  assert.ok(existsSync(fileURLToPath(new URL('../assets/quiet-companion.jpg', import.meta.url))));
+  const crisisStart = moduleScript.indexOf('!hasStarted && crisisResponse ? h(motion.main');
+  const normalStart = moduleScript.indexOf('!hasStarted && !crisisResponse ? h(motion.main', crisisStart);
+  assert.ok(crisisStart >= 0 && normalStart > crisisStart);
+  assert.doesNotMatch(moduleScript.slice(crisisStart, normalStart), /home-companion|quiet-companion|companionImageOpen/);
 });
 
 test('three chapters remain available in the separate story-practice picker, with 3D and reflection behavior intact', () => {
