@@ -72,7 +72,14 @@
     .home-method a { color: #a8e3ef; text-decoration: underline; text-underline-offset: 2px; }
     .home-reflection { display: flex; flex-direction: column; gap: 10px; margin-top: 22px; padding: 18px; border: 1px solid rgba(145,225,242,.28); border-radius: 20px; background: linear-gradient(145deg, rgba(20,39,56,.78), rgba(17,24,39,.92)); box-shadow: 0 12px 46px rgba(74,184,214,.12), inset 0 1px 0 rgba(255,255,255,.055); scroll-margin-top: 18px; }
     .home-reflection-heading { margin: 0 0 2px; padding-bottom: 11px; border-bottom: 1px solid rgba(145,225,242,.16); color: #c3f2fb; font-size: 16px; font-weight: 750; }
-    .home-reflection-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
+    .home-reflection-grid { display: grid; grid-template-columns: 1fr; gap: 9px; }
+    .home-reflection-progress { display: flex; flex-direction: column; gap: 8px; color: #a9c4d0; font-size: 10px; line-height: 1.5; }
+    .home-reflection-progress-track { height: 4px; overflow: hidden; border-radius: 999px; background: rgba(190,221,255,.1); }
+    .home-reflection-progress-track span { display: block; height: 100%; border-radius: inherit; background: linear-gradient(90deg,#7ed8ec,#ffd09a); transition: width .28s ease; }
+    .home-reflection-step-wrap { scroll-margin-top: 24px; }
+    .home-step-next { min-height: 44px; border: 1px solid rgba(145,225,242,.25); border-radius: 13px; padding: 10px 14px; color: #c9f1f6; background: rgba(111,207,234,.075); font-size: 12px; font-weight: 650; cursor: pointer; transition: border-color .18s, background .18s, transform .18s; }
+    .home-step-next:hover { transform: translateY(-1px); border-color: rgba(145,225,242,.48); background: rgba(111,207,234,.12); }
+    .home-step-next:focus-visible { outline: 2px solid #a8e9f7; outline-offset: 3px; }
     .home-companion-toggle { align-self: flex-start; min-height: 40px; border: 1px solid rgba(190,221,255,.14); border-radius: 12px; padding: 9px 12px; color: #bbcad8; background: rgba(255,255,255,.025); font-size: 11px; cursor: pointer; }
     .home-companion-toggle:hover { border-color: rgba(142,222,239,.32); color: #d9eaf0; background: rgba(111,207,234,.045); }
     .home-companion-toggle:focus-visible { outline: 2px solid #a8e9f7; outline-offset: 3px; }
@@ -942,6 +949,7 @@
       const [reflectionText, setReflectionText] = useState('');
       const [reflection, setReflection] = useState(null);
       const [companionImageOpen, setCompanionImageOpen] = useState(false);
+      const [revealedReflectionSteps, setRevealedReflectionSteps] = useState(1);
       const controlsRef = useRef();
       const reflectionResultRef = useRef(null);
       const current = customLevel || chapters[chapterIndex];
@@ -962,6 +970,16 @@
         }, 80);
         return () => window.clearTimeout(scrollTimer);
       }, [reflection]);
+      useEffect(() => {
+        if (!reflection || reflection.kind !== 'reframe' || revealedReflectionSteps <= 1) return undefined;
+        const scrollTimer = window.setTimeout(() => {
+          const step = reflectionResultRef.current?.querySelector(`[data-reflection-step="${revealedReflectionSteps - 1}"]`);
+          if (!step) return;
+          const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+          step.scrollIntoView({ behavior: reducedMotion ? 'auto' : 'smooth', block: 'center' });
+        }, 120);
+        return () => window.clearTimeout(scrollTimer);
+      }, [reflection, revealedReflectionSteps]);
       const selectChapter = i => { setStoryPickerOpen(false); setStoryMode(true); setHasStarted(true); setCustomLevel(null); setChapterIndex(i); resetPuzzle(); if(soundOn) playTone(470,.08); };
       const discoverClue = index => { setCluesFound(found => found.includes(index) ? found : [...found,index]); if(soundOn) { playTone(560,.1,'triangle',.03); setTimeout(()=>playTone(720,.14,'sine',.025),80); } };
       const scan = () => { if (!scanned && cluesFound.length >= current.clues.length) { setScanned(true); if(soundOn) { playTone(330,.18,'triangle'); setTimeout(()=>playTone(440,.16,'triangle'),100); } } };
@@ -984,7 +1002,7 @@
           const sceneText = sceneDescriptionFromPrompt(value);
           setCustomText(sceneText); setCustomLevel(makeCustomLevel(sceneText)); setReflection(null); setCrisisAnswer(''); setCrisisResponse(false); setStoryMode(false); setHasStarted(true); setStoryPickerOpen(false); resetPuzzle(); if(soundOn) playTone(590,.11); return;
         }
-        setCompanionImageOpen(false); setReflection(makeReframe(value)); if(soundOn) playChime();
+        setCompanionImageOpen(false); setRevealedReflectionSteps(1); setReflection(makeReframe(value)); if(soundOn) playChime();
       };
       const openReflectionScene = () => {
         const value = reflectionText.trim();
@@ -1011,6 +1029,14 @@
       );
 
       const status = !hasStarted ? '等待描述情境 · 尚未生成 3D 場景' : stage === 3 ? '心靈共振完成' : aligned ? '情感調頻 · 選擇理解' : scanned ? '調整視角，找到共鳴' : `探索情境線索 · ${cluesFound.length}/${current.clues.length}`;
+      const reflectionSteps = reflection && reflection.kind === 'reframe' ? [
+        h('article',{className:'home-reflection-block'},h('strong',null,'此刻的感受'),h('p',null,reflection.feeling)),
+        h('article',{className:'home-reflection-block'},h('strong',null,'先分清可觀察的事實'),h('p',null,reflection.observable)),
+        h('article',{className:'home-reflection-block'},h('strong',null,'可能浮現的想法與需要'),h('p',null,h('b',null,'想法： '),reflection.thought,h('br'),h('b',null,'需要： '),reflection.need)),
+        h('article',{className:'home-reflection-block'},h('strong',null,'可考慮的兩個新角度'),...reflection.angles.map((angle,index)=>h('p',{key:index,style:{marginBottom:index===0?7:0}},`${index+1}. ${angle}`))),
+        h('article',{className:'home-reflection-block warm'},h('strong',null,'你可以自行選擇的一小步'),h('p',null,reflection.nextStep)),
+        h('article',{className:'home-reflection-block'},h('strong',null,'幾分鐘練習與支持'),h('p',null,h('b',null,'日常練習： '),reflection.practice,h('br'),h('b',null,'需要時： '),reflection.support))
+      ] : [];
       return h(React.Fragment, null,
         h('div', { className: `scene-wrap ${hasStarted ? 'active-scene' : 'waiting-backdrop'}`, style: hasStarted && current.roomKey === 'custom' && current.sceneProfile?.palette ? { background:`radial-gradient(ellipse at 50% 44%, ${current.sceneProfile.palette.wall} 0%, ${current.sceneProfile.palette.shadow} 72%, #090e1c 100%)` } : undefined },
           hasStarted ? h('div', { className: 'tiny-grid', style:{position:'absolute',inset:0,opacity:.35,pointerEvents:'none'} }) : null,
@@ -1057,18 +1083,15 @@
             ),
             reflection && reflection.kind === 'reframe' ? h(motion.section,{ref:reflectionResultRef,className:'home-reflection',key:reflection.concern,initial:{opacity:0,y:9},animate:{opacity:1,y:0},'aria-live':'polite','aria-label':'轉念整理結果'},
               h('h2',{className:'home-reflection-heading'},`${reflection.categoryLabel} · 先接住感受`),
-              h('div',{className:'home-reflection-grid'},
-                h('article',{className:'home-reflection-block'},h('strong',null,'此刻的感受'),h('p',null,reflection.feeling)),
-                h('article',{className:'home-reflection-block'},h('strong',null,'先分清可觀察的事實'),h('p',null,reflection.observable)),
-                h('article',{className:'home-reflection-block'},h('strong',null,'可能浮現的想法與需要'),h('p',null,h('b',null,'想法： '),reflection.thought,h('br'),h('b',null,'需要： '),reflection.need)),
-                h('article',{className:'home-reflection-block'},h('strong',null,'可考慮的兩個新角度'),...reflection.angles.map((angle,index)=>h('p',{key:index,style:{marginBottom:index===0?7:0}},`${index+1}. ${angle}`))),
-                h('article',{className:'home-reflection-block warm'},h('strong',null,'你可以自行選擇的一小步'),h('p',null,reflection.nextStep)),
-                h('article',{className:'home-reflection-block'},h('strong',null,'幾分鐘練習與支持'),h('p',null,h('b',null,'日常練習： '),reflection.practice,h('br'),h('b',null,'需要時： '),reflection.support))
-              ),
-              h('button',{type:'button',className:'home-companion-toggle','aria-expanded':companionImageOpen,'aria-controls':'companion-image',onClick:()=>setCompanionImageOpen(open=>!open)},companionImageOpen?'收起陪伴小圖':'想看看一張安靜的陪伴小圖嗎？（可略過）'),
-              companionImageOpen ? h('figure',{className:'home-companion-figure',id:'companion-image'},h('img',{src:'./assets/quiet-companion.jpg',alt:'暮色裡，窗台上一盆小植物與一杯溫茶，窗外是柔和的藍綠色夜色。',loading:'lazy'}),h('figcaption',null,'只是一幅陪伴畫面；你不需要因為看了圖片，就要求自己立刻感覺好一點。')) : null,
-              h('p',{className:'crisis-note'},'這些是整理思緒的提示，不是心理診斷，也不代表困境是你造成的；所有角度與行動都由你自行判斷。'),
-              h('div',{className:'home-secondary-actions'},h('button',{type:'button',className:'story-entry-button',style:{width:'auto',marginTop:0},onClick:()=>{setReflectionText('');setReflection(null);}},'再整理一件事'),h('button',{type:'button',className:'home-result-action',onClick:openReflectionScene},'可選：帶著這段描述進入 3D 情境'))
+              h('div',{className:'home-reflection-progress',role:'status','aria-live':'polite'},h('span',null,`第 ${revealedReflectionSteps} / ${reflectionSteps.length} 步 · ${['先接住感受','分清事實','看見想法與需要','試著換個角度','選擇一小步','練習與支持'][revealedReflectionSteps-1]}`),h('div',{className:'home-reflection-progress-track','aria-hidden':true},h('span',{style:{width:`${revealedReflectionSteps / reflectionSteps.length * 100}%`}}))),
+              h('div',{className:'home-reflection-grid'},...reflectionSteps.slice(0,revealedReflectionSteps).map((step,index)=>h(motion.div,{key:index,className:'home-reflection-step-wrap','data-reflection-step':index,initial:{opacity:0,y:9},animate:{opacity:1,y:0},transition:{duration:.28}},step))),
+              revealedReflectionSteps < reflectionSteps.length ? h('button',{type:'button',className:'home-step-next',onClick:()=>setRevealedReflectionSteps(count=>Math.min(reflectionSteps.length,count+1))},`繼續看第 ${revealedReflectionSteps+1} 步　↓`) : null,
+              revealedReflectionSteps === reflectionSteps.length ? h(React.Fragment,null,
+                h('button',{type:'button',className:'home-companion-toggle','aria-expanded':companionImageOpen,'aria-controls':'companion-image',onClick:()=>setCompanionImageOpen(open=>!open)},companionImageOpen?'收起陪伴小圖':'想看看一張安靜的陪伴小圖嗎？（可略過）'),
+                companionImageOpen ? h('figure',{className:'home-companion-figure',id:'companion-image'},h('img',{src:'./assets/quiet-companion.jpg',alt:'暮色裡，窗台上一盆小植物與一杯溫茶，窗外是柔和的藍綠色夜色。',loading:'lazy'}),h('figcaption',null,'只是一幅陪伴畫面；你不需要因為看了圖片，就要求自己立刻感覺好一點。')) : null,
+                h('p',{className:'crisis-note'},'這些是整理思緒的提示，不是心理診斷，也不代表困境是你造成的；所有角度與行動都由你自行判斷。'),
+                h('div',{className:'home-secondary-actions'},h('button',{type:'button',className:'story-entry-button',style:{width:'auto',marginTop:0},onClick:()=>{setReflectionText('');setReflection(null);}},'再整理一件事'),h('button',{type:'button',className:'home-result-action',onClick:openReflectionScene},'可選：帶著這段描述進入 3D 情境'))
+              ) : null
             ) : null,
             h('button',{type:'button',className:'story-entry-button',onClick:()=>setStoryPickerOpen(true)},'劇情練習｜另外探索三段完整故事　↗')
           )

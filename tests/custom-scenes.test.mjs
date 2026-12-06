@@ -345,3 +345,23 @@ test('generated text reflection scrolls into view and has a clear visual contain
   assert.match(html, /\.home-reflection \{[^}]*border: 1px solid rgba\(145,225,242,\.28\)[^}]*scroll-margin-top: 18px/);
   assert.match(moduleScript, /prefers-reduced-motion: reduce/);
 });
+
+test('reframe results progressively reveal six cards in a single column and scroll each new step into view', () => {
+  assert.match(moduleScript, /const \[revealedReflectionSteps, setRevealedReflectionSteps\] = useState\(1\)/);
+  assert.match(html, /\.home-reflection-grid \{ display: grid; grid-template-columns: 1fr; gap: 9px; \}/);
+  const stepsStart = moduleScript.indexOf("const reflectionSteps = reflection && reflection.kind === 'reframe' ? [");
+  const stepsEnd = moduleScript.indexOf('return h(React.Fragment, null,', stepsStart);
+  assert.ok(stepsStart >= 0 && stepsEnd > stepsStart);
+  const steps = moduleScript.slice(stepsStart, stepsEnd);
+  assert.equal((steps.match(/h\('article',\{className:'home-reflection-block/g) || []).length, 6);
+  const resultStart = moduleScript.indexOf("reflection && reflection.kind === 'reframe' ? h(motion.section");
+  const resultEnd = moduleScript.indexOf(") : null,\n            h('button',{type:'button',className:'story-entry-button'", resultStart);
+  assert.ok(resultStart >= 0 && resultEnd > resultStart);
+  const resultMarkup = moduleScript.slice(resultStart, resultEnd);
+  assert.match(resultMarkup, /reflectionSteps\.slice\(0,revealedReflectionSteps\)/);
+  assert.match(resultMarkup, /revealedReflectionSteps < reflectionSteps\.length \? h\('button'/);
+  assert.match(resultMarkup, /revealedReflectionSteps === reflectionSteps\.length \? h\(React\.Fragment/);
+  assert.match(resultMarkup, /setRevealedReflectionSteps\(count=>Math\.min\(reflectionSteps\.length,count\+1\)\)/);
+  assert.match(moduleScript, /step\.scrollIntoView\(\{ behavior: reducedMotion \? 'auto' : 'smooth', block: 'center' \}\)/);
+  assert.match(resultMarkup, /role:'status','aria-live':'polite'/);
+});
