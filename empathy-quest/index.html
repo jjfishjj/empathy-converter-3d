@@ -51,7 +51,7 @@
           <div class="orbit-hint"><i></i>拖曳看看，或點一座島</div>
           <div class="world-floor">每個人都可能有故事；推測只是起點，不是事實。</div>
         </div>
-        <p class="fallback-note" id="fallback-note" role="status">3D 地圖目前無法載入，但下方四段文字情境仍可正常遊玩。請直接選擇情境。</p>
+        <p class="fallback-note" id="fallback-note" role="status">3D 地圖目前無法載入，但下方四段情境與兩種玩法仍可正常遊玩。請直接選擇情境。</p>
         <div class="location-list" id="location-list" role="group" aria-label="選擇練習情境"></div>
       </section>
       <aside class="story-card" aria-label="情境與遊戲步驟">
@@ -105,13 +105,67 @@
         ]
       }
     ];
+    // Each possibility stays tentative; the player can also choose not to guess.
+    const mirrorDecks = {
+      work: {
+        perspectives:[
+          {title:'也許正在趕進度',detail:'對方可能在意時程，但你還不知道這是不是主要原因。',question:'目前最重要的期限或成果標準是什麼？'},
+          {title:'也許只想談內容',detail:'對方可能想指出要修改的地方，卻沒有留意公開打斷的影響。',question:'你希望我先調整哪兩個部分？'},
+          {title:'也許對完成標準不同',detail:'你們可能對「重做」的目標或範圍理解不一樣。',question:'我們可以一起確認這次修改要達到什麼嗎？'}
+        ],
+        boundaries:[
+          {title:'先整理，再回來談',desc:'替自己留一點緩衝，再釐清方向。',line:'我想先整理一下剛才的意見，稍後再和你確認修改方向。'},
+          {title:'請給具體且尊重的回饋',desc:'聚焦工作內容，也清楚說明溝通方式對你的影響。',line:'我願意修正；請指出具體要調整的地方，也請讓我把想法說完。'},
+          {title:'把回饋改成私下討論',desc:'你可以願意合作，同時選擇較安心的溝通場景。',line:'我會處理修改；之後能否私下給我回饋，讓我更專心討論內容？'}
+        ]
+      },
+      silence: {
+        perspectives:[
+          {title:'也許正忙著處理別的事',detail:'暫時沒回覆可能和對方此刻的安排有關，原因仍未確認。',question:'你現在方便聊這件事嗎？如果不方便，何時比較合適？'},
+          {title:'也許需要時間想一想',detail:'有些人面對重要訊息會想先整理思緒，但你不必無限期等待。',question:'你需要一些時間嗎？我們可以約個時間再談嗎？'},
+          {title:'也許還沒想好怎麼回',detail:'沉默不會自動說明在乎或不在乎；直接詢問能少一些猜測。',question:'這件事對我很重要，你願意告訴我何時能回覆嗎？'}
+        ],
+        boundaries:[
+          {title:'先把注意力帶回自己',desc:'暫時離開反覆查看訊息的循環，照顧眼前的需要。',line:'我先去做一件照顧自己的事，晚一點再回來看訊息。'},
+          {title:'說明重要性並詢問時間',desc:'不要求立刻回覆，也不把等待變成沒有期限。',line:'這件事對我很重要；你大概什麼時候方便聊十分鐘？'},
+          {title:'設定自己的等待界線',desc:'若持續沒有回音，你可以決定下一步，而不是一直等。',line:'如果今天還不方便談，我會先按自己的需要安排，之後再確認是否能聊。'}
+        ]
+      },
+      family: {
+        perspectives:[
+          {title:'也許擔心你承受風險',detail:'提醒可能來自對未知的擔憂，但不代表家人要替你做決定。',question:'你最擔心這個選擇的哪一部分？'},
+          {title:'也許習慣用安排表達關心',detail:'這可能是熟悉的相處方式；你仍能說明它讓你有什麼感受。',question:'你願意先聽我說說，我希望怎麼做嗎？'},
+          {title:'也許想幫忙，卻不確定你要什麼',detail:'對方可能有善意，也可能沒察覺你需要的是信任與空間。',question:'你想提供建議，還是希望我先告訴你我的打算？'}
+        ],
+        boundaries:[
+          {title:'聽見擔心，但保留決定權',desc:'理解對方的在意，不代表要把選擇交出去。',line:'我願意聽你的擔心，也會自己評估並承擔最後的決定。'},
+          {title:'說清楚什麼樣的幫忙有用',desc:'把抽象的關心轉成你願意接受的支持方式。',line:'謝謝你關心；比起替我安排，我更需要你先問我是否想聽建議。'},
+          {title:'暫停越界的對話',desc:'若對話讓你不舒服，可以先停下來，稍後再談。',line:'我現在不想繼續討論這個決定，等我們都準備好再談。'}
+        ]
+      },
+      money: {
+        perspectives:[
+          {title:'也許在追求穩定或安全感',detail:'加班可能和對未來的盤算有關，但你們仍可以一起討論代價。',question:'最近最讓你掛心的目標或壓力是什麼？'},
+          {title:'也許還沒注意到你有多想念陪伴',detail:'對方可能專注在工作，未必知道你對相處時間的感受。',question:'我們最近的相處，你感覺如何？我想和你交換想法。'},
+          {title:'也許目前的工作量暫時難以調整',detail:'有些安排可能不是立刻能改，但可以一起找一個小小的連結。',question:'在這段忙碌期間，我們能先保留哪一小段相處時間？'}
+        ],
+        boundaries:[
+          {title:'提出一段具體的陪伴時間',desc:'不用一次解決所有忙碌，先找一個可實行的小約定。',line:'我們能不能每週留一個晚上一起吃飯？'},
+          {title:'約定忙碌時也能保持聯繫',desc:'如果計畫臨時改變，先說一聲能讓彼此比較安心。',line:'如果臨時要加班，可以先跟我說一聲嗎？我也會說明自己的安排。'},
+          {title:'說明你能等待到什麼時候',desc:'理解對方忙碌，也讓自己的需要和時間表被看見。',line:'我願意陪你度過這段忙碌，但想在這週找時間一起討論怎麼安排未來的相處。'}
+        ]
+      }
+    };
     const STORAGE_KEY = 'empathy-quest-progress-v1';
     const SESSION_KEY = 'empathy-quest-session-v1';
     const loadProgress = () => { try { const value = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]'); return Array.isArray(value) ? value.filter(id => chapters.some(ch => ch.id === id)) : []; } catch { return []; } };
     let completed = loadProgress();
     let selectedId = (()=>{try{const value=JSON.parse(localStorage.getItem(SESSION_KEY)||'{}');return chapters.some(ch=>ch.id===value.selectedId)?value.selectedId:null;}catch{return null;}})();
     let gameState = 'welcome';
+    let gameMode = 'classic';
     let chosenOption = null;
+    let chosenPerspective = null;
+    let chosenBoundary = null;
     let focusIsland=()=>{}, clearFocusIsland=()=>{};
     let toastTimer;
     const story = document.querySelector('#story-content');
@@ -143,15 +197,47 @@
     function focusStory(selector){const target=story.querySelector(selector);if(!target)return;target.setAttribute('tabindex','-1');if(window.matchMedia('(max-width: 700px)').matches)storyCard.scrollIntoView({behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});target.focus({preventScroll:true});}
     function saveSession(){try{if(selectedId)localStorage.setItem(SESSION_KEY,JSON.stringify({selectedId}));else localStorage.removeItem(SESSION_KEY);}catch{}}
     function selectChapter(id){
-      selectedId=id; gameState='intro'; chosenOption=null; setActiveLocation();
+      selectedId=id; gameState='intro'; gameMode='classic'; chosenOption=null; chosenPerspective=null; chosenBoundary=null; setActiveLocation();
       saveSession(); const selected=sceneById(id); focusIsland(id);
       indicator.textContent=`ISLAND · ${selected.short}`;
-      story.innerHTML=`<div class="welcome-mark" aria-hidden="true">${selected.icon}</div><p class="prompt-label">情境 1 / 3　先讀故事</p><h2>${safe(selected.title)}</h2><p class="story-lead">${safe(selected.scene)}</p><div class="tip-box"><strong>此刻可能的感受：</strong>${safe(selected.feeling)}<br><strong>可能在意的需要：</strong>${safe(selected.need)}</div><div class="story-tags"><span class="story-tag">${safe(selected.tag)}</span><span class="story-tag">沒有唯一正解</span></div><div class="cta-row"><button class="primary-button" id="begin-scene" type="button">下一步：選擇回應　→</button></div><p class="mini-footer">這是虛構練習。先不急著解釋對方，也別忽略自己受影響的地方。</p>`;
-      document.querySelector('#begin-scene').addEventListener('click',()=>{gameState='prompt';renderStory();});
+      story.innerHTML=`<div class="welcome-mark" aria-hidden="true">${selected.icon}</div><p class="prompt-label">情境 1 / 3　先讀故事</p><h2>${safe(selected.title)}</h2><p class="story-lead">${safe(selected.scene)}</p><div class="tip-box"><strong>此刻可能的感受：</strong>${safe(selected.feeling)}<br><strong>可能在意的需要：</strong>${safe(selected.need)}</div><div class="story-tags"><span class="story-tag">${safe(selected.tag)}</span><span class="story-tag">沒有唯一正解</span></div><p class="mini-footer">選一種走法：經典探索，直接挑選回應；或玩「換位接力」，把可能的視角化成好奇提問，再選一條照顧自己界線的路。</p><div class="cta-row"><button class="primary-button" id="begin-classic" type="button">開始經典探索　→</button><button class="secondary-button" id="begin-mirror" type="button">換位接力 ✦</button></div><p class="mini-footer">這是虛構練習。猜想只是起點，不是事實；理解別人不等於必須接受任何互動。</p>`;
+      document.querySelector('#begin-classic').addEventListener('click',()=>{gameMode='classic';gameState='prompt';renderStory();});
+      document.querySelector('#begin-mirror').addEventListener('click',()=>{gameMode='mirror';gameState='mirror-perspective';renderStory();});
       focusStory('h2');
+    }
+    function renderMirrorStory(selected){
+      const deck=mirrorDecks[selected.id];
+      if(gameState==='mirror-perspective'){
+        indicator.textContent='MIRROR · 留白想像';
+        story.innerHTML=`<p class="prompt-label">換位接力 · 第 2 步　留白想像</p><h2 class="prompt-title" tabindex="-1">哪些可能，值得先問而不是先認定？</h2><p class="scene-text">${safe(selected.scene)}</p><div class="choice-list" role="group" aria-label="選擇一個待確認的可能">${deck.perspectives.map((item,index)=>`<button class="choice-button" type="button" data-perspective="${index}"><span class="choice-number" aria-hidden="true">${index+1}</span><span><strong>${safe(item.title)}</strong><small>${safe(item.detail)}<br>可以問：「${safe(item.question)}」</small></span></button>`).join('')}</div><p class="mini-footer">這些都只是可能，不是對任何人的判斷。你也可以選擇先不猜。</p><div class="cta-row"><button class="secondary-button" id="skip-perspective" type="button">我還不知道，先照顧自己的需要　→</button></div>`;
+        story.querySelectorAll('[data-perspective]').forEach(button=>button.addEventListener('click',()=>{chosenPerspective=Number(button.dataset.perspective);gameState='mirror-boundary';renderStory();}));
+        document.querySelector('#skip-perspective').addEventListener('click',()=>{chosenPerspective=null;gameState='mirror-boundary';renderStory();});
+        focusStory('.prompt-title');
+        return;
+      }
+      if(gameState==='mirror-boundary'){
+        const perspective=chosenPerspective===null?null:deck.perspectives[chosenPerspective];
+        const question=perspective?.question||'你願意說說剛才最在意的是什麼嗎？';
+        indicator.textContent='BOUNDARY · 回到自己的需要';
+        story.innerHTML=`<p class="prompt-label">換位接力 · 第 3 步　回到自己</p><h2 class="prompt-title" tabindex="-1">無論原因是什麼，你希望怎麼照顧自己？</h2><div class="tip-box"><strong>${perspective?'一個仍待確認的可能':'保留未知也可以'}</strong><br>${perspective?safe(perspective.detail):'目前不知道對方的原因，也不必靠猜測才有資格照顧自己。'}<br><strong>若你願意，可以問：</strong>${safe(question)}</div><div class="choice-list" role="group" aria-label="選擇一種照顧自己界線的方式">${deck.boundaries.map((item,index)=>`<button class="choice-button" type="button" data-boundary="${index}"><span class="choice-number" aria-hidden="true">${index+1}</span><span><strong>${safe(item.title)}</strong><small>${safe(item.desc)}</small></span></button>`).join('')}</div><p class="mini-footer">你可以理解一種可能，也可以不同意、暫停、離開，或尋求可信任的支持。</p>`;
+        story.querySelectorAll('[data-boundary]').forEach(button=>button.addEventListener('click',()=>{chosenBoundary=Number(button.dataset.boundary);gameState='mirror-result';renderStory();}));
+        focusStory('.prompt-title');
+        return;
+      }
+      if(gameState==='mirror-result'){
+        const perspective=chosenPerspective===null?null:deck.perspectives[chosenPerspective];
+        const boundary=deck.boundaries[chosenBoundary];
+        const question=perspective?.question||'你願意說說剛才最在意的是什麼嗎？';
+        indicator.textContent='REFLECT · 換位接力';
+        story.innerHTML=`<p class="prompt-label">換位接力完成 · 一個可能、一個提問、一條界線</p><h2 class="prompt-title" tabindex="-1">你留住了好奇，也沒有把自己放到最後。</h2><div class="feedback-box"><p class="feedback-title">你暫時留意的視角</p><p class="feedback-copy">${perspective?safe(perspective.title)+'：'+safe(perspective.detail):'我還不知道對方的原因，先保留未知。'}</p></div><p class="script-box"><small>可以試著問</small>${safe(question)}</p><p class="script-box"><small>為自己留的界線</small>${safe(boundary.line)}</p><div class="tip-box"><strong>帶走這個提醒</strong><br>對他人保持好奇，不代表要猜中或替對方解釋；你仍可以選擇自己的步調與安全。</div><div class="cta-row"><button class="primary-button" id="complete-mirror" type="button">完成接力，收下心光　✦</button><button class="secondary-button" id="change-perspective" type="button">換個可能</button></div>`;
+        document.querySelector('#complete-mirror').addEventListener('click',completeChapter);
+        document.querySelector('#change-perspective').addEventListener('click',()=>{chosenPerspective=null;chosenBoundary=null;gameState='mirror-perspective';renderStory();});
+        focusStory('.prompt-title');
+      }
     }
     function renderStory(){
       const selected=sceneById(selectedId); if(!selected)return;
+      if(gameMode==='mirror'){renderMirrorStory(selected);return;}
       if(gameState==='prompt'){
         indicator.textContent='NOTICE · WONDER · CHOOSE';
         story.innerHTML=`<p class="prompt-label">第 2 步　選一種可能的回應</p><h2 class="prompt-title" tabindex="-1">此刻，你想怎麼靠近這段情境？</h2><p class="scene-text">${safe(selected.scene)}</p><div class="choice-list" role="group" aria-label="選擇一種回應">${selected.choices.map((option,index)=>`<button class="choice-button" type="button" data-choice="${index}"><span class="choice-number" aria-hidden="true">${index+1}</span><span><strong>${safe(option.title)}</strong><small>${safe(option.desc)}</small></span></button>`).join('')}</div><p class="mini-footer">沒有要考滿分的答案。選一種你現在願意嘗試的方式，看看它帶來什麼提醒。</p>`;
@@ -170,10 +256,11 @@
     function completeChapter(){
       if(!completed.includes(selectedId)){completed=[...completed,selectedId];updateProgress();notify('心光已收好，謝謝你願意多看一個角度。');} else notify('這座島的心光已在你的旅程裡。');
       gameState='complete'; const selected=sceneById(selectedId); const next=chapters.find(item=>!completed.includes(item.id));
-      indicator.textContent='REFLECT · 收下你的發現';
-      story.innerHTML=`<div class="welcome-mark" aria-hidden="true">✦</div><p class="prompt-label">情境完成 · 已收集 ${completed.length} / ${chapters.length} 顆心光</p><h2 tabindex="-1">你為這段情境，留了一點空間。</h2><p class="story-lead">你在「${safe(selected.short)}」練習了先看見感受，再選擇如何回應。這不是要你立刻原諒誰，而是讓選擇回到自己手上。</p><div class="tip-box"><strong>留給自己的小問題：</strong><br>如果這是真實生活，你最需要先照顧的是什麼？你希望對方怎麼對待你？</div><div class="cta-row">${next?`<button class="primary-button" id="next-scene" type="button">下一步：前往「${safe(next.short)}」　→</button>`:''}<button class="secondary-button" id="replay-scene" type="button">再試另一種</button></div><p class="mini-footer">${completed.length===chapters.length?'四道心光都已收集。你也可以回到任何一座島，再練習另一種回應。':'旅程沒有時限；你可以稍後再回來探索其他情境。'}</p>`;
+      const reflection=gameMode==='mirror'?'你先保留一種可能，把猜想變成提問，再選擇一條照顧自己界線的路。這不是要你替任何人找理由，而是讓選擇回到自己手上。':'你在「'+safe(selected.short)+'」練習了先看見感受，再選擇如何回應。這不是要你立刻原諒誰，而是讓選擇回到自己手上。';
+      indicator.textContent=gameMode==='mirror'?'REFLECT · 換位接力完成':'REFLECT · 收下你的發現';
+      story.innerHTML=`<div class="welcome-mark" aria-hidden="true">✦</div><p class="prompt-label">情境完成 · 已收集 ${completed.length} / ${chapters.length} 顆心光</p><h2 tabindex="-1">你為這段情境，留了一點空間。</h2><p class="story-lead">${reflection}</p><div class="tip-box"><strong>留給自己的小問題：</strong><br>如果這是真實生活，你最需要先照顧的是什麼？你希望對方怎麼對待你？</div><div class="cta-row">${next?`<button class="primary-button" id="next-scene" type="button">下一步：前往「${safe(next.short)}」　→</button>`:''}<button class="secondary-button" id="replay-scene" type="button">${gameMode==='mirror'?'再跑一次換位接力':'再試另一種'}</button></div><p class="mini-footer">${completed.length===chapters.length?'四道心光都已收集。你也可以回到任何一座島，再練習另一種回應。':'旅程沒有時限；你可以稍後再回來探索其他情境。'}</p>`;
       const nextButton=document.querySelector('#next-scene'); if(nextButton) nextButton.addEventListener('click',()=>selectChapter(next.id));
-      document.querySelector('#replay-scene').addEventListener('click',()=>{gameState='prompt';renderStory();});
+      document.querySelector('#replay-scene').addEventListener('click',()=>{if(gameMode==='mirror'){chosenPerspective=null;chosenBoundary=null;gameState='mirror-perspective';}else gameState='prompt';renderStory();});
       focusStory('h2');
     }
     function renderWelcome(){
