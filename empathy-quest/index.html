@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#e7f2ef">
+  <meta name="description" content="在情緒群島裡探索日常關係情境，練習理解他人，也照顧自己的感受與界線。">
+  <title>情緒群島｜同理心冒險</title>
+  <style>
+    :root{--ink:#253d43;--muted:#71888a;--mint:#dcebe4;--mint-deep:#7fa995;--sky:#dcebf0;--sand:#f7f1e5;--coral:#d68167;--gold:#d7a75f;--line:rgba(69,98,94,.14);--shadow:0 22px 60px rgba(42,72,70,.12);font-family:Inter,"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;color:var(--ink);background:#e8f1ed}
+    *{box-sizing:border-box}body{margin:0;min-width:320px;min-height:100vh;background:radial-gradient(ellipse at 13% 0%,#f5f5eb 0,transparent 35%),linear-gradient(150deg,#e4f0ef,#ecf0e8 55%,#f4eadb);}
+    button,a{font:inherit}button{cursor:pointer}button:focus-visible,a:focus-visible{outline:3px solid #d88669;outline-offset:3px}
+    .shell{max-width:1320px;margin:auto;padding:24px 30px 36px}.topbar{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:24px}.brand{display:flex;align-items:center;gap:11px;color:inherit;text-decoration:none}.brand-mark{display:grid;place-items:center;width:43px;height:43px;border-radius:15px;background:linear-gradient(145deg,#93b7a5,#e19b7c);color:#fff;font-size:22px;box-shadow:inset 2px 2px 5px #ffffffa6,0 7px 17px #718e7b40}.brand-name{font-size:15px;font-weight:850;letter-spacing:.03em}.brand-sub{font-size:9px;color:#8ba09a;letter-spacing:.18em;margin-top:3px;font-weight:750}.top-actions{display:flex;align-items:center;gap:9px}.quiet-link,.reset-button{border:1px solid var(--line);color:#6c8582;background:#ffffffa6;border-radius:999px;padding:9px 13px;text-decoration:none;font-size:11px;font-weight:700;transition:transform .2s,background .2s}.quiet-link:hover,.reset-button:hover{transform:translateY(-1px);background:#fff}.hero{display:flex;justify-content:space-between;align-items:flex-end;gap:22px;margin:0 3px 18px}.hero-copy{max-width:690px}.eyebrow{font-size:10px;letter-spacing:.15em;color:#a37758;font-weight:850;text-transform:uppercase;margin-bottom:8px}.hero h1{margin:0;font-size:clamp(29px,4.1vw,46px);letter-spacing:-.055em;line-height:1.13;color:#29444a}.hero h1 span{color:#d17f66}.hero p{margin:9px 0 0;color:#748986;font-size:13px;line-height:1.7;max-width:600px}.progress-box{display:flex;align-items:center;gap:11px;padding:10px 13px;border-radius:17px;background:#ffffff99;border:1px solid #ffffffbd;box-shadow:0 7px 24px #728d8120;white-space:nowrap}.progress-orb{width:34px;height:34px;display:grid;place-items:center;background:#f5e8cf;color:#ae8247;border-radius:50%;font-size:18px}.progress-copy strong{display:block;font-size:12px}.progress-copy small{display:block;color:#8c9e96;font-size:9px;margin-top:3px}.progress-track{width:65px;height:5px;border-radius:9px;background:#e6e9df;margin-top:6px;overflow:hidden}.progress-fill{height:100%;width:0;background:linear-gradient(90deg,#88ae98,#dfaa6c);border-radius:9px;transition:width .4s}
+    .game-layout{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(310px,.8fr);gap:17px;align-items:stretch}.world-column{min-width:0}.world-card{position:relative;overflow:hidden;border-radius:27px;background:linear-gradient(145deg,#d2e6ea,#d8e8df 52%,#f4ead8);border:1px solid #ffffffc9;box-shadow:var(--shadow);min-height:450px}.world-card:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,#ffffff27,transparent 24%,transparent 73%,#eaf0e44d)}#world{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:pan-y;outline:none}.world-caption{position:absolute;top:20px;left:22px;z-index:2;pointer-events:none}.world-kicker{font-size:9px;letter-spacing:.15em;color:#607d78;font-weight:850}.world-caption h2{font-size:21px;margin:5px 0 3px;letter-spacing:-.035em}.world-caption p{max-width:260px;color:#66807c;margin:0;font-size:11px;line-height:1.6}.orbit-hint{position:absolute;right:18px;top:18px;z-index:2;display:flex;align-items:center;gap:7px;padding:8px 10px;border:1px solid #ffffffac;border-radius:999px;background:#f7fbf5c7;color:#69817b;font-size:9px;font-weight:700;pointer-events:none}.orbit-hint i{width:6px;height:6px;border-radius:50%;background:#df9c69;box-shadow:0 0 0 4px #df9c6920}.world-floor{position:absolute;bottom:14px;left:18px;color:#6c8580;font-size:9px;letter-spacing:.04em;z-index:2;pointer-events:none}.location-list{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:10px}.location-button{min-width:0;text-align:left;border:1px solid #ffffffc9;border-radius:15px;padding:10px 11px;background:#ffffff8e;color:#526e6d;box-shadow:0 5px 18px #647e7420;transition:transform .18s,border-color .18s,background .18s}.location-button:hover{transform:translateY(-2px);background:#ffffffd9}.location-button[aria-pressed="true"]{background:#fff;border-color:#d99a7e;box-shadow:0 0 0 2px #d99a7e20,0 8px 20px #647e7427}.location-icon{font-size:16px;display:block;margin-bottom:5px}.location-title{font-size:10px;font-weight:850;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.location-sub{font-size:8px;color:#91a09b;display:block;margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .story-card{min-height:505px;border-radius:27px;padding:22px 21px 19px;background:linear-gradient(150deg,#fffdf8f2,#f5f2e9f2);border:1px solid #fff;box-shadow:var(--shadow);display:flex;flex-direction:column;position:relative;overflow:hidden}.story-card:before{content:"";position:absolute;width:190px;height:190px;right:-96px;top:-110px;border-radius:50%;background:radial-gradient(circle,#f1d9bd8c,transparent 72%);pointer-events:none}.story-top{position:relative;display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:17px}.step-indicator{font-size:9px;letter-spacing:.12em;color:#a98767;font-weight:850}.chapter-count{font-size:9px;color:#82938c;border:1px solid #e9e7dc;border-radius:999px;padding:6px 8px;background:#ffffff9c}.story-content{position:relative;flex:1}.welcome-mark{width:54px;height:54px;border-radius:19px;display:grid;place-items:center;font-size:25px;background:linear-gradient(145deg,#e3efe8,#f7e4d6);box-shadow:inset 2px 2px 5px #fff,0 7px 17px #84958a20;margin-bottom:16px}.story-card h2{font-size:22px;line-height:1.25;letter-spacing:-.04em;margin:0 0 9px}.story-lead{color:#72827c;font-size:12px;line-height:1.8;margin:0 0 15px}.tip-box{padding:12px 13px;border-radius:15px;background:#edf3eb;border:1px solid #e0e9dc;color:#637973;font-size:10px;line-height:1.75}.tip-box strong{color:#587265}.story-tags{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0 0}.story-tag{font-size:9px;color:#a2755e;background:#f8ebe1;border:1px solid #f1dfd1;padding:5px 8px;border-radius:999px}.cta-row{display:flex;gap:8px;margin-top:18px}.primary-button,.secondary-button{border:0;border-radius:14px;padding:12px 15px;font-size:11px;font-weight:850;transition:transform .17s,filter .17s}.primary-button{color:#fff;background:linear-gradient(135deg,#6f9b86,#82a98e);box-shadow:0 8px 18px #71998535;flex:1}.primary-button:hover{transform:translateY(-2px);filter:saturate(1.1)}.secondary-button{color:#71847d;background:#eff1e9;border:1px solid #e4e7dd}.secondary-button:hover{background:#e9eee6}.safety-note{font-size:9px;line-height:1.65;color:#99a19a;padding-top:13px;margin-top:15px;border-top:1px solid #eeece4}.prompt-label{font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:#ac8a68;font-weight:850;margin:0 0 8px}.prompt-title{font-size:19px!important;margin-bottom:8px!important}.scene-text{font-size:11px;line-height:1.8;color:#74817a;padding:12px 13px;background:#f3f3eb;border-radius:15px;margin:0 0 14px}.choice-list{display:grid;gap:8px}.choice-button{width:100%;text-align:left;display:grid;grid-template-columns:28px 1fr;gap:9px;align-items:start;padding:10px 11px;border-radius:14px;border:1px solid #e7e7dc;background:#ffffffb8;color:#526c65;transition:transform .16s,border .16s,background .16s}.choice-button:hover{transform:translateX(2px);border-color:#d5aa87;background:#fff}.choice-number{width:25px;height:25px;border-radius:9px;background:#f5ebdc;display:grid;place-items:center;color:#af8056;font-size:11px;font-weight:850}.choice-button strong{display:block;font-size:10px;line-height:1.45}.choice-button small{display:block;color:#8a9991;font-size:9px;line-height:1.55;margin-top:4px}.feedback-box{border-radius:16px;padding:14px;background:linear-gradient(135deg,#edf4ed,#f8f0e3);border:1px solid #e6eadc;margin:10px 0}.feedback-title{font-size:10px;font-weight:850;color:#5d7768;margin:0 0 6px}.feedback-copy{font-size:11px;line-height:1.75;color:#66766d;margin:0}.script-box{border-left:3px solid #d69a72;padding:5px 0 5px 11px;margin:12px 0;color:#806e5d;font-size:11px;line-height:1.75}.script-box small{display:block;font-size:8px;color:#a58d71;font-weight:850;letter-spacing:.09em;margin-bottom:3px}.choice-kind{font-size:8px;font-weight:850;color:#a77858;letter-spacing:.08em;margin-bottom:4px}.story-bottom{position:relative;margin-top:auto}.mini-footer{font-size:8px;line-height:1.6;color:#a2a59b;margin-top:13px}.toast{position:fixed;z-index:10;bottom:22px;left:50%;transform:translate(-50%,12px);opacity:0;pointer-events:none;background:#304d4a;color:white;border-radius:999px;padding:10px 14px;font-size:10px;box-shadow:0 8px 24px #213e3c45;transition:opacity .2s,transform .2s}.toast.show{opacity:1;transform:translate(-50%,0)}
+    @media(max-width:900px){.shell{padding:18px 18px 28px}.game-layout{grid-template-columns:minmax(0,1fr) minmax(290px,.83fr);gap:12px}.story-card{padding:19px 17px}.world-card{min-height:420px}.location-list{grid-template-columns:repeat(2,minmax(0,1fr))}.location-button{padding:9px 10px}}
+    @media(max-width:700px){.shell{padding:14px 12px 25px}.topbar{margin-bottom:18px}.brand-mark{width:38px;height:38px}.quiet-link,.reset-button{font-size:9px;padding:8px 10px}.hero{display:block;margin-bottom:14px}.hero h1{font-size:31px}.hero p{font-size:11px}.progress-box{margin-top:12px;width:max-content;padding:8px 10px}.progress-track{width:45px}.game-layout{display:flex;flex-direction:column}.world-card{min-height:330px;height:43vh;max-height:410px;border-radius:22px}.world-caption{top:15px;left:16px}.world-caption h2{font-size:18px}.world-caption p{font-size:9px;max-width:210px}.orbit-hint{top:12px;right:10px;font-size:8px}.location-list{grid-template-columns:repeat(4,minmax(110px,1fr));overflow-x:auto;padding:2px 1px 7px;scrollbar-width:thin}.location-button{padding:9px 9px;border-radius:13px}.story-card{min-height:430px;border-radius:22px;padding:18px 16px}.story-card h2{font-size:20px}.story-lead{font-size:11px}.prompt-title{font-size:18px!important}}
+    @media(max-width:380px){.shell{padding-left:9px;padding-right:9px}.brand-name{font-size:13px}.brand-sub{font-size:8px}.top-actions{gap:5px}.quiet-link,.reset-button{padding:7px 8px}.location-list{grid-template-columns:repeat(4,105px)}.world-card{height:315px}.world-caption p{max-width:170px}}
+    @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <header class="topbar">
+      <a class="brand" href="../empathy-converter/" aria-label="返回同理心轉化器">
+        <span class="brand-mark" aria-hidden="true">✦</span><span><span class="brand-name">同理心冒險</span><span class="brand-sub">EMPATHY QUEST</span></span>
+      </a>
+      <nav class="top-actions" aria-label="頁面導覽">
+        <a class="quiet-link" href="../empathy-converter/">← 回到轉化器</a>
+        <button class="reset-button" id="reset-progress" type="button" title="清除這台裝置上的冒險進度">重新開始</button>
+      </nav>
+    </header>
+    <section class="hero" aria-labelledby="page-title">
+      <div class="hero-copy">
+        <div class="eyebrow">一趟不用急著答對的旅程</div>
+        <h1 id="page-title">走進<span>情緒群島</span></h1>
+        <p>探索日常關係裡的不同視角，練習先看見感受、再保持好奇，也記得替自己留一條安全的路。</p>
+      </div>
+      <div class="progress-box" aria-live="polite">
+        <div class="progress-orb" aria-hidden="true">✧</div>
+        <div class="progress-copy"><strong><span id="progress-count">0</span> / 4 顆心光</strong><small>每完成一段，就多一個新視角</small><div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div></div>
+      </div>
+    </section>
+    <main class="game-layout">
+      <section class="world-column" aria-label="3D 情緒群島地圖">
+        <div class="world-card">
+          <canvas id="world" aria-label="可點擊島嶼的 3D 探索地圖；也可使用下方情境按鈕"></canvas>
+          <div class="world-caption"><div class="world-kicker">THE ARCHIPELAGO OF FEELINGS</div><h2>選一座島，開始探索</h2><p>點選發光島嶼，或從下方挑選一段情境。</p></div>
+          <div class="orbit-hint"><i></i>拖曳看看，或點一座島</div>
+          <div class="world-floor">每個人都可能有故事；推測只是起點，不是事實。</div>
+        </div>
+        <div class="location-list" id="location-list" aria-label="選擇練習情境"></div>
+      </section>
+      <aside class="story-card" aria-live="polite" aria-atomic="true">
+        <div class="story-top"><span class="step-indicator" id="step-indicator">WELCOME · 先選一座島</span><span class="chapter-count" id="chapter-count">已探索 0 / 4</span></div>
+        <div class="story-content" id="story-content"></div>
+        <div class="story-bottom"><div class="safety-note">同理不是替傷害找理由，也不代表你必須接受。若互動讓你不安全，先離開現場並尋求可信任的支持。</div></div>
+      </aside>
+    </main>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script type="module">
+    import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js';
+
+    const chapters = [
+      {
+        id:'work',title:'會議上的一句話',short:'工作與回饋',icon:'⌁',color:0xd9a06f,tag:'工作・尊重',
+        scene:'例會上，你提出一個想法。主管打斷你：「這樣不行，重做。」幾位同事都聽見了。你感到胸口一緊，腦中冒出「是不是我很差？」',
+        feeling:'受挫、難堪，或許也有一點生氣',need:'尊重、明確的回饋與公平對待',
+        choices:[
+          {title:'先停一下，承認自己受挫',desc:'不急著替任何人找理由，先照顧此刻的自己。',kind:'NOTICE · 看見自己',feedback:'公開被打斷確實可能讓人難堪。先承認這份感受，能幫你把「我不夠好」和「剛才的互動讓我受傷」分開看。',line:'我現在有點受挫，先讓自己緩一下，再決定怎麼回應。'},
+          {title:'保持好奇，但先不下定論',desc:'主管或許正急著守住進度；目前你還不知道真正原因。',kind:'WONDER · 保留可能',feedback:'也許對方在擔心時程或品質，但這只是可能，不是你必須接受的解釋。好奇能打開對話，具體事實仍值得釐清。',line:'我想理解你最在意的修改方向，可以請你指出兩個最需要調整的地方嗎？'},
+          {title:'表達影響，也提出界線',desc:'願意討論工作內容，同時請求用尊重的方式給回饋。',kind:'BOUNDARY · 清楚表達',feedback:'你可以同時願意修正、也不接受讓你羞辱的溝通方式。界線不是懲罰，而是說清楚怎樣的互動比較能一起把事做好。',line:'我願意把內容修好；剛才在大家面前被打斷讓我很難受，之後能否私下給我具體回饋？'}
+        ]
+      },
+      {
+        id:'silence',title:'已讀後的安靜',short:'訊息與沉默',icon:'☁',color:0x83b8b2,tag:'關係・連結',
+        scene:'你傳了一段重要的訊息，對方看過後一直沒有回覆。時間愈久，你愈不安，開始猜想：「他是不是不在乎我？」',
+        feeling:'焦慮、被忽略，或感到孤單',need:'可預期的連結與安心感',
+        choices:[
+          {title:'把事實和猜測分開',desc:'確定的是尚未收到回覆；原因目前還不知道。',kind:'NOTICE · 看見事實',feedback:'把「還沒收到回覆」和「他不在乎我」分開，不是要你壓下不安，而是先不讓未知變成對自己的判決。你的需要仍然值得被說出來。',line:'我注意到自己因為還沒收到回覆而有點不安。'},
+          {title:'問一個不帶指控的問題',desc:'對方可能忙碌或需要時間，也可能有別的原因。',kind:'WONDER · 開放提問',feedback:'沉默可能有很多原因：忙碌、需要整理、或不知道怎麼回。先問而不是猜，能讓對方補充資訊，但不必因此無限等待。',line:'你看到我的訊息了嗎？如果需要時間，能否告訴我大概什麼時候方便聊？'},
+          {title:'說出需要，約定時間',desc:'給彼此一點空間，也替等待設下清楚的停靠點。',kind:'BOUNDARY · 清楚表達',feedback:'給空間和保護自己可以一起發生。你可以不逼對方立刻回覆，同時說明長時間沒有回應對你的影響，並約定何時再聯絡。',line:'我願意給你一些時間；這件事對我很重要，我們今晚或明天找十分鐘聊聊，好嗎？'}
+        ]
+      },
+      {
+        id:'family',title:'關心裡的拉扯',short:'家庭與界線',icon:'❋',color:0xe6aa78,tag:'家庭・自主',
+        scene:'家人反覆提醒你「這樣選不行」，還替你安排好下一步。你知道他們可能是擔心，但也覺得自己的決定一直不被信任。',
+        feeling:'煩躁、被控制，或有點愧疚',need:'自主、被信任，以及有界線的關心',
+        choices:[
+          {title:'允許自己同時感謝和不舒服',desc:'知道對方關心，不代表你的界線就不重要。',kind:'NOTICE · 接住複雜感受',feedback:'感謝關心和不喜歡被安排，兩種感受可以同時存在。你不需要先證明對方是壞人，才有資格說出自己想怎麼做。',line:'我知道你是擔心我；被替我做決定時，我也會覺得不被信任。'},
+          {title:'好奇對方最擔心什麼',desc:'試著聽見擔憂，不等於把決定權交出去。',kind:'WONDER · 了解在意',feedback:'家人的提醒或許來自擔心風險，也可能是習慣用安排來表達關心。你可以聽聽他們在意什麼，再自行評估哪些建議適合自己。',line:'你最擔心這個選擇的哪一部分？我想聽聽，但最後仍會自己做決定。'},
+          {title:'把決定權和求助方式說清楚',desc:'接住關心，也清楚告訴對方你需要什麼。',kind:'BOUNDARY · 自主與連結',feedback:'界線可以保留關係：你先說明決定由自己承擔，也讓對方知道若需要建議會主動開口。若對方仍不停越界，先拉開距離也可以。',line:'謝謝你提醒，這件事我會自己評估並承擔；如果需要建議，我會主動來問你。'}
+        ]
+      },
+      {
+        id:'money',title:'努力背後的距離',short:'忙碌與陪伴',icon:'✦',color:0x9ba9c4,tag:'伴侶・陪伴',
+        scene:'伴侶最近常加班到很晚，說「都是為了以後」。你理解他很努力，卻也想念一起吃飯、好好說話的時間。',
+        feeling:'孤單、失落，或覺得自己不重要',need:'有品質的陪伴，以及共同承擔未來',
+        choices:[
+          {title:'先承認自己的孤單',desc:'不用把需要陪伴解讀成不體諒對方。',kind:'NOTICE · 需要也重要',feedback:'想念相處的時間，不代表你不支持對方努力。先接住自己的孤單，能讓需求更清楚，而不是轉成責怪或自我否定。',line:'我知道你很努力，也發現自己最近很想念我們的相處時間。'},
+          {title:'問問努力對他代表什麼',desc:'他或許在追求安全感，也值得聽聽你這邊的感受。',kind:'WONDER · 雙向理解',feedback:'忙碌可能是對方表達責任感的方式，也可能只是眼前的壓力；不要替他直接下結論。理解彼此的在意後，才能一起找更可行的安排。',line:'最近最讓你掛心的是什麼？我想知道，也想和你談談我們怎麼保留相處時間。'},
+          {title:'提出小而具體的約定',desc:'不要求對方放棄目標，先一起留一段可預期的陪伴。',kind:'BOUNDARY · 一起協調',feedback:'具體的小約定比「你都不陪我」更容易被回應。你可以尊重對方的努力，也請求一段彼此都不看工作的時間。',line:'我們能不能每週留一個晚上一起吃飯？如果臨時要加班，也先跟我說一聲。'}
+        ]
+      }
+    ];
+    const STORAGE_KEY = 'empathy-quest-progress-v1';
+    const loadProgress = () => { try { const value = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]'); return Array.isArray(value) ? value.filter(id => chapters.some(ch => ch.id === id)) : []; } catch { return []; } };
+    let completed = loadProgress();
+    let selectedId = null;
+    let gameState = 'welcome';
+    let chosenOption = null;
+    let toastTimer;
+    const story = document.querySelector('#story-content');
+    const indicator = document.querySelector('#step-indicator');
+    const chapterCount = document.querySelector('#chapter-count');
+    const count = document.querySelector('#progress-count');
+    const fill = document.querySelector('#progress-fill');
+    const locationList = document.querySelector('#location-list');
+    const toastNode = document.querySelector('#toast');
+    const sceneById = id => chapters.find(scene => scene.id === id);
+    const safe = value => String(value).replace(/[&<>"']/g, char => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
+    function notify(message){ toastNode.textContent=message; toastNode.classList.add('show'); clearTimeout(toastTimer); toastTimer=setTimeout(()=>toastNode.classList.remove('show'),2100); }
+    function updateProgress(){
+      count.textContent=completed.length;
+      chapterCount.textContent=`已探索 ${completed.length} / ${chapters.length}`;
+      fill.style.width=`${completed.length/chapters.length*100}%`;
+      try{localStorage.setItem(STORAGE_KEY,JSON.stringify(completed));}catch{}
+      document.querySelectorAll('.location-button').forEach(btn=>{const done=completed.includes(btn.dataset.id);btn.querySelector('.location-sub').textContent=done?'已收集心光 · 再玩一次':sceneById(btn.dataset.id).tag;});
+    }
+    function renderLocations(){
+      locationList.innerHTML=chapters.map(ch=>`<button class="location-button" type="button" data-id="${ch.id}" aria-pressed="false"><span class="location-icon" aria-hidden="true">${ch.icon}</span><span class="location-title">${ch.short}</span><span class="location-sub">${ch.tag}</span></button>`).join('');
+      locationList.addEventListener('click',event=>{const button=event.target.closest('.location-button');if(button)selectChapter(button.dataset.id);});
+      updateProgress();
+    }
+    function setActiveLocation(){document.querySelectorAll('.location-button').forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.id===selectedId)));}
+    function selectChapter(id){
+      selectedId=id; gameState='intro'; chosenOption=null; setActiveLocation();
+      const selected=sceneById(id); setFocusIsland(id);
+      indicator.textContent=`ISLAND · ${selected.short}`;
+      story.innerHTML=`<div class="welcome-mark" aria-hidden="true">${selected.icon}</div><p class="prompt-label">一個練習情境</p><h2>${safe(selected.title)}</h2><p class="story-lead">${safe(selected.scene)}</p><div class="tip-box"><strong>此刻可能的感受：</strong>${safe(selected.feeling)}<br><strong>可能在意的需要：</strong>${safe(selected.need)}</div><div class="story-tags"><span class="story-tag">${safe(selected.tag)}</span><span class="story-tag">沒有唯一正解</span></div><div class="cta-row"><button class="primary-button" id="begin-scene" type="button">靠近看看　→</button></div><p class="mini-footer">這是虛構練習。先不急著解釋對方，也別忽略自己受影響的地方。</p>`;
+      document.querySelector('#begin-scene').addEventListener('click',()=>{gameState='prompt';renderStory();});
+    }
+    function renderStory(){
+      const selected=sceneById(selectedId); if(!selected)return;
+      if(gameState==='prompt'){
+        indicator.textContent='NOTICE · WONDER · CHOOSE';
+        story.innerHTML=`<p class="prompt-label">第 1 步　先看見</p><h2 class="prompt-title">此刻，你想怎麼靠近這段情境？</h2><p class="scene-text">${safe(selected.scene)}</p><div class="choice-list">${selected.choices.map((option,index)=>`<button class="choice-button" type="button" data-choice="${index}"><span class="choice-number">${index+1}</span><span><strong>${safe(option.title)}</strong><small>${safe(option.desc)}</small></span></button>`).join('')}</div><p class="mini-footer">沒有要考滿分的答案。選一種你現在願意嘗試的方式，看看它帶來什麼提醒。</p>`;
+        story.querySelectorAll('[data-choice]').forEach(button=>button.addEventListener('click',()=>{chosenOption=Number(button.dataset.choice);gameState='result';renderStory();}));
+        return;
+      }
+      if(gameState==='result'){
+        const option=selected.choices[chosenOption]; indicator.textContent=option.kind;
+        story.innerHTML=`<p class="prompt-label">你找到一個可能的方向</p><h2 class="prompt-title">${safe(option.title)}</h2><div class="feedback-box"><p class="feedback-title">帶走一個新視角</p><p class="feedback-copy">${safe(option.feedback)}</p></div><p class="script-box"><small>如果你願意，可以這樣說</small>${safe(option.line)}</p><div class="cta-row"><button class="primary-button" id="complete-scene" type="button">收下心光　✦</button><button class="secondary-button" id="try-again" type="button">換一種</button></div><p class="mini-footer">理解只是可能的角度，不是對他人的診斷；你可以自行決定是否採用。</p>`;
+        document.querySelector('#complete-scene').addEventListener('click',completeChapter);
+        document.querySelector('#try-again').addEventListener('click',()=>{gameState='prompt';renderStory();});
+        return;
+      }
+    }
+    function completeChapter(){
+      if(!completed.includes(selectedId)){completed=[...completed,selectedId];updateProgress();notify('心光已收好，謝謝你願意多看一個角度。');} else notify('這座島的心光已在你的旅程裡。');
+      gameState='complete'; const selected=sceneById(selectedId); const next=chapters.find(item=>!completed.includes(item.id));
+      indicator.textContent='REFLECT · 收下你的發現';
+      story.innerHTML=`<div class="welcome-mark" aria-hidden="true">✦</div><p class="prompt-label">本章完成</p><h2>你為這段情境，留了一點空間。</h2><p class="story-lead">你在「${safe(selected.short)}」練習了先看見感受，再選擇如何回應。這不是要你立刻原諒誰，而是讓選擇回到自己手上。</p><div class="tip-box"><strong>留給自己的小問題：</strong><br>如果這是真實生活，你最需要先照顧的是什麼？你希望對方怎麼對待你？</div><div class="cta-row">${next?`<button class="primary-button" id="next-scene" type="button">前往下一座島　→</button>`:''}<button class="secondary-button" id="replay-scene" type="button">再試另一種</button></div><p class="mini-footer">${completed.length===chapters.length?'四道心光都已收集。你也可以回到任何一座島，再練習另一種回應。':'旅程沒有時限；你可以稍後再回來探索其他情境。'}</p>`;
+      const nextButton=document.querySelector('#next-scene'); if(nextButton) nextButton.addEventListener('click',()=>selectChapter(next.id));
+      document.querySelector('#replay-scene').addEventListener('click',()=>{gameState='prompt';renderStory();});
+    }
+    function renderWelcome(){
+      indicator.textContent='WELCOME · 先選一座島';
+      story.innerHTML=`<div class="welcome-mark" aria-hidden="true">✧</div><p class="prompt-label">你的探索地圖</p><h2>每座島，都有不同的故事。</h2><p class="story-lead">從工作、關係到家庭，挑一個你想練習的情境。先看見發生了什麼，再選擇一種可能的回應。</p><div class="tip-box"><strong>旅程提醒</strong><br>同理不等於認同；理解對方，也可以同時保護自己的感受與界線。</div><div class="cta-row"><button class="primary-button" id="first-step" type="button">挑一座島開始　→</button></div><p class="mini-footer">不用分享個人經歷。進度只保存在這台裝置的瀏覽器。</p>`;
+      document.querySelector('#first-step').addEventListener('click',()=>{document.querySelector('#location-list').scrollIntoView({behavior:'smooth',block:'center'});notify('選一段你想探索的情境吧。');});
+    }
+    function resetProgress(){if(!completed.length){notify('目前還沒有已收集的心光。');return;}if(!window.confirm('要清除這台裝置上的冒險進度嗎？'))return;completed=[];try{localStorage.removeItem(STORAGE_KEY);}catch{}updateProgress();selectedId=null;gameState='welcome';setActiveLocation();clearFocusIsland();renderWelcome();notify('冒險進度已在此裝置清除。');}
+
+    // 3D map: all geometry is generated in-browser, so the game needs no downloaded art assets.
+    const canvas=document.querySelector('#world');
+    const renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:true,powerPreference:'low-power'});
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,2));
+    renderer.outputColorSpace=THREE.SRGBColorSpace;
+    renderer.toneMapping=THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure=1.05;
+    const scene=new THREE.Scene(); scene.background=new THREE.Color(0xd7e9e9); scene.fog=new THREE.Fog(0xd7e9e9,18,38);
+    const camera=new THREE.PerspectiveCamera(39,1,.1,100); camera.position.set(0,8.5,16.8); camera.lookAt(0,.1,0);
+    scene.add(new THREE.HemisphereLight(0xf5fbf7,0x9b9d83,2.2));
+    const sun=new THREE.DirectionalLight(0xffefd7,3.2);sun.position.set(-5,9,6);scene.add(sun);
+    const fillLight=new THREE.DirectionalLight(0xc9e5ef,1.25);fillLight.position.set(7,4,-7);scene.add(fillLight);
+    const world=new THREE.Group();scene.add(world);
+    const sea=new THREE.Mesh(new THREE.CircleGeometry(9.5,64),new THREE.MeshBasicMaterial({color:0xc1dedf,transparent:true,opacity:.27,side:THREE.DoubleSide}));sea.rotation.x=-Math.PI/2;sea.position.y=-1.9;world.add(sea);
+    const nodePositions=[[-4,0,-1.25],[-1.45,.12,-3.1],[1.45,.1,-3.1],[4,0,-1.15]];
+    const islandGroups=new Map(); const islandMeshes=[]; const floaters=[];
+    const mat=(color,roughness=.8)=>new THREE.MeshStandardMaterial({color,roughness,flatShading:true});
+    function makeTree(parent,x,z,scale=1,tint=0x799982){
+      const trunk=new THREE.Mesh(new THREE.CylinderGeometry(.075*scale,.12*scale,.48*scale,5),mat(0x94775d));trunk.position.set(x,.36*scale,z);parent.add(trunk);
+      for(let i=0;i<3;i++){const crown=new THREE.Mesh(new THREE.ConeGeometry((.42-i*.055)*scale,(.65-i*.06)*scale,6),mat(i===0?tint:(tint===0x799982?0x88a58a:0x8c9bb0)));crown.position.set(x,(.72+i*.25)*scale,z);parent.add(crown);}
+    }
+    function makeIsland(chapter,index){
+      const g=new THREE.Group();g.position.set(...nodePositions[index]);g.userData.id=chapter.id;
+      const base=new THREE.Mesh(new THREE.CylinderGeometry(1.45,1.14,.62,9,1),mat(0x977e68));base.position.y=-.12;g.add(base);
+      const grass=new THREE.Mesh(new THREE.CylinderGeometry(1.47,1.47,.22,10,1),mat(chapter.color));grass.position.y=.22;g.add(grass);
+      const rim=new THREE.Mesh(new THREE.TorusGeometry(1.37,.055,5,14),new THREE.MeshStandardMaterial({color:0xf3dfbd,roughness:.6}));rim.rotation.x=Math.PI/2;rim.position.y=.34;g.add(rim);
+      // Decorative forms hint at the setting without locking it to one interpretation.
+      makeTree(g,-.62,.12,.78,chapter.id==='family'?0x829777:0x799982);
+      makeTree(g,.68,-.18,.62,chapter.id==='money'?0x8898ad:0x88a58a);
+      const marker=new THREE.Mesh(new THREE.OctahedronGeometry(.25,0),new THREE.MeshStandardMaterial({color:0xffe6a2,emissive:chapter.color,emissiveIntensity:.43,roughness:.3,flatShading:true}));marker.position.set(0,.68,.22);marker.userData.isMarker=true;g.add(marker);floaters.push({mesh:marker,phase:index*1.3});
+      const stone=new THREE.Mesh(new THREE.DodecahedronGeometry(.21,0),mat(0xe1c9a0));stone.position.set(.38,.36,.72);g.add(stone);
+      g.traverse(child=>{if(child.isMesh){child.userData.sceneId=chapter.id;islandMeshes.push(child);}});
+      world.add(g);islandGroups.set(chapter.id,g);
+      return g;
+    }
+    chapters.forEach(makeIsland);
+    // Bridges are dotted stepping stones: a path between islands, not a single prescribed route.
+    const links=[[0,1],[1,2],[2,3],[0,3]];
+    links.forEach(([a,b],pair)=>{
+      const p1=new THREE.Vector3(...nodePositions[a]); const p2=new THREE.Vector3(...nodePositions[b]);
+      for(let i=1;i<=4;i++){const t=i/5;const dot=new THREE.Mesh(new THREE.SphereGeometry(.075,7,5),mat(pair%2?0xd1aa80:0x9bb5a0));dot.position.set(THREE.MathUtils.lerp(p1.x,p2.x,t),-.28+Math.sin(t*Math.PI)*.08,THREE.MathUtils.lerp(p1.z,p2.z,t));world.add(dot);}
+    });
+    function makeCloud(x,y,z,scale){const group=new THREE.Group();group.position.set(x,y,z);group.scale.setScalar(scale);[[-.3,0,0],[0,.12,0],[.29,0,0]].forEach(([cx,cy,cz],i)=>{const puff=new THREE.Mesh(new THREE.SphereGeometry(i===1?.28:.23,8,6),new THREE.MeshStandardMaterial({color:0xffffff,roughness:1,transparent:true,opacity:.42}));puff.position.set(cx,cy,cz);group.add(puff);});world.add(group);floaters.push({mesh:group,phase:x*.3,cloud:true});}
+    makeCloud(-5.5,2,-2,.95);makeCloud(4.9,2.55,-4,.8);makeCloud(.2,2.9,2.7,.7);
+    // Soft distant hill shapes add depth while keeping attention on the islands.
+    for(let i=0;i<7;i++){const hill=new THREE.Mesh(new THREE.SphereGeometry(1,8,6),new THREE.MeshStandardMaterial({color:i%2?0xb7d0c5:0xc5d6cc,roughness:1,flatShading:true,transparent:true,opacity:.58}));hill.scale.set(1.45,1.05,.75);hill.position.set(-8+i*2.7,-1.25,-8.8-(i%3)*.4);world.add(hill);}
+    const raycaster=new THREE.Raycaster(); const pointer=new THREE.Vector2(); let downAt=null; let dragMoved=false; let dragRotationY=0; let activeId=null;
+    function resizeWorld(){const rect=canvas.getBoundingClientRect();if(!rect.width||!rect.height)return;renderer.setSize(rect.width,rect.height,false);camera.aspect=rect.width/rect.height;camera.updateProjectionMatrix();}
+    const resizeObserver=new ResizeObserver(resizeWorld);resizeObserver.observe(canvas);
+    function idFromObject(object){let cursor=object;while(cursor){if(cursor.userData?.sceneId)return cursor.userData.sceneId;cursor=cursor.parent;}return null;}
+    function pointerMove(event){if(downAt){const dx=event.clientX-downAt.x;const dy=event.clientY-downAt.y;if(Math.hypot(dx,dy)>5)dragMoved=true;if(dragMoved){dragRotationY+=dx*.006;downAt.x=event.clientX;downAt.y=event.clientY;}}const rect=canvas.getBoundingClientRect();pointer.x=((event.clientX-rect.left)/rect.width)*2-1;pointer.y=-((event.clientY-rect.top)/rect.height)*2+1;raycaster.setFromCamera(pointer,camera);const hit=raycaster.intersectObjects(islandMeshes,false).find(item=>idFromObject(item.object));canvas.style.cursor=downAt?'grabbing':hit?'pointer':'grab';}
+    canvas.addEventListener('pointerdown',event=>{downAt={x:event.clientX,y:event.clientY};dragMoved=false;canvas.setPointerCapture?.(event.pointerId);});
+    canvas.addEventListener('pointerup',event=>{if(!downAt)return;const moved=dragMoved||Math.hypot(event.clientX-downAt.x,event.clientY-downAt.y)>12;downAt=null;dragMoved=false;if(moved)return;const rect=canvas.getBoundingClientRect();pointer.x=((event.clientX-rect.left)/rect.width)*2-1;pointer.y=-((event.clientY-rect.top)/rect.height)*2+1;raycaster.setFromCamera(pointer,camera);const hit=raycaster.intersectObjects(islandMeshes,false).find(item=>idFromObject(item.object));const id=hit&&idFromObject(hit.object);if(id)selectChapter(id);});
+    canvas.addEventListener('pointercancel',()=>{downAt=null;dragMoved=false;});
+    canvas.addEventListener('pointermove',pointerMove);canvas.addEventListener('pointerleave',()=>canvas.style.cursor='grab');
+    function setFocusIsland(id){activeId=id;islandGroups.forEach((group,key)=>{group.userData.targetScale=key===id?1.13:1;});}
+    function clearFocusIsland(){activeId=null;islandGroups.forEach(group=>group.userData.targetScale=1);}
+    let last=0;
+    function animate(now=0){requestAnimationFrame(animate);const time=now*.001;for(const item of floaters){if(item.cloud){item.mesh.position.y+=Math.sin(time*.55+item.phase)*.0009;}else{item.mesh.position.y=.68+Math.sin(time*1.8+item.phase)*.11;item.mesh.rotation.y+=.012;item.mesh.rotation.x+=.004;}}
+      islandGroups.forEach((group,key)=>{const target=group.userData.targetScale??1;group.scale.lerp(new THREE.Vector3(target,target,target),.08);group.position.y=nodePositions[chapters.findIndex(ch=>ch.id===key)][1]+Math.sin(time*1.05+chapters.findIndex(ch=>ch.id===key))*0.045;});
+      world.rotation.y=Math.sin(time*.18)*.025+dragRotationY;
+      if(now-last>1000/30){renderer.render(scene,camera);last=now;}
+    }
+    resizeWorld();animate();
+    renderLocations();renderWelcome();document.querySelector('#reset-progress').addEventListener('click',resetProgress);
+  </script>
+</body>
+</html>
