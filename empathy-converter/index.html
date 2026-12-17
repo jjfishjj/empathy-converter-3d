@@ -185,10 +185,10 @@
       let detail = quoted?.[1];
       if (!detail) {
         const clauses = source.split(/[，,；;。！？!?、\n]+/)
-          .map(part => part.replace(/^(?:但|而且|可是|因為|然後|還有|甚至|結果|我覺得|我感覺|最近|今天|昨天|剛才)+/, '').trim())
+          .map(part => part.replace(/^(?:但|而且|可是|因為|然後|還有|甚至|結果|我覺得|我感覺)+/, '').trim())
           .filter(part => part.length >= 4);
         const action = /說|回覆|傳訊|訊息|批評|指責|責備|打斷|拒絕|不回|取消|忘記|要求|命令|插手|干涉|當眾|大吼|罵|嘲笑|滑手機|加班|碎念|干預|冷戰|拖延|失約|忽略/;
-        const context = /今天|昨天|昨晚|上週|最近|剛才|會議|家裡|回家|訊息|電話|當眾|生日|約好|提案|工作|決定|聚會|婚|錢/;
+        const context = /今天|昨天|昨晚|上週|最近|剛才|會議|週會|家裡|回家|訊息|電話|當眾|生日|約好|提案|簡報|工作|決定|聚會|婚|錢/;
         const ranked = clauses.map((part, index) => ({
           part,
           score: (action.test(part) ? 4 : 0) + (context.test(part) ? 2 : 0) + Math.min(part.length, 28) / 14 - index / 100
