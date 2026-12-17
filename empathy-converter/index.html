@@ -179,8 +179,28 @@
     const sleep = ms => new Promise(resolve => setTimeout(resolve, ms));
     const safeLoad = () => { try { return JSON.parse(localStorage.getItem(STORE_KEY) || '[]'); } catch { return []; } };
     const saveHistory = rows => { try { localStorage.setItem(STORE_KEY, JSON.stringify(rows)); } catch {} };
+    const getContextDetail = text => {
+      const source = String(text).replace(/\s+/g, ' ').trim();
+      const quoted = source.match(/[「『"“]([^」』"”]{2,42})[」』"”]/);
+      let detail = quoted?.[1];
+      if (!detail) {
+        const clauses = source.split(/[，,；;。！？!?、\n]+/)
+          .map(part => part.replace(/^(?:但|而且|可是|因為|然後|還有|甚至|結果|我覺得|我感覺|最近|今天|昨天|剛才)+/, '').trim())
+          .filter(part => part.length >= 4);
+        const action = /說|回覆|傳訊|訊息|批評|指責|責備|打斷|拒絕|不回|取消|忘記|要求|命令|插手|干涉|當眾|大吼|罵|嘲笑|滑手機|加班|碎念|干預|冷戰|拖延|失約|忽略/;
+        const context = /今天|昨天|昨晚|上週|最近|剛才|會議|家裡|回家|訊息|電話|當眾|生日|約好|提案|工作|決定|聚會|婚|錢/;
+        const ranked = clauses.map((part, index) => ({
+          part,
+          score: (action.test(part) ? 4 : 0) + (context.test(part) ? 2 : 0) + Math.min(part.length, 28) / 14 - index / 100
+        })).sort((a, b) => b.score - a.score);
+        detail = ranked[0]?.part || source;
+      }
+      detail = detail.trim();
+      return detail.length > 32 ? `${detail.slice(0, 32)}…` : detail;
+    };
     const getAnalysis = (text, emotion) => {
       const t = text.toLowerCase();
+      const contextDetail = getContextDetail(text);
       let profile = {
         key:'general',
         iceberg:'有時候，外在的反應像一層保護殼。對方也許正卡在某種壓力、害怕或說不清的需要裡，還沒找到安全的方式表達。這不代表你感受到的影響不重要。',
@@ -202,7 +222,7 @@
         need:'有品質的陪伴，以及一起承擔未來',
         script:'我知道你很努力在為我們打拼，我也很感謝。最近我有點想念我們好好相處的時間；我們能不能一起留一個不看工作的晚上？'
       };
-      else if(/沉默|不說話|滑手機|冷漠|冷戰|不理|忽略|訊息不回|已讀/.test(t)) profile = {
+      else if(/沉默|不說話|滑手機|冷漠|冷戰|不理|忽略|訊息不回|已讀不回|沒回覆|不回覆|沒回|未回|已讀/.test(t)) profile = {
         key:'silence',
         iceberg:'沉默有時不是不在乎，而是疲憊、情緒超載，或還沒想好怎麼說才不會讓事情更糟。也可能是對方習慣先躲開衝突；你感到被晾在一旁，仍然是真實的。',
         intent:'對方也許需要一段喘息空間來整理自己，而不是已經決定拒絕這段關係。給空間可以很溫柔，同時也能約好何時回來連結。',
@@ -238,7 +258,13 @@
         script:'我不想逼你現在就解決所有事情。我們可以先挑一件最重要的小事，約個彼此都能專心的時間聊十分鐘嗎？'
       };
       const feeling = emotion || '心裡有些不舒服';
-      return {...profile, feeling};
+      return {
+        ...profile,
+        iceberg: `從你描述的「${contextDetail}」來看，${profile.iceberg}`,
+        intent: `${profile.intent}這只是可能的脈絡，不是診斷，也不代表傷害可以被接受；對方的真實想法仍需要由對方說明。`,
+        script: `關於「${contextDetail}」這件事，${profile.script}`,
+        feeling
+      };
     };
     const escapeXml = value => String(value).replace(/[<>&"']/g, ch => ({'<':'&lt;','>':'&gt;','&':'&amp;','"':'&quot;',"'":'&apos;'}[ch]));
     const wrapText = (value, max=28) => {
